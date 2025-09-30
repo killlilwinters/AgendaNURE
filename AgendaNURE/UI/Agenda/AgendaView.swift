@@ -15,6 +15,8 @@ struct AgendaView: View {
         Group {
             if !loadedEntries.isEmpty {
                 ScheduleView(schedule: loadedEntries)
+                    .containerRelativeFrame([.horizontal, .vertical])
+                    .border(.red)
             } else {
                 ProgressView()
             }
@@ -137,16 +139,64 @@ final class TimetableViewModel {
             )
         }
         
-        let groupedByDay = Dictionary(grouping: lessons, by: { Calendar.current.startOfDay(for: $0.startTime) })
-        
-        let sections = groupedByDay.keys.sorted().map { date -> CollectionModel.Section in
-            let lessonsForDay = groupedByDay[date] ?? []
-            let groupedByPair = Dictionary(grouping: lessonsForDay, by: { $0.number })
-                .values
-                .map { $0 }
-            
-            return CollectionModel.Section(cellModels: groupedByPair)
+        guard !lessons.isEmpty else {
+            var snapshot = NSDiffableDataSourceSnapshot<CollectionModel.Section, [CompositionalLessonCell.Model]>()
+            snapshot.deleteAllItems()
+            collectionController.dataSource.apply(snapshot, animatingDifferences: false)
+            return
         }
+        
+        // --- START: New Date Range and Padding Logic ---
+        
+        // 1. Determine the date range from the first lesson to the last lesson + 5 days
+        let calendar = Calendar.current
+        let firstDate = calendar.startOfDay(for: lessons.min(by: { $0.startTime < $1.startTime })!.startTime)
+        let lastEventDate = calendar.startOfDay(for: lessons.max(by: { $0.startTime < $1.startTime })!.startTime)
+        let lastDate = calendar.date(byAdding: .day, value: 5, to: lastEventDate)!
+
+        // 2. Generate an array of all days that should be displayed
+        var allDays: [Date] = []
+        var currentDate = firstDate
+        while currentDate <= lastDate {
+            allDays.append(currentDate)
+            currentDate = calendar.date(byAdding: .day, value: 1, to: currentDate)!
+        }
+        
+        // 3. Find the global range of pair numbers
+        let allPairNumbers = lessons.map(\.number)
+        let minPair = allPairNumbers.min() ?? 1
+        let maxPair = allPairNumbers.max() ?? 5
+        let pairRange = minPair...maxPair
+        
+        // 4. Group existing lessons by the start of their day
+        let groupedByDay = Dictionary(grouping: lessons, by: { calendar.startOfDay(for: $0.startTime) })
+        
+        // 5. Create sections for ALL days in the range, padding where necessary
+        let sections = allDays.map { day -> CollectionModel.Section in
+            let lessonsForDay = groupedByDay[day] ?? []
+            
+            let cellModels = pairRange.map { pairNumber -> [CompositionalLessonCell.Model] in
+                let lessonsForPair = lessonsForDay.filter { $0.number == pairNumber }
+                
+                if lessonsForPair.isEmpty {
+                    return [
+                        CompositionalLessonCell.Model(
+                            identifier: UUID().uuidString,
+                            baseIdentifier: 0, title: "", subtitle: "", type: "",
+                            startTime: day, endTime: day,
+                            timeZone: .current,
+                            number: pairNumber,
+                            dummy: true
+                        )
+                    ]
+                } else {
+                    return lessonsForPair
+                }
+            }
+            return CollectionModel.Section(cellModels: cellModels)
+        }
+        
+        // --- END: New Date Range and Padding Logic ---
         
         let model = CollectionModel(sections: sections)
         
@@ -167,7 +217,6 @@ extension TimetableViewModel {
         let sections: [Section]
         
         struct Section: nonisolated Hashable {
-            let id = UUID()
             let cellModels: [[CompositionalLessonCell.Model]]
         }
     }
@@ -188,15 +237,15 @@ extension TimetableViewModel {
             scrollDirection: @escaping () -> UICollectionView.ScrollDirection,
             isRelativeTimeZone: @escaping () -> Bool
         ) {
-            let layout = makeLayout(scrollDirection: scrollDirection)
+            var dataSource: UICollectionViewDiffableDataSource<CollectionModel.Section, [CompositionalLessonCell.Model]>!
+            let layout = makeLayout(scrollDirection: scrollDirection, dataSource: { dataSource })
             
             collection = UICollectionView(frame: .zero, collectionViewLayout: layout)
             let registration = UICollectionView.CellRegistration<
             CompositionalLessonCell, [CompositionalLessonCell.Model]
             > { cell, _, item in
                 
-                let formatter = DateFormatter()
-                formatter.timeStyle = .short
+                let formatter = Formatters.timeFormatter
                 formatter.timeZone = isRelativeTimeZone() ? .current : item.first?.timeZone
                 
                 cell.configure(
@@ -212,35 +261,64 @@ extension TimetableViewModel {
             dataSource = .init(collectionView: collection) { collectionView, indexPath, item in
                 collectionView.dequeueConfiguredReusableCell(using: registration, for: indexPath, item: item)
             }
+            
+            let dayHeaderRegistration = UICollectionView.SupplementaryRegistration<DayColumnHeaderView>(
+                elementKind: DayColumnHeaderView.identifier
+            ) { [weak dataSource] view, _, indexPath in
+                if let model = dataSource?.itemIdentifier(for: indexPath)?.first {
+                    let formatter = scrollDirection() == .vertical ? Formatters.verticalDate : Formatters.horizontalDate
+                    formatter.timeZone = isRelativeTimeZone() ? .current : model.timeZone
+                    
+                    view.configure(
+                        title: formatter.string(from: model.startTime),
+                        isCurrentDay: Calendar.current.isDateInToday(model.startTime)
+                    )
+                }
+            }
+            
+            dataSource.supplementaryViewProvider = { collectionView, kind, indexPath in
+                switch kind {
+                case DayColumnHeaderView.identifier:
+                    return collectionView.dequeueConfiguredReusableSupplementary(using: dayHeaderRegistration, for: indexPath)
+                default:
+                    return nil
+                }
+            }
+            
+            self.dataSource = dataSource
         }
         
         private func makeLayout(
-            scrollDirection: () -> UICollectionView.ScrollDirection
+            scrollDirection: @escaping () -> UICollectionView.ScrollDirection,
+            dataSource: @escaping () -> UICollectionViewDiffableDataSource<CollectionModel.Section, [CompositionalLessonCell.Model]>
         ) -> UICollectionViewCompositionalLayout {
             let configuration = UICollectionViewCompositionalLayoutConfiguration()
             configuration.scrollDirection = scrollDirection()
             configuration.interSectionSpacing = itemSpacing
             
-            return .init(sectionProvider: { [weak self] _, environment in
-                guard let self else { return nil }
+            return .init(sectionProvider: { sectionIndex, environment in
                 
-                let snapshot = self.dataSource.snapshot()
-                let pairNumbers = snapshot.sectionIdentifiers.flatMap(\.cellModels).flatMap({ $0 }).map(\.number)
-                let maxPairs = Set(pairNumbers).count
+                let snapshot = dataSource().snapshot()
+                guard sectionIndex < snapshot.sectionIdentifiers.count else { return nil }
+                
+                let section = snapshot.sectionIdentifiers[sectionIndex]
                 
                 return self.makeHorizontalSection(
-                    environment: environment,
-                    maxNumberOfPairs: maxPairs > 0 ? maxPairs : 5 // Default to 5 pairs if schedule is empty
+                    section,
+                    environment: environment
                 )
                 
             }, configuration: configuration)
         }
         
         private func makeHorizontalSection(
-            environment: NSCollectionLayoutEnvironment,
-            maxNumberOfPairs: Int
+            _ section: CollectionModel.Section,
+            environment: NSCollectionLayoutEnvironment
         ) -> NSCollectionLayoutSection {
-            let itemHeight = 1.0 / CGFloat(maxNumberOfPairs)
+            
+            let maxNumberOfPairs = section.cellModels.count
+            
+            let itemHeight = 1.0 / CGFloat(maxNumberOfPairs > 0 ? maxNumberOfPairs : 1)
             let itemSize = NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(1.0),
                 heightDimension: .fractionalHeight(itemHeight)
@@ -254,8 +332,26 @@ extension TimetableViewModel {
             let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [item])
             group.interItemSpacing = .fixed(itemSpacing)
             
-            let section = NSCollectionLayoutSection(group: group)
-            return section
+            group.contentInsets = NSDirectionalEdgeInsets(
+                top: environment.container.effectiveContentSize.height * 0.1,
+                leading: 0,
+                bottom: 0,
+                trailing: 0
+            )
+            
+            let header = NSCollectionLayoutBoundarySupplementaryItem(
+                layoutSize: NSCollectionLayoutSize(
+                    widthDimension: .absolute(150.0),
+                    heightDimension: .absolute(44.0)
+                ),
+                elementKind: DayColumnHeaderView.identifier,
+                alignment: .top
+            )
+            
+            let compositionalSection = NSCollectionLayoutSection(group: group)
+            compositionalSection.boundarySupplementaryItems = [header]
+            
+            return compositionalSection
         }
     }
 }
@@ -290,6 +386,7 @@ final class CompositionalLessonCell: UICollectionViewCell {
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
     
+
     override func prepareForReuse() {
         super.prepareForReuse()
         cells.removeAll()
@@ -304,13 +401,19 @@ final class CompositionalLessonCell: UICollectionViewCell {
         onTap: ((_ cell: CompositionalLessonCell.LessonCell, _ model: CompositionalLessonCell.Model) -> Void)?
     ) {
         stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for model in models {
+        
+        let visibleModels = models.filter { !$0.dummy }
+        
+        for model in visibleModels {
             let cell = LessonCell()
             cell.configure(with: model, shouldDisplayHint: shouldDisplayHint, formatter: formatter)
             cell.onTap = onTap
             cells.append(cell)
             stackView.addArrangedSubview(cell)
         }
+        
+        self.backgroundColor = .clear
+        
         accessibilityElements = cells
         accessibilityTraits = .none
     }
@@ -384,7 +487,11 @@ final class CompositionalLessonCell: UICollectionViewCell {
         required init?(coder: NSCoder) { nil }
         
         func configure(with model: Model, shouldDisplayHint: Bool, formatter: DateFormatter) {
-            guard !model.dummy else { return }
+            guard !model.dummy else {
+                self.isHidden = true
+                return
+            }
+            self.isHidden = false
             self.model = model
             title.text = model.title
             subtitle.text = model.subtitle
