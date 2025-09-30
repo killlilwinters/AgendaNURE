@@ -45,9 +45,7 @@ struct ScheduleView: UIViewControllerRepresentable {
     }
     
     func makeUIViewController(context: Context) -> UIViewController {
-        UINavigationController(
-            rootViewController: TimetableViewController(schedule: schedule)
-        )
+        TimetableViewController(schedule: schedule)
     }
     
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
@@ -91,7 +89,7 @@ final class TimetableMainView: UIView {
         collectionView.showsHorizontalScrollIndicator = false
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            collectionView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            collectionView.topAnchor.constraint(equalTo: topAnchor),
             collectionView.bottomAnchor.constraint(equalTo: bottomAnchor),
             collectionView.leadingAnchor.constraint(equalTo: leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: trailingAnchor)
