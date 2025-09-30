@@ -1,0 +1,5268 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 9436,
+      "startedAt": 1758103800,
+      "endedAt": 1758109500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36813,
+      "startedAt": 1758177000,
+      "endedAt": 1758182700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36814,
+      "startedAt": 1758183300,
+      "endedAt": 1758189000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36815,
+      "startedAt": 1758609000,
+      "endedAt": 1758614700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36816,
+      "startedAt": 1758615300,
+      "endedAt": 1758621000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36817,
+      "startedAt": 1758622200,
+      "endedAt": 1758627900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36818,
+      "startedAt": 1758628500,
+      "endedAt": 1758634200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9749,
+      "startedAt": 1758701700,
+      "endedAt": 1758707400,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9437,
+      "startedAt": 1758708600,
+      "endedAt": 1758714300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36819,
+      "startedAt": 1758781800,
+      "endedAt": 1758787500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36820,
+      "startedAt": 1758788100,
+      "endedAt": 1758793800,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36821,
+      "startedAt": 1758795000,
+      "endedAt": 1758800700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36822,
+      "startedAt": 1759213800,
+      "endedAt": 1759219500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36823,
+      "startedAt": 1759220100,
+      "endedAt": 1759225800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36824,
+      "startedAt": 1759227000,
+      "endedAt": 1759232700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36825,
+      "startedAt": 1759233300,
+      "endedAt": 1759239000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9753,
+      "startedAt": 1759306500,
+      "endedAt": 1759312200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9438,
+      "startedAt": 1759313400,
+      "endedAt": 1759319100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36826,
+      "startedAt": 1759386600,
+      "endedAt": 1759392300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36827,
+      "startedAt": 1759392900,
+      "endedAt": 1759398600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36828,
+      "startedAt": 1759818600,
+      "endedAt": 1759824300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36829,
+      "startedAt": 1759824900,
+      "endedAt": 1759830600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36830,
+      "startedAt": 1759831800,
+      "endedAt": 1759837500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36831,
+      "startedAt": 1759838100,
+      "endedAt": 1759843800,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9757,
+      "startedAt": 1759905000,
+      "endedAt": 1759910700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9758,
+      "startedAt": 1759911300,
+      "endedAt": 1759917000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9440,
+      "startedAt": 1759918200,
+      "endedAt": 1759923900,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36832,
+      "startedAt": 1759991400,
+      "endedAt": 1759997100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36833,
+      "startedAt": 1759997700,
+      "endedAt": 1760003400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36834,
+      "startedAt": 1760423400,
+      "endedAt": 1760429100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36835,
+      "startedAt": 1760429700,
+      "endedAt": 1760435400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36836,
+      "startedAt": 1760436600,
+      "endedAt": 1760442300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9761,
+      "startedAt": 1760516100,
+      "endedAt": 1760521800,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9443,
+      "startedAt": 1760523000,
+      "endedAt": 1760528700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36837,
+      "startedAt": 1760596200,
+      "endedAt": 1760601900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36838,
+      "startedAt": 1760602500,
+      "endedAt": 1760608200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36839,
+      "startedAt": 1760609400,
+      "endedAt": 1760615100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36840,
+      "startedAt": 1760615700,
+      "endedAt": 1760621400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9762,
+      "startedAt": 1760695800,
+      "endedAt": 1760701500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 9763,
+      "startedAt": 1760702100,
+      "endedAt": 1760707800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 36841,
+      "startedAt": 1760788500,
+      "endedAt": 1760794200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36842,
+      "startedAt": 1760794800,
+      "endedAt": 1760800500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 6,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36843,
+      "startedAt": 1761028200,
+      "endedAt": 1761033900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36844,
+      "startedAt": 1761034500,
+      "endedAt": 1761040200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36845,
+      "startedAt": 1761041400,
+      "endedAt": 1761047100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36846,
+      "startedAt": 1761047700,
+      "endedAt": 1761053400,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9766,
+      "startedAt": 1761120900,
+      "endedAt": 1761126600,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9445,
+      "startedAt": 1761127800,
+      "endedAt": 1761133500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36847,
+      "startedAt": 1761201000,
+      "endedAt": 1761206700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36848,
+      "startedAt": 1761207300,
+      "endedAt": 1761213000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36849,
+      "startedAt": 1761636600,
+      "endedAt": 1761642300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36850,
+      "startedAt": 1761642900,
+      "endedAt": 1761648600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36851,
+      "startedAt": 1761649800,
+      "endedAt": 1761655500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36852,
+      "startedAt": 1761656100,
+      "endedAt": 1761661800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9772,
+      "startedAt": 1761723000,
+      "endedAt": 1761728700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9773,
+      "startedAt": 1761729300,
+      "endedAt": 1761735000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9447,
+      "startedAt": 1761736200,
+      "endedAt": 1761741900,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36853,
+      "startedAt": 1761809400,
+      "endedAt": 1761815100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36854,
+      "startedAt": 1761815700,
+      "endedAt": 1761821400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 9776,
+      "startedAt": 1761909000,
+      "endedAt": 1761914700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 9777,
+      "startedAt": 1761915300,
+      "endedAt": 1761921000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 36855,
+      "startedAt": 1762241400,
+      "endedAt": 1762247100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36856,
+      "startedAt": 1762247700,
+      "endedAt": 1762253400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36857,
+      "startedAt": 1762254600,
+      "endedAt": 1762260300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36858,
+      "startedAt": 1762260900,
+      "endedAt": 1762266600,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9779,
+      "startedAt": 1762334100,
+      "endedAt": 1762339800,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9449,
+      "startedAt": 1762341000,
+      "endedAt": 1762346700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36859,
+      "startedAt": 1762414200,
+      "endedAt": 1762419900,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36860,
+      "startedAt": 1762420500,
+      "endedAt": 1762426200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36861,
+      "startedAt": 1762427400,
+      "endedAt": 1762433100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36862,
+      "startedAt": 1762433700,
+      "endedAt": 1762439400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36863,
+      "startedAt": 1762606500,
+      "endedAt": 1762612200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36864,
+      "startedAt": 1762612800,
+      "endedAt": 1762618500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 6,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36865,
+      "startedAt": 1762846200,
+      "endedAt": 1762851900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36866,
+      "startedAt": 1762852500,
+      "endedAt": 1762858200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36867,
+      "startedAt": 1762859400,
+      "endedAt": 1762865100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9783,
+      "startedAt": 1762938900,
+      "endedAt": 1762944600,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9452,
+      "startedAt": 1762945800,
+      "endedAt": 1762951500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36868,
+      "startedAt": 1763019000,
+      "endedAt": 1763024700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36869,
+      "startedAt": 1763025300,
+      "endedAt": 1763031000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 9784,
+      "startedAt": 1763118600,
+      "endedAt": 1763124300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 9785,
+      "startedAt": 1763124900,
+      "endedAt": 1763130600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 36870,
+      "startedAt": 1763451000,
+      "endedAt": 1763456700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36871,
+      "startedAt": 1763457300,
+      "endedAt": 1763463000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36872,
+      "startedAt": 1763464200,
+      "endedAt": 1763469900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36873,
+      "startedAt": 1763470500,
+      "endedAt": 1763476200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9787,
+      "startedAt": 1763537400,
+      "endedAt": 1763543100,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9788,
+      "startedAt": 1763543700,
+      "endedAt": 1763549400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9454,
+      "startedAt": 1763550600,
+      "endedAt": 1763556300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36874,
+      "startedAt": 1763623800,
+      "endedAt": 1763629500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36875,
+      "startedAt": 1763630100,
+      "endedAt": 1763635800,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36876,
+      "startedAt": 1764055800,
+      "endedAt": 1764061500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36877,
+      "startedAt": 1764062100,
+      "endedAt": 1764067800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36878,
+      "startedAt": 1764069000,
+      "endedAt": 1764074700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36879,
+      "startedAt": 1764075300,
+      "endedAt": 1764081000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9795,
+      "startedAt": 1764148500,
+      "endedAt": 1764154200,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9457,
+      "startedAt": 1764155400,
+      "endedAt": 1764161100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36880,
+      "startedAt": 1764228600,
+      "endedAt": 1764234300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36881,
+      "startedAt": 1764234900,
+      "endedAt": 1764240600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36882,
+      "startedAt": 1764420900,
+      "endedAt": 1764426600,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36883,
+      "startedAt": 1764427200,
+      "endedAt": 1764432900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 6,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36884,
+      "startedAt": 1764660600,
+      "endedAt": 1764666300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36885,
+      "startedAt": 1764666900,
+      "endedAt": 1764672600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9799,
+      "startedAt": 1764753300,
+      "endedAt": 1764759000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9460,
+      "startedAt": 1764760200,
+      "endedAt": 1764765900,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36886,
+      "startedAt": 1764833400,
+      "endedAt": 1764839100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36887,
+      "startedAt": 1764839700,
+      "endedAt": 1764845400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 9800,
+      "startedAt": 1764933000,
+      "endedAt": 1764938700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 9801,
+      "startedAt": 1764939300,
+      "endedAt": 1764945000,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 37004,
+      "startedAt": 1765025700,
+      "endedAt": 1765031400,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 37005,
+      "startedAt": 1765032000,
+      "endedAt": 1765037700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 6,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36888,
+      "startedAt": 1765265400,
+      "endedAt": 1765271100,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36889,
+      "startedAt": 1765271700,
+      "endedAt": 1765277400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36890,
+      "startedAt": 1765278600,
+      "endedAt": 1765284300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36891,
+      "startedAt": 1765284900,
+      "endedAt": 1765290600,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9805,
+      "startedAt": 1765351800,
+      "endedAt": 1765357500,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9806,
+      "startedAt": 1765358100,
+      "endedAt": 1765363800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9463,
+      "startedAt": 1765365000,
+      "endedAt": 1765370700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36892,
+      "startedAt": 1765438200,
+      "endedAt": 1765443900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36893,
+      "startedAt": 1765444500,
+      "endedAt": 1765450200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36894,
+      "startedAt": 1765870200,
+      "endedAt": 1765875900,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36895,
+      "startedAt": 1765876500,
+      "endedAt": 1765882200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9808,
+      "startedAt": 1765962900,
+      "endedAt": 1765968600,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9465,
+      "startedAt": 1765969800,
+      "endedAt": 1765975500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36896,
+      "startedAt": 1766043000,
+      "endedAt": 1766048700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36897,
+      "startedAt": 1766049300,
+      "endedAt": 1766055000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 9811,
+      "startedAt": 1766142600,
+      "endedAt": 1766148300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 9812,
+      "startedAt": 1766148900,
+      "endedAt": 1766154600,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9622899,
+        "title": "Ukrainian Language as Foreign / Українська мова як іноземна",
+        "brief": "UIF"
+      },
+      "groups": [
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3931328,
+          "fullName": "Сергієва Алла Володимирівна",
+          "shortName": "Сергієва А. В."
+        }
+      ]
+    },
+    {
+      "id": 36898,
+      "startedAt": 1766235300,
+      "endedAt": 1766241000,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36899,
+      "startedAt": 1766241600,
+      "endedAt": 1766247300,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 6,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 7347913,
+          "fullName": "Колісник Максим Миколайович",
+          "shortName": "Колісник М. М."
+        }
+      ]
+    },
+    {
+      "id": 36900,
+      "startedAt": 1766475000,
+      "endedAt": 1766480700,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36901,
+      "startedAt": 1766481300,
+      "endedAt": 1766487000,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36902,
+      "startedAt": 1766488200,
+      "endedAt": 1766493900,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 36903,
+      "startedAt": 1766494500,
+      "endedAt": 1766500200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 5,
+      "subject": {
+        "id": 11252162,
+        "title": "Finances / Фінанси",
+        "brief": "Fin"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 2372,
+          "fullName": "Овсюченко Юрій Вікторович",
+          "shortName": "Овсюченко Ю. В."
+        }
+      ]
+    },
+    {
+      "id": 9817,
+      "startedAt": 1766561400,
+      "endedAt": 1766567100,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9818,
+      "startedAt": 1766567700,
+      "endedAt": 1766573400,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9468,
+      "startedAt": 1766574600,
+      "endedAt": 1766580300,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 36904,
+      "startedAt": 1766647800,
+      "endedAt": 1766653500,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 9177650,
+        "title": "Regional Economics / Регіональна економіка",
+        "brief": "REc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11869541,
+          "name": "ЕЕКі-25-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 158,
+          "fullName": "Пересада Олена Василівна",
+          "shortName": "Пересада О. В."
+        }
+      ]
+    },
+    {
+      "id": 36905,
+      "startedAt": 1766654100,
+      "endedAt": 1766659800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757065,
+        "title": "Statistics / Статистика",
+        "brief": "Stat"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 373,
+          "fullName": "Ігуменцева Наталія Володимирівна",
+          "shortName": "Ігуменцева Н. В."
+        }
+      ]
+    },
+    {
+      "id": 36906,
+      "startedAt": 1767079800,
+      "endedAt": 1767085500,
+      "type": "Лк",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36907,
+      "startedAt": 1767086100,
+      "endedAt": 1767091800,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8757068,
+        "title": "Economics of Enterprises / Економіка підприємства",
+        "brief": "EE"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 36908,
+      "startedAt": 1767093000,
+      "endedAt": 1767098700,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8757062,
+        "title": "Basics of Accounting / Бухгалтерський облік",
+        "brief": "BasAc"
+      },
+      "groups": [
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 4544044,
+          "fullName": "Пономарьов Станіслав Вадимович",
+          "shortName": "Пономарьов С. В."
+        }
+      ]
+    },
+    {
+      "id": 9822,
+      "startedAt": 1767166200,
+      "endedAt": 1767171900,
+      "type": "Конс",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 2,
+      "subject": {
+        "id": 8665417,
+        "title": "Philosophy / Філософія",
+        "brief": "Phil"
+      },
+      "groups": [
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 3093981,
+          "fullName": "Добровольська Олена Віталіївна",
+          "shortName": "Добровольська О. В."
+        }
+      ]
+    },
+    {
+      "id": 9470,
+      "startedAt": 1767172500,
+      "endedAt": 1767178200,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 3,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    },
+    {
+      "id": 9471,
+      "startedAt": 1767179400,
+      "endedAt": 1767185100,
+      "type": "Пз",
+      "auditorium": {
+        "id": -3,
+        "name": "DL"
+      },
+      "numberPair": 4,
+      "subject": {
+        "id": 8642762,
+        "title": "Physical Training (in students’ free time) / Фізичне виховання (за рахунок вільного часу студентів)",
+        "brief": "PhT"
+      },
+      "groups": [
+        {
+          "id": 10486613,
+          "name": "БІБМІі-22-1"
+        },
+        {
+          "id": 11106522,
+          "name": "КІУКІі-23-1"
+        },
+        {
+          "id": 11106524,
+          "name": "ЕЕКі-23-1"
+        },
+        {
+          "id": 11106526,
+          "name": "БІБМІі-23-1"
+        },
+        {
+          "id": 11153149,
+          "name": "КУІБі-23-1"
+        },
+        {
+          "id": 11624671,
+          "name": "КУІБі-24-1"
+        },
+        {
+          "id": 11624673,
+          "name": "КІУКІі-24-1"
+        },
+        {
+          "id": 11624675,
+          "name": "ЕЕКі-24-1"
+        },
+        {
+          "id": 11624677,
+          "name": "БІБМІі-24-1"
+        }
+      ],
+      "teachers": [
+        {
+          "id": 747,
+          "fullName": "Церковна Олена Вікторівна",
+          "shortName": "Церковна О. В."
+        }
+      ]
+    }
+  ],
+  "message": "Schedule for group with id 11624675 found successfully",
+  "error": null
+}

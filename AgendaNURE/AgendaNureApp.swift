@@ -11,7 +11,11 @@ import SwiftUI
 struct AgendaNUREApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
         }
     }
+}
+
+extension EnvironmentValues {
+    @Entry var nureManager: NUREManager = MockNUREManager()
 }
