@@ -15,8 +15,6 @@ struct AgendaView: View {
         Group {
             if !loadedEntries.isEmpty {
                 ScheduleView(schedule: loadedEntries)
-                    .containerRelativeFrame([.horizontal, .vertical])
-                    .border(.red)
             } else {
                 ProgressView()
             }
@@ -146,15 +144,11 @@ final class TimetableViewModel {
             return
         }
         
-        // --- START: New Date Range and Padding Logic ---
-        
-        // 1. Determine the date range from the first lesson to the last lesson + 5 days
         let calendar = Calendar.current
         let firstDate = calendar.startOfDay(for: lessons.min(by: { $0.startTime < $1.startTime })!.startTime)
         let lastEventDate = calendar.startOfDay(for: lessons.max(by: { $0.startTime < $1.startTime })!.startTime)
         let lastDate = calendar.date(byAdding: .day, value: 5, to: lastEventDate)!
 
-        // 2. Generate an array of all days that should be displayed
         var allDays: [Date] = []
         var currentDate = firstDate
         while currentDate <= lastDate {
@@ -162,16 +156,13 @@ final class TimetableViewModel {
             currentDate = calendar.date(byAdding: .day, value: 1, to: currentDate)!
         }
         
-        // 3. Find the global range of pair numbers
         let allPairNumbers = lessons.map(\.number)
         let minPair = allPairNumbers.min() ?? 1
         let maxPair = allPairNumbers.max() ?? 5
         let pairRange = minPair...maxPair
         
-        // 4. Group existing lessons by the start of their day
         let groupedByDay = Dictionary(grouping: lessons, by: { calendar.startOfDay(for: $0.startTime) })
         
-        // 5. Create sections for ALL days in the range, padding where necessary
         let sections = allDays.map { day -> CollectionModel.Section in
             let lessonsForDay = groupedByDay[day] ?? []
             
@@ -195,8 +186,6 @@ final class TimetableViewModel {
             }
             return CollectionModel.Section(cellModels: cellModels)
         }
-        
-        // --- END: New Date Range and Padding Logic ---
         
         let model = CollectionModel(sections: sections)
         
@@ -229,6 +218,7 @@ extension TimetableViewModel {
     @MainActor final class CollectionController {
         
         private let itemSpacing: CGFloat = 4.0
+        private let headerHeight: CGFloat = 44.0
         
         private(set) var collection: UICollectionView!
         private(set) var dataSource: UICollectionViewDiffableDataSource<TimetableViewModel.CollectionModel.Section, [CompositionalLessonCell.Model]>!
@@ -240,6 +230,8 @@ extension TimetableViewModel {
             var dataSource: UICollectionViewDiffableDataSource<CollectionModel.Section, [CompositionalLessonCell.Model]>!
             let layout = makeLayout(scrollDirection: scrollDirection, dataSource: { dataSource })
             
+            layout.register(SectionBackgroundDecorationView.self, forDecorationViewOfKind: SectionBackgroundDecorationView.elementKind)
+
             collection = UICollectionView(frame: .zero, collectionViewLayout: layout)
             let registration = UICollectionView.CellRegistration<
             CompositionalLessonCell, [CompositionalLessonCell.Model]
@@ -332,8 +324,9 @@ extension TimetableViewModel {
             let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [item])
             group.interItemSpacing = .fixed(itemSpacing)
             
+            // --- CHANGE 1: Use a fixed inset to push the cells down below the header ---
             group.contentInsets = NSDirectionalEdgeInsets(
-                top: environment.container.effectiveContentSize.height * 0.1,
+                top: headerHeight + itemSpacing, // Header height + padding
                 leading: 0,
                 bottom: 0,
                 trailing: 0
@@ -342,7 +335,7 @@ extension TimetableViewModel {
             let header = NSCollectionLayoutBoundarySupplementaryItem(
                 layoutSize: NSCollectionLayoutSize(
                     widthDimension: .absolute(150.0),
-                    heightDimension: .absolute(44.0)
+                    heightDimension: .absolute(headerHeight)
                 ),
                 elementKind: DayColumnHeaderView.identifier,
                 alignment: .top
@@ -350,6 +343,20 @@ extension TimetableViewModel {
             
             let compositionalSection = NSCollectionLayoutSection(group: group)
             compositionalSection.boundarySupplementaryItems = [header]
+            
+            let backgroundItem = NSCollectionLayoutDecorationItem.background(
+                elementKind: SectionBackgroundDecorationView.elementKind
+            )
+            
+            // --- CHANGE 2: Add an inset to the background to also push it down ---
+            backgroundItem.contentInsets = NSDirectionalEdgeInsets(
+                top: headerHeight + itemSpacing, // Match the group's inset
+                leading: 0,
+                bottom: 0,
+                trailing: 0
+            )
+            
+            compositionalSection.decorationItems = [backgroundItem]
             
             return compositionalSection
         }
