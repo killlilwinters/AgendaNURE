@@ -7,146 +7,46 @@
 
 import SwiftUI
 
-struct AgendaView: View {
-    @Environment(\.nureManager) var nureManager
-    @State private var loadedEntries: [NURE.ScheduleEntry] = []
-    
-    var body: some View {
-        Group {
-            if !loadedEntries.isEmpty {
-                ScheduleView(schedule: loadedEntries)
-            } else {
-                ProgressView()
-            }
-        }
-        .task(getEntries)
-    }
-    
-    func getEntries() async {
-        let entries = try? await nureManager.getEntries(for: 0)
-        loadedEntries = entries ?? []
-    }
+// MARK: - Data Models
+
+struct PairViewModel: Hashable, Identifiable {
+    var id: UUID = UUID()
+    let lessons: [NURE.ScheduleEntry]
 }
 
-#Preview {
-    AgendaView()
+struct DayHeaderModel: Hashable, Identifiable {
+    var id: Date { date }
+    let date: Date
 }
 
-import UIKit
+// MARK: - View Model
 
-// MARK: - SwiftUI Wrapper
-
-struct ScheduleView: UIViewControllerRepresentable {
+@MainActor
+@Observable
+final class ScheduleViewModel {
     
-    let schedule: [NURE.ScheduleEntry]
+    var gridItems: [PairViewModel] = []
+    var dayHeaders: [DayHeaderModel] = []
+    var gridRows: [GridItem] = []
     
-    init(schedule: [NURE.ScheduleEntry]) {
-        self.schedule = schedule
-    }
+    var columnCount: Int { dayHeaders.count }
     
-    func makeUIViewController(context: Context) -> UIViewController {
-        TimetableViewController(schedule: schedule)
-    }
-    
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
-
-// MARK: - TimetableViewController
-
-final class TimetableViewController: UIViewController {
-    
-    private let viewModel: TimetableViewModel
-    private var mainView: TimetableMainView = .init()
-    
-    init(schedule: [NURE.ScheduleEntry]) {
-        self.viewModel = TimetableViewModel(schedule: schedule)
-        super.init(nibName: nil, bundle: nil)
-    }
-    
-    @available(*, unavailable)
-    required init?(coder aDecoder: NSCoder) { nil }
-    
-    override func loadView() {
-        viewModel.initialize()
-        view = mainView
-        mainView.add(collectionView: viewModel.collection)
-    }
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        viewModel.update()
-    }
-}
-
-// MARK: - TimetableMainView
-
-final class TimetableMainView: UIView {
-    
-    func add(collectionView: UICollectionView) {
-        addSubview(collectionView)
-        collectionView.backgroundColor = .clear
-        collectionView.showsVerticalScrollIndicator = false
-        collectionView.showsHorizontalScrollIndicator = false
-        collectionView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            collectionView.topAnchor.constraint(equalTo: topAnchor),
-            collectionView.bottomAnchor.constraint(equalTo: bottomAnchor),
-            collectionView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            collectionView.trailingAnchor.constraint(equalTo: trailingAnchor)
-        ])
-    }
-}
-
-// MARK: - TimetableViewModel
-
-final class TimetableViewModel {
-    
-    private var collectionController: CollectionController = .init()
-    private let schedule: [NURE.ScheduleEntry]
-    
-    @MainActor var collection: UICollectionView {
-        collectionController.collection
-    }
-    
-    init(schedule: [NURE.ScheduleEntry]) {
-        self.schedule = schedule
-    }
-    
-    @MainActor func initialize() {
-        collectionController.create(
-            scrollDirection: { .horizontal },
-            isRelativeTimeZone: { true }
-        )
-    }
-    
-    @MainActor func update() {
-        let lessons = schedule.map { entry in
-            return CompositionalLessonCell.Model(
-                identifier: String(entry.id),
-                baseIdentifier: 0, // Default value, adjust as needed
-                title: entry.subject.brief,
-                subtitle: entry.auditorium.name,
-                type: entry.type,
-                startTime: Date(timeIntervalSince1970: TimeInterval(entry.startedAt)),
-                endTime: Date(timeIntervalSince1970: TimeInterval(entry.endedAt)),
-                timeZone: .current,
-                number: entry.numberPair,
-                dummy: false
-            )
-        }
-        
-        guard !lessons.isEmpty else {
-            var snapshot = NSDiffableDataSourceSnapshot<CollectionModel.Section, [CompositionalLessonCell.Model]>()
-            snapshot.deleteAllItems()
-            collectionController.dataSource.apply(snapshot, animatingDifferences: false)
-            return
-        }
+    func processSchedule(_ schedule: [NURE.ScheduleEntry]) {
+        guard !schedule.isEmpty else { return }
         
         let calendar = Calendar.current
-        let firstDate = calendar.startOfDay(for: lessons.min(by: { $0.startTime < $1.startTime })!.startTime)
-        let lastEventDate = calendar.startOfDay(for: lessons.max(by: { $0.startTime < $1.startTime })!.startTime)
+        
+        let firstDate = calendar.startOfDay(
+            for: schedule
+                .min(by: { $0.startedAt < $1.endedAt })!.startedAt
+        )
+        let lastEventDate = calendar.startOfDay(
+            for:
+                schedule.max(
+                    by: { $0.startedAt < $1.endedAt })!.startedAt
+        )
         let lastDate = calendar.date(byAdding: .day, value: 5, to: lastEventDate)!
-
+        
         var allDays: [Date] = []
         var currentDate = firstDate
         while currentDate <= lastDate {
@@ -154,434 +54,233 @@ final class TimetableViewModel {
             currentDate = calendar.date(byAdding: .day, value: 1, to: currentDate)!
         }
         
-        let allPairNumbers = lessons.map(\.number)
+        self.dayHeaders = allDays.map { DayHeaderModel(date: $0) }
+        
+        let allPairNumbers = schedule.map(\.numberPair)
         let minPair = allPairNumbers.min() ?? 1
         let maxPair = allPairNumbers.max() ?? 5
         let pairRange = minPair...maxPair
         
-        let groupedByDay = Dictionary(grouping: lessons, by: { calendar.startOfDay(for: $0.startTime) })
+        self.gridRows = Array(repeating: GridItem(.flexible(), spacing: 4), count: pairRange.count)
         
-        let sections = allDays.map { day -> CollectionModel.Section in
+        let groupedByDay = Dictionary(
+            grouping: schedule,
+            by: { calendar.startOfDay(for: $0.startedAt) }
+        )
+        
+        var flattenedGridItems: [PairViewModel] = []
+        for day in allDays {
             let lessonsForDay = groupedByDay[day] ?? []
-            
-            let cellModels = pairRange.map { pairNumber -> [CompositionalLessonCell.Model] in
-                let lessonsForPair = lessonsForDay.filter { $0.number == pairNumber }
-                
+            for pairNumber in pairRange {
+                let lessonsForPair = lessonsForDay.filter { $0.numberPair == pairNumber }
                 if lessonsForPair.isEmpty {
-                    return [
-                        CompositionalLessonCell.Model(
-                            identifier: UUID().uuidString,
-                            baseIdentifier: 0, title: "", subtitle: "", type: "",
-                            startTime: day, endTime: day,
-                            timeZone: .current,
-                            number: pairNumber,
-                            dummy: true
-                        )
-                    ]
+                    let dummyLesson = NURE.ScheduleEntry.dummy
+                    flattenedGridItems.append(PairViewModel(lessons: [dummyLesson]))
                 } else {
-                    return lessonsForPair
+                    flattenedGridItems.append(PairViewModel(lessons: lessonsForPair))
                 }
             }
-            return CollectionModel.Section(cellModels: cellModels)
         }
-        
-        let model = CollectionModel(sections: sections)
-        
-        var snapshot = NSDiffableDataSourceSnapshot<CollectionModel.Section, [CompositionalLessonCell.Model]>()
-        snapshot.appendSections(model.sections)
-        model.sections.forEach { section in
-            snapshot.appendItems(section.cellModels, toSection: section)
-        }
-        
-        collectionController.dataSource.apply(snapshot, animatingDifferences: false)
+        self.gridItems = flattenedGridItems
     }
 }
 
-extension TimetableViewModel {
+// MARK: - Main SwiftUI Views
+
+struct AgendaView: View {
+    @Environment(\.nureManager) var nureManager
+    @State private var loadedEntries: [NURE.ScheduleEntry] = []
     
-    struct CollectionModel {
-        
-        let sections: [Section]
-        
-        struct Section: nonisolated Hashable {
-            let cellModels: [[CompositionalLessonCell.Model]]
+    var body: some View {
+        Group {
+            if loadedEntries.isEmpty {
+                ProgressView()
+                    .task(loadEntries)
+            } else {
+                ScheduleView(schedule: loadedEntries)
+            }
+        }
+        .task(loadEntries)
+        .navigationTitle("Schedule")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private func loadEntries() async {
+        do {
+            let entries = try await nureManager.getEntries(for: 0)
+            loadedEntries = entries
+        } catch {
+            print(error)
         }
     }
 }
 
-// MARK: - CollectionController
-
-extension TimetableViewModel {
+struct ScheduleView: View {
+    @State private var viewModel = ScheduleViewModel()
+    let schedule: [NURE.ScheduleEntry]
     
-    @MainActor final class CollectionController {
-        
-        private let itemSpacing: CGFloat = 4.0
-        private let headerHeight: CGFloat = 44.0
-        
-        private(set) var collection: UICollectionView!
-        private(set) var dataSource: UICollectionViewDiffableDataSource<TimetableViewModel.CollectionModel.Section, [CompositionalLessonCell.Model]>!
-        
-        func create(
-            scrollDirection: @escaping () -> UICollectionView.ScrollDirection,
-            isRelativeTimeZone: @escaping () -> Bool
-        ) {
-            var dataSource: UICollectionViewDiffableDataSource<CollectionModel.Section, [CompositionalLessonCell.Model]>!
-            let layout = makeLayout(scrollDirection: scrollDirection, dataSource: { dataSource })
-            
-            layout.register(SectionBackgroundDecorationView.self, forDecorationViewOfKind: SectionBackgroundDecorationView.elementKind)
-
-            collection = UICollectionView(frame: .zero, collectionViewLayout: layout)
-            let registration = UICollectionView.CellRegistration<
-            CompositionalLessonCell, [CompositionalLessonCell.Model]
-            > { cell, _, item in
-                
-                let formatter = Formatters.timeFormatter
-                formatter.timeZone = isRelativeTimeZone() ? .current : item.first?.timeZone
-                
-                cell.configure(
-                    with: item,
-                    shouldDisplayHint: scrollDirection() == .horizontal,
-                    formatter: formatter,
-                    onTap: { _, model in
-                        print("Tapped on lesson: \(model.title)")
-                    }
+    private let columnWidth: CGFloat = 150
+    private let itemSpacing: CGFloat = 8
+    private let headerHeight: CGFloat = 44
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                // --- Header Row ---
+                HeaderScrollView(
+                    headers: viewModel.dayHeaders,
+                    columnWidth: columnWidth,
+                    itemSpacing: itemSpacing,
+                    headerHeight: headerHeight
                 )
+                
+                // --- Grid ---
+                GridScrollView(
+                    viewModel: viewModel,
+                    columnWidth: columnWidth,
+                    itemSpacing: itemSpacing
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            
-            dataSource = .init(collectionView: collection) { collectionView, indexPath, item in
-                collectionView.dequeueConfiguredReusableCell(using: registration, for: indexPath, item: item)
+        }
+        .onAppear {
+            viewModel.processSchedule(schedule)
+        }
+    }
+}
+
+// MARK: - Header and Grid ScrollViews
+
+struct HeaderScrollView: View {
+    let headers: [DayHeaderModel]
+    let columnWidth: CGFloat
+    let itemSpacing: CGFloat
+    let headerHeight: CGFloat
+    
+    var body: some View {
+        HStack(spacing: itemSpacing) {
+            ForEach(headers) { header in
+                DayHeaderView(date: header.date)
+                    .frame(width: columnWidth, height: headerHeight)
             }
-            
-            let dayHeaderRegistration = UICollectionView.SupplementaryRegistration<DayColumnHeaderView>(
-                elementKind: DayColumnHeaderView.identifier
-            ) { [weak dataSource] view, _, indexPath in
-                if let model = dataSource?.itemIdentifier(for: indexPath)?.first {
-                    let formatter = scrollDirection() == .vertical ? Formatters.verticalDate : Formatters.horizontalDate
-                    formatter.timeZone = isRelativeTimeZone() ? .current : model.timeZone
+        }
+        .padding(.horizontal)
+    }
+}
+
+struct GridScrollView: View {
+    var viewModel: ScheduleViewModel
+    let columnWidth: CGFloat
+    let itemSpacing: CGFloat
+    
+    var body: some View {
+        LazyHGrid(rows: viewModel.gridRows, spacing: itemSpacing) {
+            ForEach(viewModel.gridItems) { pair in
+                PairCellView(pair: pair)
+                    .frame(width: columnWidth)
+            }
+        }
+        .padding()
+        .overlay(
+            GridBorders(
+                columnCount: viewModel.columnCount,
+                columnWidth: columnWidth,
+                itemSpacing: itemSpacing
+            )
+        )
+    }
+}
+
+
+// MARK: - Cell and Component Views
+
+struct DayHeaderView: View {
+    let date: Date
+    
+    var body: some View {
+        Text(Formatters.horizontalDate.string(from: date))
+            .font(.system(.body, design: .rounded).weight(.medium))
+            .padding(.horizontal, 8)
+            .frame(height: 30)
+            .background(Calendar.current.isDateInToday(date) ? Color.red.opacity(0.5) : Color.clear)
+            .clipShape(Capsule())
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+    }
+}
+
+struct PairCellView: View {
+    let pair: PairViewModel
+    
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(pair.lessons) { lesson in
+                if !lesson.isDummy {
+                    LessonCellView(lesson: lesson)
+                } else {
+                    Spacer()
+                }
+            }
+        }
+    }
+}
+
+struct LessonCellView: View {
+    let lesson: NURE.ScheduleEntry
+    
+    var body: some View {
+        VStack {
+            HStack(spacing: 4) {
+#warning("Implement coloring")
+                Rectangle()
+                    .fill(.green)
+                    .frame(width: 4)
+                    .padding(.horizontal, 2)
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(lesson.subject.brief)
+                        .font(.system(.headline, design: .rounded))
+                        .lineLimit(2)
                     
-                    view.configure(
-                        title: formatter.string(from: model.startTime),
-                        isCurrentDay: Calendar.current.isDateInToday(model.startTime)
-                    )
+                    Text(lesson.auditorium.name).font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                    
+                    Spacer(minLength: 0)
+                    
+                    Text("\(Formatters.timeFormatter.string(from: lesson.startedAt))-\(Formatters.timeFormatter.string(from: lesson.endedAt))")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
                 }
+                .padding(.vertical, 4).padding(.trailing, 4)
+                Spacer()
+#warning("Implement coloring")
             }
-            
-            dataSource.supplementaryViewProvider = { collectionView, kind, indexPath in
-                switch kind {
-                case DayColumnHeaderView.identifier:
-                    return collectionView.dequeueConfiguredReusableSupplementary(using: dayHeaderRegistration, for: indexPath)
-                default:
-                    return nil
-                }
-            }
-            
-            self.dataSource = dataSource
-        }
-        
-        private func makeLayout(
-            scrollDirection: @escaping () -> UICollectionView.ScrollDirection,
-            dataSource: @escaping () -> UICollectionViewDiffableDataSource<CollectionModel.Section, [CompositionalLessonCell.Model]>
-        ) -> UICollectionViewCompositionalLayout {
-            let configuration = UICollectionViewCompositionalLayoutConfiguration()
-            configuration.scrollDirection = scrollDirection()
-            configuration.interSectionSpacing = itemSpacing
-            
-            return .init(sectionProvider: { sectionIndex, environment in
-                
-                let snapshot = dataSource().snapshot()
-                guard sectionIndex < snapshot.sectionIdentifiers.count else { return nil }
-                
-                let section = snapshot.sectionIdentifiers[sectionIndex]
-                
-                return self.makeHorizontalSection(
-                    section,
-                    environment: environment
-                )
-                
-            }, configuration: configuration)
-        }
-        
-        private func makeHorizontalSection(
-            _ section: CollectionModel.Section,
-            environment: NSCollectionLayoutEnvironment
-        ) -> NSCollectionLayoutSection {
-            
-            let maxNumberOfPairs = section.cellModels.count
-            
-            let itemHeight = 1.0 / CGFloat(maxNumberOfPairs > 0 ? maxNumberOfPairs : 1)
-            let itemSize = NSCollectionLayoutSize(
-                widthDimension: .fractionalWidth(1.0),
-                heightDimension: .fractionalHeight(itemHeight)
-            )
-            let item = NSCollectionLayoutItem(layoutSize: itemSize)
-            
-            let groupSize = NSCollectionLayoutSize(
-                widthDimension: .absolute(150.0),
-                heightDimension: .fractionalHeight(1.0)
-            )
-            let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [item])
-            group.interItemSpacing = .fixed(itemSpacing)
-            
-            // --- CHANGE 1: Use a fixed inset to push the cells down below the header ---
-            group.contentInsets = NSDirectionalEdgeInsets(
-                top: headerHeight + itemSpacing, // Header height + padding
-                leading: 0,
-                bottom: 0,
-                trailing: 0
-            )
-            
-            let header = NSCollectionLayoutBoundarySupplementaryItem(
-                layoutSize: NSCollectionLayoutSize(
-                    widthDimension: .absolute(150.0),
-                    heightDimension: .absolute(headerHeight)
-                ),
-                elementKind: DayColumnHeaderView.identifier,
-                alignment: .top
-            )
-            
-            let compositionalSection = NSCollectionLayoutSection(group: group)
-            compositionalSection.boundarySupplementaryItems = [header]
-            
-            let backgroundItem = NSCollectionLayoutDecorationItem.background(
-                elementKind: SectionBackgroundDecorationView.elementKind
-            )
-            
-            // --- CHANGE 2: Add an inset to the background to also push it down ---
-            backgroundItem.contentInsets = NSDirectionalEdgeInsets(
-                top: headerHeight + itemSpacing, // Match the group's inset
-                leading: 0,
-                bottom: 0,
-                trailing: 0
-            )
-            
-            compositionalSection.decorationItems = [backgroundItem]
-            
-            return compositionalSection
+            .background(.green.opacity(0.35))
+            .clipShape(RoundedRectangle(cornerRadius: 4))
         }
     }
 }
 
-// MARK: - LessonCollectionViewCell
-
-final class CompositionalLessonCell: UICollectionViewCell {
+struct GridBorders: View {
+    let columnCount: Int
+    let columnWidth: CGFloat
+    let itemSpacing: CGFloat
     
-    private var cells: [LessonCell] = []
-    private let stackView: UIStackView
-    
-    override init(frame: CGRect) {
-        
-        self.stackView = UIStackView()
-        self.stackView.axis = .horizontal
-        self.stackView.spacing = 4
-        self.stackView.distribution = .fillEqually
-        
-        super.init(frame: frame)
-        
-        contentView.addSubview(stackView)
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        
-        NSLayoutConstraint.activate([
-            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            stackView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            stackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
-        ])
-    }
-    
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { nil }
-    
-
-    override func prepareForReuse() {
-        super.prepareForReuse()
-        cells.removeAll()
-        stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        accessibilityElements = []
-    }
-    
-    func configure(
-        with models: [Model],
-        shouldDisplayHint: Bool,
-        formatter: DateFormatter,
-        onTap: ((_ cell: CompositionalLessonCell.LessonCell, _ model: CompositionalLessonCell.Model) -> Void)?
-    ) {
-        stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        
-        let visibleModels = models.filter { !$0.dummy }
-        
-        for model in visibleModels {
-            let cell = LessonCell()
-            cell.configure(with: model, shouldDisplayHint: shouldDisplayHint, formatter: formatter)
-            cell.onTap = onTap
-            cells.append(cell)
-            stackView.addArrangedSubview(cell)
-        }
-        
-        self.backgroundColor = .clear
-        
-        accessibilityElements = cells
-        accessibilityTraits = .none
-    }
-    
-    final class LessonCell: UIView {
-        
-        private let title: UILabel
-        private let subtitle: UILabel
-        private let hint: UILabel
-        private let decorationView: UIView
-        
-        private var model: Model?
-        
-        var onTap: ((_ cell: CompositionalLessonCell.LessonCell, _ model: CompositionalLessonCell.Model) -> Void)?
-        
-        override init(frame: CGRect) {
-            title = .init(frame: .zero)
-            title.adjustsFontForContentSizeCategory = true
-            title.font = .preferredFont(forTextStyle: .headline)
-            title.isAccessibilityElement = false
-            
-            subtitle = .init(frame: .zero)
-            subtitle.adjustsFontForContentSizeCategory = true
-            subtitle.font = .preferredFont(forTextStyle: .subheadline)
-            subtitle.isAccessibilityElement = false
-            
-            hint = .init(frame: .zero)
-            hint.adjustsFontForContentSizeCategory = true
-            hint.numberOfLines = 2
-            hint.font = .preferredFont(forTextStyle: .caption2)
-            hint.isAccessibilityElement = false
-            
-            decorationView = UIView()
-            decorationView.layer.cornerRadius = 2
-            
-            super.init(frame: frame)
-            
-            layer.cornerRadius = 4
-            
-            let stackView = UIStackView(arrangedSubviews: [title, subtitle, hint, UIView()])
-            stackView.axis = .vertical
-            stackView.spacing = 4
-            
-            let rootStackView = UIStackView(arrangedSubviews: [decorationView, stackView])
-            rootStackView.axis = .horizontal
-            rootStackView.spacing = 4
-            
-            addSubview(rootStackView)
-            rootStackView.translatesAutoresizingMaskIntoConstraints = false
-            
-            NSLayoutConstraint.activate([
-                decorationView.widthAnchor.constraint(equalToConstant: 4),
-                
-                rootStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
-                rootStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
-                rootStackView.topAnchor.constraint(equalTo: topAnchor, constant: 4),
-                rootStackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4)
-            ])
-            
-            let tapGestureRecognizer = UITapGestureRecognizer()
-            let longPressGestureRecognizer = UILongPressGestureRecognizer()
-            
-            addGestureRecognizer(tapGestureRecognizer)
-            addGestureRecognizer(longPressGestureRecognizer)
-            
-            tapGestureRecognizer.addTarget(self, action: #selector(tapGestureRecognizerTapped))
-            longPressGestureRecognizer.addTarget(self, action: #selector(longPressGestureRecognizerTapped))
-        }
-        
-        @available(*, unavailable)
-        required init?(coder: NSCoder) { nil }
-        
-        func configure(with model: Model, shouldDisplayHint: Bool, formatter: DateFormatter) {
-            guard !model.dummy else {
-                self.isHidden = true
-                return
-            }
-            self.isHidden = false
-            self.model = model
-            title.text = model.title
-            subtitle.text = model.subtitle
-            
-            if shouldDisplayHint {
-                hint.text = String(
-                    format: "%@-%@",
-                    formatter.string(from: model.startTime),
-                    formatter.string(from: model.endTime)
-                )
-            }
-            
-            isAccessibilityElement = !model.dummy
-            accessibilityHint = "Double-tap for more information"
-            accessibilityTraits = .button
-            accessibilityLabel = [title.text, subtitle.text, hint.text].compactMap(\.self).joined(separator: ". ")
-            accessibilityValue = model.type
-            
-            switch model.baseIdentifier {
-            case 0...2:
-                backgroundColor = .systemYellow.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemYellow
-                
-            case 10...12:
-                backgroundColor = .systemGreen.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemGreen
-                
-            case 20...24:
-                backgroundColor = .systemPurple.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemPurple
-                
-            case 40...41:
-                backgroundColor = .systemPink.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemPink
-                
-            case 50...55:
-                backgroundColor = .systemBlue.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemBlue
-                
-            case 60...65:
-                backgroundColor = .systemPink.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemPink
-                
-            default:
-                backgroundColor = .systemGray.withAlphaComponent(0.35)
-                decorationView.backgroundColor = .systemGray
-            }
-        }
-        
-        @objc private func tapGestureRecognizerTapped() {
-            guard model?.dummy == false else { return }
-            UIView.animate(withDuration: 0.15, animations: {
-                self.backgroundColor = self.backgroundColor?.withAlphaComponent(1.0)
-            }, completion: { [weak self] _ in
-                guard let self else { return }
-                if let model = self.model {
-                    self.onTap?(self, model)
-                }
-                
-                UIView.animate(withDuration: 0.15) {
-                    self.backgroundColor = self.backgroundColor?.withAlphaComponent(0.35)
-                }
-            })
-        }
-        
-        @objc private func longPressGestureRecognizerTapped() {
-            guard model?.dummy == false else { return }
-            UIView.animate(withDuration: 0.2) {
-                self.backgroundColor = self.backgroundColor?.withAlphaComponent(1.0)
+    var body: some View {
+        HStack(spacing: itemSpacing) {
+            ForEach(0..<columnCount, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    .frame(width: columnWidth)
             }
         }
     }
 }
 
-extension CompositionalLessonCell {
-    struct Model: nonisolated Hashable {
-        let identifier: String
-        let baseIdentifier: Int64
-        let title: String
-        let subtitle: String
-        let type: String
-        let startTime: Date
-        let endTime: Date
-        let timeZone: TimeZone
-        let number: Int
-        let dummy: Bool
+#Preview {
+    NavigationView {
+        AgendaView()
     }
 }

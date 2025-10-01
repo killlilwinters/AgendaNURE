@@ -6,7 +6,7 @@
 //
 
 extension NURE {
-    struct Group: Codable, Identifiable, Equatable {
+    struct Group: Codable, Identifiable, Equatable, Hashable {
         let id: Int
         let name: String
         let directionID, specialityID: Int?

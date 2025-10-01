@@ -6,7 +6,7 @@
 //
 
 extension NURE {
-    struct Teacher: Codable, Identifiable, Equatable {
+    struct Teacher: Codable, Identifiable, Equatable, Hashable {
         let id: Int
         let fullName, shortName: String
     }

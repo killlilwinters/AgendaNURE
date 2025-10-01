@@ -6,7 +6,7 @@
 //
 
 extension NURE {
-    struct Subject: Codable, Identifiable, Equatable {
+    struct Subject: Codable, Identifiable, Equatable, Hashable {
         let id: Int
         let title, brief: String
     }

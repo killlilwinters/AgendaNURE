@@ -5,20 +5,70 @@
 //  Created by Maksym Horobets on 30.09.2025.
 //
 
+import Foundation
+
 extension NURE {
-    struct ScheduleEntry: Codable, Identifiable, Equatable {
+    struct ScheduleEntry: Codable, Identifiable, Equatable, Hashable {
         
-        struct Auditorium: Codable, Identifiable, Equatable {
+        enum CodingKeys: String, CodingKey {
+            case id, startedAt, endedAt, type, auditorium, numberPair, subject, groups, teachers
+        }
+        
+        struct Auditorium: Codable, Identifiable, Equatable, Hashable {
             let id: Int
             let name: String
         }
         
-        let id, startedAt, endedAt: Int
+        let id: Int
+        let startedAt: Date
+        let endedAt: Date
         let type: String
         let auditorium: Auditorium
         let numberPair: Int
         let subject: Subject
         let groups: [Group]
         let teachers: [Teacher]
+        
+        // Helper properties
+        var isDummy = false
+        
+        init(
+            id: Int,
+            startedAt: Int,
+            endedAt: Int,
+            type: String,
+            auditorium: Auditorium,
+            numberPair: Int,
+            subject: Subject,
+            groups: [Group],
+            teachers: [Teacher],
+            isDummy: Bool = false
+        ) {
+            self.id = id
+            self.startedAt = Date(timeIntervalSince1970: TimeInterval(startedAt))
+            self.endedAt = Date(timeIntervalSince1970: TimeInterval(endedAt))
+            self.type = type
+            self.auditorium = auditorium
+            self.numberPair = numberPair
+            self.subject = subject
+            self.groups = groups
+            self.teachers = teachers
+            self.isDummy = isDummy
+        }
     }
+}
+
+extension NURE.ScheduleEntry {
+    static let dummy = NURE.ScheduleEntry(
+        id: Int.random(in: 0..<Int.max),
+        startedAt: .zero,
+        endedAt: .zero,
+        type: String(),
+        auditorium: .init(id: .zero, name: String()),
+        numberPair: .zero,
+        subject: .init(id: .zero, title: String(), brief: String()),
+        groups: [],
+        teachers: [],
+        isDummy: true
+    )
 }
