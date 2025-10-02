@@ -7,8 +7,18 @@
 
 import Foundation
 
+enum FileCachesError: Error {
+    case directoryCreationFailed(underlying: Error)
+    case fileNotFound(key: String)
+    case readFailed(key: String, underlying: Error)
+    case decodeFailed(key: String, underlying: Error)
+    case encodeFailed(underlying: Error)
+    case writeFailed(key: String, underlying: Error)
+    case removeFailed(key: String, underlying: Error)
+    case clearAllFailed(underlying: Error)
+}
+
 final class FileCachesManager: CachesManager {
-    
     private let fileManager: FileManager
     private let directoryURL: URL
     
@@ -16,43 +26,69 @@ final class FileCachesManager: CachesManager {
         self.fileManager = FileManager.default
         let cachesDir = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first!
         self.directoryURL = cachesDir.appendingPathComponent(folderName, isDirectory: true)
-        
+    }
+    
+    private func ensureDirectoryExists() throws {
         if !fileManager.fileExists(atPath: directoryURL.path) {
-            try? fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+            do {
+                try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+            } catch {
+                throw FileCachesError.directoryCreationFailed(underlying: error)
+            }
         }
     }
     
-    func load<T: Codable>(for key: String) -> T? {
+    func load<T: Codable>(for key: String) throws -> T {
         let fileURL = fileURLForKey(key)
-        guard fileManager.fileExists(atPath: fileURL.path) else { return nil }
+        guard fileManager.fileExists(atPath: fileURL.path) else {
+            throw FileCachesError.fileNotFound(key: key)
+        }
         
         do {
             let data = try Data(contentsOf: fileURL)
-            return try JSONDecoder().decode(T.self, from: data)
+            do {
+                return try JSONDecoder().decode(T.self, from: data)
+            } catch {
+                throw FileCachesError.decodeFailed(key: key, underlying: error)
+            }
         } catch {
-            print("Failed to load cache for key \(key): \(error)")
-            return nil
+            throw FileCachesError.readFailed(key: key, underlying: error)
         }
     }
     
-    func save<T: Codable>(_ object: T, for key: String) {
+    func save<T: Codable>(_ object: T, for key: String) throws {
         let fileURL = fileURLForKey(key)
         do {
             let data = try JSONEncoder().encode(object)
-            try data.write(to: fileURL, options: .atomic)
+            do {
+                try data.write(to: fileURL, options: .atomic)
+            } catch {
+                throw FileCachesError.writeFailed(key: key, underlying: error)
+            }
         } catch {
-            print("Failed to save cache for key \(key): \(error)")
+            throw FileCachesError.encodeFailed(underlying: error)
         }
     }
     
-    func clear(for key: String) {
+    func clear(for key: String) throws {
         let fileURL = fileURLForKey(key)
-        try? fileManager.removeItem(at: fileURL)
+        guard fileManager.fileExists(atPath: fileURL.path) else {
+            throw FileCachesError.fileNotFound(key: key)
+        }
+        do {
+            try fileManager.removeItem(at: fileURL)
+        } catch {
+            throw FileCachesError.removeFailed(key: key, underlying: error)
+        }
     }
     
-    func clearAll() {
-        try? fileManager.removeItem(at: directoryURL)
-        try? fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+    func clearAll() throws {
+        do {
+            try fileManager.removeItem(at: directoryURL)
+            try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+        } catch {
+            throw FileCachesError.clearAllFailed(underlying: error)
+        }
     }
     
     // MARK: - Helpers

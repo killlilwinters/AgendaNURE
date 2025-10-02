@@ -26,14 +26,14 @@ final class LiveNUREManager: NUREManager {
         // Load initial data from cache on startup.
         // This operation is silent and doesn't throw.
         Task {
-            self.groups = getCachedGroups()?.groups ?? []
+            self.groups = (try? getCachedGroups()?.groups) ?? []
         }
     }
 
     // MARK: - Groups
     func getGroups() async throws {
         // Use cache if it's fresh. This path doesn't throw.
-        if let cached = getCachedGroups(), !isCacheExpired(cached.fetchedAt) {
+        if let cached = try getCachedGroups(), !isCacheExpired(cached.fetchedAt) {
             self.groups = cached.groups
             return
         }
@@ -50,7 +50,7 @@ final class LiveNUREManager: NUREManager {
         }
         
         // 2. Check disk cache
-        if let cachedSchedule: Schedule = cache.load(for: "schedule_\(groupIdentifier)"), !isCacheExpired(cachedSchedule.fetchedAt) {
+        if let cachedSchedule: Schedule = try cache.load(for: "schedule_\(groupIdentifier)"), !isCacheExpired(cachedSchedule.fetchedAt) {
             self.schedules[groupIdentifier] = cachedSchedule
             return
         }
@@ -65,7 +65,7 @@ final class LiveNUREManager: NUREManager {
         do {
             let fetchedGroups: [NURE.Group] = try await network.makeRequest(with: url, method: .get)
             let groupCache = GroupsCache(groups: fetchedGroups, fetchedAt: Date())
-            cache.save(groupCache, for: "groups_list")
+            try cache.save(groupCache, for: "groups_list")
             self.groups = fetchedGroups
         } catch {
             throw NUREError.networkError(error)
@@ -83,7 +83,7 @@ final class LiveNUREManager: NUREManager {
             let newSchedule = Schedule(groupId: groupIdentifier, entries: entries, fetchedAt: Date())
 
             if schedules[groupIdentifier] != newSchedule {
-                cache.save(newSchedule, for: "schedule_\(groupIdentifier)")
+                try cache.save(newSchedule, for: "schedule_\(groupIdentifier)")
                 self.schedules[groupIdentifier] = newSchedule
             }
         } catch {
@@ -91,8 +91,8 @@ final class LiveNUREManager: NUREManager {
         }
     }
     
-    private func getCachedGroups() -> GroupsCache? {
-        return cache.load(for: "groups_list")
+    private func getCachedGroups() throws -> GroupsCache? {
+        return try cache.load(for: "groups_list")
     }
     
     private func isCacheExpired(_ fetchDate: Date) -> Bool {
