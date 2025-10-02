@@ -9,7 +9,7 @@ import SwiftUI
 
 @main
 struct AgendaNUREApp: App {
-    @State private var nureManager = MockNUREManager()
+    @State private var nureManager = LiveNUREManager()
     
     var body: some Scene {
         WindowGroup {

@@ -53,7 +53,11 @@ struct GroupListView: View {
     }
     
     func getGroups() async {
-        try? await nureManager.getGroups()
+        do {
+            try await nureManager.getGroups()
+        } catch {
+            print(error)
+        }
     }
 }
 

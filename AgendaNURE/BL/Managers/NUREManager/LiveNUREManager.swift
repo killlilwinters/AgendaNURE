@@ -33,7 +33,7 @@ final class LiveNUREManager: NUREManager {
     // MARK: - Groups
     func getGroups() async throws {
         // Use cache if it's fresh. This path doesn't throw.
-        if let cached = try getCachedGroups(), !isCacheExpired(cached.fetchedAt) {
+        if let cached = try? getCachedGroups(), !isCacheExpired(cached.fetchedAt) {
             self.groups = cached.groups
             return
         }
@@ -50,7 +50,7 @@ final class LiveNUREManager: NUREManager {
         }
         
         // 2. Check disk cache
-        if let cachedSchedule: Schedule = try cache.load(for: "schedule_\(groupIdentifier)"), !isCacheExpired(cachedSchedule.fetchedAt) {
+        if let cachedSchedule: Schedule = try? cache.load(for: "schedule_\(groupIdentifier)"), !isCacheExpired(cachedSchedule.fetchedAt) {
             self.schedules[groupIdentifier] = cachedSchedule
             return
         }
@@ -63,7 +63,8 @@ final class LiveNUREManager: NUREManager {
     private func refreshGroups() async throws {
         let url = baseURL.appendingPathComponent("groups")
         do {
-            let fetchedGroups: [NURE.Group] = try await network.makeRequest(with: url, method: .get)
+            let fetchedResponse: Response<NURE.Group> = try await network.makeRequest(with: url, method: .get)
+            let fetchedGroups = fetchedResponse.data
             let groupCache = GroupsCache(groups: fetchedGroups, fetchedAt: Date())
             try cache.save(groupCache, for: "groups_list")
             self.groups = fetchedGroups
@@ -79,7 +80,8 @@ final class LiveNUREManager: NUREManager {
             .appendingPathComponent("schedule")
 
         do {
-            let entries: [NURE.ScheduleEntry] = try await network.makeRequest(with: url, method: .get)
+            let entriesResponse: Response<NURE.ScheduleEntry> = try await network.makeRequest(with: url, method: .get)
+            let entries = entriesResponse.data
             let newSchedule = Schedule(groupId: groupIdentifier, entries: entries, fetchedAt: Date())
 
             if schedules[groupIdentifier] != newSchedule {

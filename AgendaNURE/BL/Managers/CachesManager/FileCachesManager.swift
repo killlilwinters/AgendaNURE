@@ -40,11 +40,13 @@ final class FileCachesManager: CachesManager {
     
     func load<T: Codable>(for key: String) throws -> T {
         let fileURL = fileURLForKey(key)
-        guard fileManager.fileExists(atPath: fileURL.path) else {
-            throw FileCachesError.fileNotFound(key: key)
-        }
         
         do {
+            try ensureDirectoryExists()
+            guard fileManager.fileExists(atPath: fileURL.path) else {
+                throw FileCachesError.fileNotFound(key: key)
+            }
+            
             let data = try Data(contentsOf: fileURL)
             do {
                 return try JSONDecoder().decode(T.self, from: data)
@@ -59,6 +61,7 @@ final class FileCachesManager: CachesManager {
     func save<T: Codable>(_ object: T, for key: String) throws {
         let fileURL = fileURLForKey(key)
         do {
+            try ensureDirectoryExists()
             let data = try JSONEncoder().encode(object)
             do {
                 try data.write(to: fileURL, options: .atomic)
@@ -84,6 +87,7 @@ final class FileCachesManager: CachesManager {
     
     func clearAll() throws {
         do {
+            try ensureDirectoryExists()
             try fileManager.removeItem(at: directoryURL)
             try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
         } catch {

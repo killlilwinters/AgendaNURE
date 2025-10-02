@@ -87,30 +87,70 @@ final class ScheduleViewModel {
 
 // MARK: - Main SwiftUI Views
 
+import SwiftUI
+
 struct AgendaView: View {
     @Environment(\.nureManager) var nureManager
+    @AppStorage(SharedAppValues.UserDefaults.savedGroups)
+    private var savedGroups: [NURE.Group] = []
+    
+    @State private var selectedGroup: NURE.Group?
     
     var body: some View {
         Group {
-            if let entries = nureManager.schedules[0]?.entries, !entries.isEmpty {
+            if let selectedGroup,
+               let entries = nureManager.schedules[selectedGroup.id]?.entries,
+               !entries.isEmpty {
                 ScheduleView(schedule: entries)
             } else {
                 ProgressView()
             }
         }
         .task(loadEntries)
-        .navigationTitle("Schedule")
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Menu {
+                    ForEach(savedGroups) { group in
+                        Button {
+                            selectedGroup = group
+                            Task { await loadEntries() }
+                        } label: {
+                            HStack {
+                                Text(group.name)
+                                if selectedGroup == group {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(selectedGroup?.name ?? "Select group")
+                            .font(.headline)
+                        Image(systemName: "chevron.down")
+                            .font(.subheadline)
+                    }
+                }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if selectedGroup == nil {
+                selectedGroup = savedGroups.first
+            }
+        }
     }
     
     private func loadEntries() async {
+        guard let selectedGroup else { return }
         do {
-            try await nureManager.getEntries(for: 0)
+            try await nureManager.getEntries(for: selectedGroup.id)
         } catch {
             print(error)
         }
     }
 }
+
 
 struct ScheduleView: View {
     @State private var viewModel = ScheduleViewModel()
