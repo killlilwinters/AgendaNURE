@@ -12,6 +12,8 @@ struct SavedGroupListView: View {
         case addGroup
     }
     
+    @Environment(\.cachesManager) var cachesManager
+    
     @AppStorage(SharedAppValues.UserDefaults.savedGroups)
     var savedGroups: [NURE.Group] = []
     
@@ -20,6 +22,14 @@ struct SavedGroupListView: View {
             if !savedGroups.isEmpty {
                 List(savedGroups) { group in
                     Text(group.name)
+                        .swipeActions {
+                            Button(role: .destructive) {
+                                savedGroups.removeAll { $0.id == group.id }
+                                try? cachesManager.clear(for: "schedule_\(group.id)")
+                            } label: {
+                                Label("Delete", systemImage: "trash.fill")
+                            }
+                        }
                 }
             } else {
                 ContentUnavailableView(

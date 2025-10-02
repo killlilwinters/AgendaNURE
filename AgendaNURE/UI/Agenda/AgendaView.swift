@@ -107,6 +107,9 @@ struct AgendaView: View {
             }
         }
         .task(loadEntries)
+        .onChange(of: selectedGroup) {
+            Task { await loadEntries() }
+        }
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Menu {
@@ -162,22 +165,32 @@ struct ScheduleView: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                // --- Header Row ---
-                HeaderScrollView(
-                    headers: viewModel.dayHeaders,
-                    columnWidth: columnWidth,
-                    itemSpacing: itemSpacing,
-                    headerHeight: headerHeight
-                )
-                
-                // --- Grid ---
-                GridScrollView(
-                    viewModel: viewModel,
-                    columnWidth: columnWidth,
-                    itemSpacing: itemSpacing
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    // --- Header Row ---
+                    HStack(spacing: itemSpacing) {
+                        ForEach(viewModel.dayHeaders) { header in
+                            DayHeaderView(date: header.date)
+                                .frame(width: columnWidth, height: headerHeight)
+                                .id(header.id.dayID)
+                        }
+                    }
+                    .padding(.horizontal)
+                    
+                    // --- Grid ---
+                    GridScrollView(
+                        viewModel: viewModel,
+                        columnWidth: columnWidth,
+                        itemSpacing: itemSpacing
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .onChange(of: viewModel.dayHeaders) {
+                    let todayID = Date().dayID
+                    withAnimation(.interactiveSpring(duration: 0.5)) {
+                        proxy.scrollTo(todayID, anchor: .leading)
+                    }
+                }
             }
         }
         .onAppear {
@@ -186,25 +199,7 @@ struct ScheduleView: View {
     }
 }
 
-// MARK: - Header and Grid ScrollViews
-
-struct HeaderScrollView: View {
-    let headers: [DayHeaderModel]
-    let columnWidth: CGFloat
-    let itemSpacing: CGFloat
-    let headerHeight: CGFloat
-    
-    var body: some View {
-        HStack(spacing: itemSpacing) {
-            ForEach(headers) { header in
-                DayHeaderView(date: header.date)
-                    .frame(width: columnWidth, height: headerHeight)
-            }
-        }
-        .padding(.horizontal)
-    }
-}
-
+// MARK: - GridScrollView
 struct GridScrollView: View {
     var viewModel: ScheduleViewModel
     let columnWidth: CGFloat
@@ -268,9 +263,8 @@ struct LessonCellView: View {
     var body: some View {
         VStack {
             HStack(spacing: 4) {
-#warning("Implement coloring")
                 Rectangle()
-                    .fill(.green)
+                    .fill(lesson.type.color)
                     .frame(width: 4)
                     .padding(.horizontal, 2)
                 
@@ -292,9 +286,8 @@ struct LessonCellView: View {
                 }
                 .padding(.vertical, 4).padding(.trailing, 4)
                 Spacer()
-#warning("Implement coloring")
             }
-            .background(.green.opacity(0.35))
+            .background(lesson.type.color.opacity(0.35))
             .clipShape(RoundedRectangle(cornerRadius: 4))
         }
     }

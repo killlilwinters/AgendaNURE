@@ -5,7 +5,7 @@
 //  Created by Maksym Horobets on 30.09.2025.
 //
 
-import Foundation
+import SwiftUI
 
 extension NURE {
     struct ScheduleEntry: Codable, Identifiable, Equatable, Hashable {
@@ -19,10 +19,26 @@ extension NURE {
             let name: String
         }
         
+        enum EntryType: String, Codable {
+            case lecture = "Лк"
+            case practical = "Пз"
+            case laboratory = "Лб"
+            case consultation = "Конс"
+            
+            var color: Color {
+                switch self {
+                case .lecture: .orange
+                case .practical: .green
+                case .laboratory: .purple
+                case .consultation: .blue
+                }
+            }
+        }
+        
         let id: Int
         let startedAt: Int
         let endedAt: Int
-        let type: String
+        let type: EntryType
         let auditorium: Auditorium
         let numberPair: Int
         let subject: Subject
@@ -50,7 +66,7 @@ extension NURE {
             self.id = id
             self.startedAt = startedAt
             self.endedAt = endedAt
-            self.type = type
+            self.type = EntryType(rawValue: type) ?? .lecture
             self.auditorium = auditorium
             self.numberPair = numberPair
             self.subject = subject

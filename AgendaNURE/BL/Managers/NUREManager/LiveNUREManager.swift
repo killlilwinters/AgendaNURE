@@ -12,6 +12,7 @@ import Observation
 final class LiveNUREManager: NUREManager {
     private let baseURL = URL(string: "https://sh.mindenit.org/api")!
     private let network: NetworkManager
+    
     private let cache: any CachesManager
     private let ttl: TimeInterval = 7 * 24 * 60 * 60 // 1 week
 
