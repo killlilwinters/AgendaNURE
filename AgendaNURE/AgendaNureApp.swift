@@ -9,8 +9,9 @@ import SwiftUI
 
 @main
 struct AgendaNUREApp: App {
-    @State private var nureManager = LiveNUREManager()
-    @State private var cachesManager = FileCachesManager()
+    @State private var nextEventTracker: NextEventTracker
+    @State private var nureManager: LiveNUREManager
+    @State private var cachesManager: FileCachesManager
     
     var body: some Scene {
         WindowGroup {
@@ -23,19 +24,23 @@ struct AgendaNUREApp: App {
     init() {
         let cachesManager = FileCachesManager()
         let nureManager = LiveNUREManager(cache: cachesManager)
+        let nextEventTracker = LiveNextEventTracker()
         
+        self.nextEventTracker = nextEventTracker
         self.nureManager = nureManager
         self.cachesManager = cachesManager
     }
 }
 struct NUREManagerKey: EnvironmentKey {
-    // you can also set the real user service as the default value
     static let defaultValue: any NUREManager = MockNUREManager()
 }
 
 struct CachesManagerKey: EnvironmentKey {
-    // you can also set the real user service as the default value
     static let defaultValue: any CachesManager = FileCachesManager()
+}
+
+struct NextEventTrackerKey: EnvironmentKey {
+    static let defaultValue: any NextEventTracker = LiveNextEventTracker()
 }
 
 extension EnvironmentValues {
@@ -47,4 +52,9 @@ extension EnvironmentValues {
         get { self[CachesManagerKey.self] }
         set { self[CachesManagerKey.self] = newValue }
     }
+    var nextEventTracker: any NextEventTracker {
+        get { self[NextEventTrackerKey.self] }
+        set { self[NextEventTrackerKey.self] = newValue }
+    }
 }
+

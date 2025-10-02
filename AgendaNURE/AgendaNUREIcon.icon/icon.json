@@ -1,0 +1,53 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.53012,0.80480,1.00000,1.00000",
+      "display-p3:0.54013,0.52124,0.96783,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : "automatic",
+          "glass" : true,
+          "image-name" : "clock-watch-svgrepo-com.svg",
+          "name" : "clock-watch-svgrepo-com",
+          "position" : {
+            "scale" : 0.71,
+            "translation-in-points" : [
+              212.671875,
+              65.8
+            ]
+          }
+        },
+        {
+          "glass" : true,
+          "image-name" : "university-svgrepo-com.svg",
+          "name" : "university-svgrepo-com",
+          "position" : {
+            "scale" : 1.7,
+            "translation-in-points" : [
+              0,
+              -20
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

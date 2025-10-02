@@ -91,6 +91,8 @@ import SwiftUI
 
 struct AgendaView: View {
     @Environment(\.nureManager) var nureManager
+    @Environment(\.nextEventTracker) var nextEventTracker
+    
     @AppStorage(SharedAppValues.UserDefaults.savedGroups)
     private var savedGroups: [NURE.Group] = []
     
@@ -103,7 +105,7 @@ struct AgendaView: View {
                !entries.isEmpty {
                 
                 VStack {
-                    if let next = entries.nextEvent() {
+                    if let next = nextEventTracker.nextEvent {
                         switch next {
                         case .inProgress(let entry, let nextDate):
                             Text("Currently in: ") + Text("\(entry.subject.brief)").bold()
@@ -121,9 +123,6 @@ struct AgendaView: View {
             }
         }
         .task(loadEntries)
-        .onChange(of: selectedGroup) {
-            Task { await loadEntries() }
-        }
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Menu {
@@ -170,6 +169,8 @@ struct AgendaView: View {
 
 
 struct ScheduleView: View {
+    @Environment(\.nextEventTracker) var nextEventTracker
+    
     @State private var viewModel = ScheduleViewModel()
     let schedule: [NURE.ScheduleEntry]
     
@@ -209,6 +210,7 @@ struct ScheduleView: View {
         }
         .onAppear {
             viewModel.processSchedule(schedule)
+            nextEventTracker.schedule = schedule
         }
     }
 }
@@ -288,7 +290,7 @@ struct LessonCellView: View {
     let lesson: NURE.ScheduleEntry
     
     var body: some View {
-        VStack {
+        VStack(alignment: .leading) {
             HStack(spacing: 4) {
                 Rectangle()
                     .fill(lesson.type.color)
@@ -310,9 +312,18 @@ struct LessonCellView: View {
                         .font(.caption2)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
+                    
+                    let now = Date.now.timeIntervalSince1970
+                    let start = lesson.startedAtDate.timeIntervalSince1970
+                    let end = lesson.endedAtDate.timeIntervalSince1970
+                    let duration = end - start
+
+                    let progress = max(0, min(now - start, duration))
+
+                    ProgressView(value: progress, total: duration)
+                        .progressViewStyle(.linear)
                 }
                 .padding(.vertical, 4).padding(.trailing, 4)
-                Spacer()
             }
             .background(lesson.type.color.opacity(0.35))
             .clipShape(RoundedRectangle(cornerRadius: 4))
