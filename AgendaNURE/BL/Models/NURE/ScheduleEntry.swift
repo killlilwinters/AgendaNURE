@@ -90,4 +90,21 @@ extension NURE.ScheduleEntry {
         teachers: [],
         isDummy: true
     )
+    
+    static let mock = NURE.ScheduleEntry(
+        id: 36_890,
+        startedAt: 1_765_278_600,
+        endedAt: 1_765_284_300,
+        type: "Пз",
+        auditorium: .init(id: -3, name: "DL"),
+        numberPair: 4,
+        subject: .init(id: 11_252_162, title: "Finances / Фінанси", brief: "Fin"),
+        groups: [
+            .init(id: 11_624_675, name: "ЕЕКі-24-1", directionID: nil, specialityID: nil)
+        ],
+        teachers: [
+            .init(id: 2_372, fullName: "Овсюченко Юрій Вікторович", shortName: "Овсюченко Ю. В.")
+        ],
+        isDummy: true
+    )
 }

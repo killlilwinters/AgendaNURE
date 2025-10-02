@@ -101,6 +101,20 @@ struct AgendaView: View {
             if let selectedGroup,
                let entries = nureManager.schedules[selectedGroup.id]?.entries,
                !entries.isEmpty {
+                
+                VStack {
+                    if let next = entries.nextEvent() {
+                        switch next {
+                        case .inProgress(let entry, let nextDate):
+                            Text("Currently in: ") + Text("\(entry.subject.brief)").bold()
+                            Text("Ends at: ") + Text(nextDate, style: .timer).bold()
+                        case .waiting(let entry, let nextDate):
+                            Text("Next entry: ") + Text("\(entry.subject.brief)").bold()
+                            Text("Starts in: ") + Text(nextDate, style: .timer).bold()
+                        }
+                    }
+                }
+                
                 ScheduleView(schedule: entries)
             } else {
                 ProgressView()
@@ -206,20 +220,21 @@ struct GridScrollView: View {
     let itemSpacing: CGFloat
     
     var body: some View {
-        LazyHGrid(rows: viewModel.gridRows, spacing: itemSpacing) {
-            ForEach(viewModel.gridItems) { pair in
-                PairCellView(pair: pair)
-                    .frame(width: columnWidth)
+        ZStack {
+            LazyHGrid(rows: viewModel.gridRows, spacing: itemSpacing) {
+                ForEach(viewModel.gridItems) { pair in
+                    PairCellView(pair: pair)
+                        .frame(width: columnWidth)
+                }
             }
-        }
-        .padding()
-        .overlay(
+            .padding()
+            
             GridBorders(
                 columnCount: viewModel.columnCount,
                 columnWidth: columnWidth,
                 itemSpacing: itemSpacing
             )
-        )
+        }
     }
 }
 
@@ -244,15 +259,27 @@ struct DayHeaderView: View {
 struct PairCellView: View {
     let pair: PairViewModel
     
+    @State private var selectedLesson: NURE.ScheduleEntry?
+    
     var body: some View {
         HStack(spacing: 4) {
             ForEach(pair.lessons) { lesson in
                 if !lesson.isDummy {
-                    LessonCellView(lesson: lesson)
+                    Button {
+                        selectedLesson = lesson
+                    } label: {
+                        LessonCellView(lesson: lesson)
+                    }
+                    .buttonStyle(.plain)
                 } else {
                     Spacer()
                 }
             }
+        }
+        .sheet(item: $selectedLesson) { lesson in
+            LessonDetailView(lesson: lesson)
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
         }
     }
 }
