@@ -89,15 +89,13 @@ final class ScheduleViewModel {
 
 struct AgendaView: View {
     @Environment(\.nureManager) var nureManager
-    @State private var loadedEntries: [NURE.ScheduleEntry] = []
     
     var body: some View {
         Group {
-            if loadedEntries.isEmpty {
-                ProgressView()
-                    .task(loadEntries)
+            if let entries = nureManager.schedules[0]?.entries, !entries.isEmpty {
+                ScheduleView(schedule: entries)
             } else {
-                ScheduleView(schedule: loadedEntries)
+                ProgressView()
             }
         }
         .task(loadEntries)
@@ -107,8 +105,7 @@ struct AgendaView: View {
     
     private func loadEntries() async {
         do {
-            let entries = try await nureManager.getEntries(for: 0)
-            loadedEntries = entries
+            try await nureManager.getEntries(for: 0)
         } catch {
             print(error)
         }

@@ -9,7 +9,6 @@ import SwiftUI
 
 struct GroupListView: View {
     @State private var isSearching = true
-    @State private var loadedGroups: [NURE.Group] = []
     @State private var searchText: String = ""
     
     @Environment(\.dismiss) var dismiss
@@ -20,15 +19,15 @@ struct GroupListView: View {
     
     var filteredGroups: [NURE.Group] {
         if searchText.isEmpty {
-            return loadedGroups
+            return nureManager.groups
         } else {
-            return loadedGroups.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+            return nureManager.groups.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
         }
     }
     
     var body: some View {
         Group {
-            if !loadedGroups.isEmpty {
+            if !nureManager.groups.isEmpty {
                 List(filteredGroups) { group in
                     Button {
                         if !savedGroups.contains(group) {
@@ -54,8 +53,7 @@ struct GroupListView: View {
     }
     
     func getGroups() async {
-        let groups = try? await nureManager.getGroups()
-        loadedGroups = groups ?? []
+        try? await nureManager.getGroups()
     }
 }
 

@@ -6,23 +6,39 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 final class MockNUREManager: NUREManager {
-    func getGroups() async throws -> [NURE.Group] {
-        let url = Bundle.main.url(forResource: "groups", withExtension: "json")!
-        let data = try Data(contentsOf: url)
-        
-        let decoded = try JSONDecoder().decode(Response<NURE.Group>.self, from: data)
-        
-        return decoded.data
-    }
+    var groups: [NURE.Group] = []
+    var schedules: [NURE.Group.ID: Schedule] = [:]
     
-    func getEntries(for groupIdentifier: NURE.Group.ID) async throws -> [NURE.ScheduleEntry] {
-        let url = Bundle.main.url(forResource: "schedule", withExtension: "json")!
-        let data = try Data(contentsOf: url)
-        
-        let decoded = try JSONDecoder().decode(Response<NURE.ScheduleEntry>.self, from: data)
-        
-        return decoded.data
+    /// Set this to true to test error states in your views.
+    var shouldThrowError = false
+
+    func getGroups() async throws {
+        if shouldThrowError {
+            throw NUREError.noDataFound
+        }
+    
+        guard let url = Bundle.main.url(forResource: "groups", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(Response<NURE.Group>.self, from: data) else {
+            return
+        }
+        self.groups = decoded.data
+    }
+
+    func getEntries(for groupIdentifier: NURE.Group.ID) async throws {
+        if shouldThrowError {
+            throw NUREError.networkError(URLError(.notConnectedToInternet))
+        }
+
+        guard let url = Bundle.main.url(forResource: "schedule", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(Response<NURE.ScheduleEntry>.self, from: data) else {
+            return
+        }
+        self.schedules[groupIdentifier] = Schedule(groupId: groupIdentifier, entries: decoded.data, fetchedAt: Date())
     }
 }
