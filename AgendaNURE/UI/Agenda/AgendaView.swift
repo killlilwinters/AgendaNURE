@@ -326,7 +326,7 @@ struct GridBorders: View {
     let itemSpacing: CGFloat
     
     var body: some View {
-        HStack(spacing: itemSpacing) {
+        LazyHStack(spacing: itemSpacing) {
             ForEach(0..<columnCount, id: \.self) { _ in
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.gray.opacity(0.3), lineWidth: 1)
