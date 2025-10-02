@@ -20,14 +20,17 @@ extension NURE {
         }
         
         let id: Int
-        let startedAt: Date
-        let endedAt: Date
+        let startedAt: Int
+        let endedAt: Int
         let type: String
         let auditorium: Auditorium
         let numberPair: Int
         let subject: Subject
         let groups: [Group]
         let teachers: [Teacher]
+        
+        var startedAtDate: Date { Date(timeIntervalSince1970: TimeInterval(startedAt)) }
+        var endedAtDate: Date { Date(timeIntervalSince1970: TimeInterval(endedAt)) }
         
         // Helper properties
         var isDummy = false
@@ -45,8 +48,8 @@ extension NURE {
             isDummy: Bool = false
         ) {
             self.id = id
-            self.startedAt = Date(timeIntervalSince1970: TimeInterval(startedAt))
-            self.endedAt = Date(timeIntervalSince1970: TimeInterval(endedAt))
+            self.startedAt = startedAt
+            self.endedAt = endedAt
             self.type = type
             self.auditorium = auditorium
             self.numberPair = numberPair

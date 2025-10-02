@@ -38,12 +38,12 @@ final class ScheduleViewModel {
         
         let firstDate = calendar.startOfDay(
             for: schedule
-                .min(by: { $0.startedAt < $1.endedAt })!.startedAt
+                .min(by: { $0.startedAtDate < $1.endedAtDate })!.startedAtDate
         )
         let lastEventDate = calendar.startOfDay(
             for:
                 schedule.max(
-                    by: { $0.startedAt < $1.endedAt })!.startedAt
+                    by: { $0.startedAtDate < $1.endedAtDate })!.startedAtDate
         )
         let lastDate = calendar.date(byAdding: .day, value: 5, to: lastEventDate)!
         
@@ -65,7 +65,7 @@ final class ScheduleViewModel {
         
         let groupedByDay = Dictionary(
             grouping: schedule,
-            by: { calendar.startOfDay(for: $0.startedAt) }
+            by: { calendar.startOfDay(for: $0.startedAtDate) }
         )
         
         var flattenedGridItems: [PairViewModel] = []
@@ -285,7 +285,7 @@ struct LessonCellView: View {
                     
                     Spacer(minLength: 0)
                     
-                    Text("\(Formatters.timeFormatter.string(from: lesson.startedAt))-\(Formatters.timeFormatter.string(from: lesson.endedAt))")
+                    Text("\(Formatters.timeFormatter.string(from: lesson.startedAtDate))-\(Formatters.timeFormatter.string(from: lesson.endedAtDate))")
                         .font(.caption2)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
