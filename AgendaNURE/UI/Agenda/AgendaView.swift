@@ -68,7 +68,7 @@ struct AgendaView: View {
                         Task { await loadEntries() }
                     }
                     .buttonStyle(.borderedProminent)
-                    .padding(.top)
+                    .padding()
                 }
             }
         }
@@ -146,10 +146,9 @@ struct AgendaView: View {
               !nureManager.schedules.keys.contains(selectedGroup.id) else { return }
         do {
             try await nureManager.getEntries(for: selectedGroup.id)
+        } catch is CancellationError {
+            return
         } catch {
-            if (error as NSError).code == NSURLErrorCancelled {
-                return // Ignore cancellation
-            }
             lastError = error
         }
     }
