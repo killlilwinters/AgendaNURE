@@ -118,6 +118,7 @@ struct ScheduleView: View {
                         itemSpacing: itemSpacing
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.bottom)
                 }
                 .onChange(of: viewModel.dayHeaders) {
                     let todayID = Date().dayID
