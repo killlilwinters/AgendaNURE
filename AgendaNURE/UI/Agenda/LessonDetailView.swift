@@ -20,13 +20,27 @@ struct LessonDetailView: View {
                     .padding()
                 Divider()
                 VStack(alignment: .leading) {
-                    Text("Type: \(lesson.type.rawValue)")
-                    Text("Teachers: \(lesson.teachers.map(\.fullName).joined(separator: ", "))")
-                    Text("Groups: \(lesson.groups.map(\.name).joined(separator: ", "))")
-                    Text("Date: \(lesson.startedAtDate.formatted(.dateTime.weekday(.wide).day().month(.wide).year()))")
-                    
-                    Text("Time: \(lesson.startedAtDate.formatted(.dateTime.hour().minute()))-\(lesson.endedAtDate.formatted(.dateTime.hour().minute()))")
+                    Text("Type: ")
+                        .bold() +
+                    Text(lesson.type.rawValue)
+
+                    Text("Teachers: ")
+                        .bold() +
+                    Text(lesson.teachers.map(\.fullName).joined(separator: ", "))
+
+                    Text("Groups: ")
+                        .bold() +
+                    Text(lesson.groups.map(\.name).joined(separator: ", "))
+
+                    Text("Date: ")
+                        .bold() +
+                    Text(lesson.startedAtDate.formatted(.dateTime.weekday(.wide).day().month(.wide).year()))
+
+                    Text("Time: ")
+                        .bold() +
+                    Text("\(lesson.startedAtDate.formatted(.dateTime.hour().minute()))-\(lesson.endedAtDate.formatted(.dateTime.hour().minute()))")
                 }
+
                 .frame(maxWidth: .infinity, alignment: .leading) // keeps children aligned left
                 .padding()
             }
