@@ -8,5 +8,6 @@
 enum SharedAppValues {
     enum UserDefaults {
         static let savedGroups: String = "SAVED_GROUPS"
+        static let launchTimes: String = "LAUNCH_TIMES"
     }
 }

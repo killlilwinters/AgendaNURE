@@ -23,6 +23,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .navigationTitle("Settings")
     }
     
     var aboutApp: some View {

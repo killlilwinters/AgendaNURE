@@ -6,8 +6,12 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct MainTabView: View {
+    @Environment(\.requestReview) private var requestReview
+    @AppStorage(SharedAppValues.UserDefaults.launchTimes) var launchTimes: Int = 0
+    
     var body: some View {
         TabView {
             
@@ -29,6 +33,14 @@ struct MainTabView: View {
                 }
             }
             
+        }
+        .onAppear {
+            launchTimes += 1
+            
+            if launchTimes >= 3 {
+                requestReview()
+                launchTimes = 0
+            }
         }
     }
 }
