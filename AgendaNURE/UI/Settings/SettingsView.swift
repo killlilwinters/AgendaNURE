@@ -24,6 +24,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
     }
     
     var aboutApp: some View {
