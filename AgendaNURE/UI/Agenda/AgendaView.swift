@@ -150,6 +150,7 @@ struct AgendaView: View {
             if (error as NSError).code == NSURLErrorCancelled {
                 return // Ignore cancellation
             }
+            print(error)
             lastError = error
         }
     }

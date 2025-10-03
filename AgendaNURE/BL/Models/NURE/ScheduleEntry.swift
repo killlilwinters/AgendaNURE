@@ -20,23 +20,28 @@ extension NURE {
         }
         
         enum EntryType: String, Codable {
-            case pass = "Зал"
             case lecture = "Лк"
             case practical = "Пз"
             case laboratory = "Лб"
             case consultation = "Конс"
+            case pass = "Зал"
+            case exam = "Екз"
+            case termPaper = "КП/КР"
             
             var color: Color {
                 switch self {
-                case .pass: .red
                 case .lecture: .orange
                 case .practical: .green
                 case .laboratory: .purple
                 case .consultation: .blue
+                case .pass: .red
+                case .exam: .pink
+                case .termPaper: .red
                 }
             }
         }
-        
+
+
         let id: Int
         let startedAt: Int
         let endedAt: Int
