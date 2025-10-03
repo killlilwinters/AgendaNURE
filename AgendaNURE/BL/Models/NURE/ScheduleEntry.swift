@@ -20,6 +20,7 @@ extension NURE {
         }
         
         enum EntryType: String, Codable {
+            case pass = "Зал"
             case lecture = "Лк"
             case practical = "Пз"
             case laboratory = "Лб"
@@ -27,6 +28,7 @@ extension NURE {
             
             var color: Color {
                 switch self {
+                case .pass: .red
                 case .lecture: .orange
                 case .practical: .green
                 case .laboratory: .purple

@@ -10,6 +10,7 @@ import SwiftUI
 struct GroupListView: View {
     @State private var isSearching = true
     @State private var searchText: String = ""
+    @State private var lastError: Error?
     
     @Environment(\.dismiss) var dismiss
     @Environment(\.nureManager) var nureManager
@@ -27,8 +28,12 @@ struct GroupListView: View {
     
     var body: some View {
         Group {
-            if !nureManager.groups.isEmpty {
-                List(filteredGroups) { group in
+            switch contentState {
+            case .loading:
+                ProgressView()
+                
+            case .hasGroups(let groups):
+                List(groups) { group in
                     Button {
                         if !savedGroups.contains(group) {
                             savedGroups.append(group)
@@ -38,13 +43,28 @@ struct GroupListView: View {
                         Text(group.name)
                     }
                 }
-            } else {
-                ProgressView()
+                
+            case .error(let error):
+                VStack(spacing: 16) {
+                    ContentUnavailableView(
+                        "Failed to load groups",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(error.localizedDescription)
+                    )
+                    Button("Retry") {
+                        lastError = nil
+                        Task { await getGroups() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+                .padding()
             }
         }
         .navigationTitle("Add groups")
         .navigationBarTitleDisplayMode(.inline)
-        .task(getGroups)
+        .task {
+            await getGroups()
+        }
         .searchable(
             text: $searchText,
             isPresented: $isSearching,
@@ -52,12 +72,31 @@ struct GroupListView: View {
         )
     }
     
+    // MARK: - Data Loading
     func getGroups() async {
         do {
             try await nureManager.getGroups()
         } catch {
-            print(error)
+            await MainActor.run {
+                lastError = error
+            }
         }
+    }
+}
+
+// MARK: - ContentState
+extension GroupListView {
+    private enum ContentState {
+        case loading
+        case hasGroups([NURE.Group])
+        case error(Error)
+    }
+    
+    private var contentState: ContentState {
+        if let error = lastError {
+            return .error(error)
+        }
+        return nureManager.groups.isEmpty ? .loading : .hasGroups(filteredGroups)
     }
 }
 

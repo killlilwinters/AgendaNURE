@@ -15,6 +15,7 @@ struct AgendaView: View {
     private var savedGroups: [NURE.Group] = []
     
     @State private var selectedGroup: NURE.Group?
+    @State private var lastError: Error?
     
     var body: some View {
         Group {
@@ -54,6 +55,21 @@ struct AgendaView: View {
                     ScheduleView(schedule: entries)
                         .id(selectedGroup?.id)
                 }
+                
+            case .error(let error):
+                VStack {
+                    ContentUnavailableView(
+                        "Failed to load schedule",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(error.localizedDescription)
+                    )
+                    Button("Retry") {
+                        lastError = nil
+                        Task { await loadEntries() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top)
+                }
             }
         }
         .task(id: selectedGroup) {
@@ -62,8 +78,8 @@ struct AgendaView: View {
         .onChange(of: savedGroups) {
             if savedGroups.isEmpty {
                 selectedGroup = nil
-            } else {
-                selectedGroup = savedGroups.first!
+            } else if selectedGroup == nil {
+                selectedGroup = savedGroups.first
             }
         }
         .toolbar {
@@ -105,9 +121,14 @@ struct AgendaView: View {
         case loading
         case emptySchedule
         case hasEntries([NURE.ScheduleEntry])
+        case error(Error)
     }
     
     private var contentState: ContentState {
+        if let error = lastError {
+            return .error(error)
+        }
+        
         guard let selectedGroup else {
             return .noGroupSelected
         }
@@ -126,7 +147,10 @@ struct AgendaView: View {
         do {
             try await nureManager.getEntries(for: selectedGroup.id)
         } catch {
-            print(error)
+            if (error as NSError).code == NSURLErrorCancelled {
+                return // Ignore cancellation
+            }
+            lastError = error
         }
     }
 }
