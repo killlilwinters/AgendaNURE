@@ -51,6 +51,7 @@ extension NURE {
         // Helper properties
         var isDummy = false
         
+        #warning("Init isn't called on decode - make a RemoteScheduleEntry")
         init(
             id: Int,
             startedAt: Int,

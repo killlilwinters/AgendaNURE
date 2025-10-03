@@ -130,3 +130,9 @@ struct AgendaView: View {
         }
     }
 }
+
+#Preview {
+    NavigationStack {
+        AgendaView()
+    }
+}

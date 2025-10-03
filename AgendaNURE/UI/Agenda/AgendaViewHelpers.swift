@@ -267,7 +267,7 @@ struct GridBorders: View {
 }
 
 #Preview {
-    NavigationView {
+    NavigationStack {
         AgendaView()
     }
 }
