@@ -10,6 +10,7 @@ import SwiftUI
 import Combine
 
 protocol NextEventTracker: AnyObject & Observable {
+    var currentDate: Date { get }
     var nextEvent: NextEvent? { get }
     var schedule: [NURE.ScheduleEntry] { get set }
     

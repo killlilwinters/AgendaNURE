@@ -10,6 +10,7 @@ import Combine
 
 @Observable
 final class LiveNextEventTracker: NextEventTracker {
+    private(set) var currentDate: Date = .now
     private(set) var nextEvent: NextEvent?
     
     @ObservationIgnored var schedule: [NURE.ScheduleEntry] {
@@ -32,7 +33,7 @@ final class LiveNextEventTracker: NextEventTracker {
     
     private func startTimer() {
         // Update every second to catch in-progress/next transitions
-        timerCancellable = Timer.publish(every: 1, on: .main, in: .common)
+        timerCancellable = Timer.publish(every: 5, tolerance: 1, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] now in
                 self?.recomputeNextEvent(from: now)
