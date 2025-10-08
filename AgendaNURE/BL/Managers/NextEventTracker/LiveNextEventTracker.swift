@@ -36,6 +36,7 @@ final class LiveNextEventTracker: NextEventTracker {
         timerCancellable = Timer.publish(every: 5, tolerance: 1, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] now in
+                self?.currentDate = now
                 self?.recomputeNextEvent(from: now)
             }
     }
