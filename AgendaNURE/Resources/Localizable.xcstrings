@@ -1,509 +1,532 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "%@": {},
-    "%@-%@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@-%2$@"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+
+    },
+    "%@-%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@-%2$@"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@-%2$@"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-%2$@"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@-%2$@"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@-%2$@"
           }
         }
       }
     },
-    "About app": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О приложении"
+    "About app" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О приложении"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Про застосунок"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про застосунок"
           }
         }
       }
     },
-    "Add groups": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавить группы"
+    "Add groups" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить группы"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Додати групи"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додати групи"
           }
         }
       }
     },
-    "Add groups to get started.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавьте группы, чтобы начать."
+    "Add groups to get started." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте группы, чтобы начать."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Додайте групи, щоб почати."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додайте групи, щоб почати."
           }
         }
       }
     },
-    "Agenda": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повестка дня"
+    "Agenda" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повестка дня"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Порядок денний"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порядок денний"
           }
         }
       }
     },
-    "Choose a group from the list to see its schedule.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите группу из списка, чтобы увидеть ее расписание."
+    "Choose a group from the list to see its schedule." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите группу из списка, чтобы увидеть ее расписание."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Виберіть групу зі списку, щоб побачити її розклад."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть групу зі списку, щоб побачити її розклад."
           }
         }
       }
     },
-    "Clear cache": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Очистить кэш"
+    "Clear cache" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить кэш"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Очистити кеш"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистити кеш"
           }
         }
       }
     },
-    "Currently in: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сейчас: "
+    "Currently in: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Зараз: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз: "
           }
         }
       }
     },
-    "Date: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дата: "
+    "Date: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дата: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата: "
           }
         }
       }
     },
-    "Delete": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Удалить"
+    "Delete" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Видалити"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити"
           }
         }
       }
     },
-    "Developed and managed by:": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разработано и управляется:"
+    "Developed and managed by:" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разработано и управляется:"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Розроблено та керується:"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розроблено та керується:"
           }
         }
       }
     },
-    "Ends in: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Заканчивается через: "
+    "Ends in: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заканчивается через: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Закінчується через: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закінчується через: "
           }
         }
       }
     },
-    "Failed to load groups": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось загрузить группы"
+    "Failed to load groups" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить группы"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не вдалося завантажити групи"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося завантажити групи"
           }
         }
       }
     },
-    "Failed to load schedule": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось загрузить расписание"
+    "Failed to load schedule" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить расписание"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не вдалося завантажити розклад"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося завантажити розклад"
           }
         }
       }
     },
-    "Groups": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Группы"
+    "Groups" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группы"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Групи"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Групи"
           }
         }
       }
     },
-    "Groups: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Группы: "
+    "Groups: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группы: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Групи: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Групи: "
           }
         }
       }
     },
-    "Looks like this group does not have a schedule": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Похоже, у этой группы нет расписания"
+    "Issues" : {
+
+    },
+    "Looks like this group does not have a schedule" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похоже, у этой группы нет расписания"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Схоже, у цієї групи немає розкладу"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Схоже, у цієї групи немає розкладу"
           }
         }
       }
     },
-    "Maksym Horobets & Heorhii Kyrylenko": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Максим Горобец и Георгий Кириленко"
+    "Maksym Horobets & Heorhii Kyrylenko" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максим Горобец и Георгий Кириленко"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Максим Горобець & Георгій Кириленко"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максим Горобець & Георгій Кириленко"
           }
         }
       }
     },
-    "More by us": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Больше от нас"
+    "More by us" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Больше от нас"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Більше від нас"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Більше від нас"
           }
         }
       }
     },
-    "Next entry: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Следующая запись: "
+    "Next entry: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая запись: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Наступний запис: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступний запис: "
           }
         }
       }
     },
-    "No saved groups": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет сохраненных групп"
+    "No saved groups" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сохраненных групп"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає збережених груп"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає збережених груп"
           }
         }
       }
     },
-    "No schedule": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет расписания"
+    "No schedule" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет расписания"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає розкладу"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає розкладу"
           }
         }
       }
     },
-    "Please select a group.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пожалуйста, выберите группу."
+    "None" : {
+
+    },
+    "Notifications" : {
+
+    },
+    "Please select a group." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, выберите группу."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Будь ласка, виберіть групу."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будь ласка, виберіть групу."
           }
         }
       }
     },
-    "Retry": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повторить"
+    "Reschedule notifications" : {
+
+    },
+    "Retry" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Спробувати ще"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати ще"
           }
         }
       }
     },
-    "Search groups": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Поиск групп"
+    "Search groups" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск групп"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пошук груп"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пошук груп"
           }
         }
       }
     },
-    "Settings": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Настройки"
+    "Select group" : {
+
+    },
+    "Settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Налаштування"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
           }
         }
       }
     },
-    "Starts in: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Начинается через: "
+    "Starts in: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начинается через: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Починається через: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Починається через: "
           }
         }
       }
     },
-    "Teachers: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Преподаватели: "
+    "Teachers: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Преподаватели: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Викладачі: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Викладачі: "
           }
         }
       }
     },
-    "This app is brought to you with love by enthusiasts and is not related to the university itself or any its processes. This app uses Mindenit's API - thank you for such an amazing service.": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Это приложение с любовью создано энтузиастами и не имеет отношения к самому университету или каким-либо его процессам. Это приложение использует API Mindenit - спасибо за такой потрясающий сервис."
+    "This app is brought to you with love by enthusiasts and is not related to the university itself or any its processes. This app uses Mindenit's API - thank you for such an amazing service." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это приложение с любовью создано энтузиастами и не имеет отношения к самому университету или каким-либо его процессам. Это приложение использует API Mindenit - спасибо за такой потрясающий сервис."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Цей застосунок створено з любов'ю ентузіастами і він не пов'язаний із самим університетом або будь-якими його процесами. Цей застосунок використовує API Mindenit - дякуємо за такий дивовижний сервіс."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей застосунок створено з любов'ю ентузіастами і він не пов'язаний із самим університетом або будь-якими його процесами. Цей застосунок використовує API Mindenit - дякуємо за такий дивовижний сервіс."
           }
         }
       }
     },
-    "Time: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Время: "
+    "Time: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Час: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Час: "
           }
         }
       }
     },
-    "Type: ": {
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тип: "
+    "Tracked group" : {
+
+    },
+    "Type: " : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип: "
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тип: "
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип: "
           }
         }
       }
     }
   },
-  "version": "1.1"
+  "version" : "1.1"
 }

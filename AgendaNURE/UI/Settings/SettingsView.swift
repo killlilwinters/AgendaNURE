@@ -27,7 +27,7 @@ struct SettingsView: View {
             }
             
             NavigationLink("Notifications") {
-                
+                NotificationSettingsView()
             }
             Button("Clear cache", role: .destructive) {
                 try? cachesManager.clearAll()

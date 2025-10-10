@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ListHeaderView<S: ShapeStyle>: View {
+    // MARK: Modified bits
+    var badgeText: String? = nil
+    
     // MARK: - Configurable bits
     var icon: String
     var iconColor: Color
@@ -55,6 +58,17 @@ struct ListHeaderView<S: ShapeStyle>: View {
                 .containerRelativeFrame(.horizontal) { size, _ in
                     size / 6
                 }
+                .overlay(alignment: .topTrailing) {
+                    if let badgeText {
+                        Text(badgeText)
+                            .font(.caption.bold())
+                            .foregroundColor(.white)
+                            .padding(6)
+                            .background(.red.gradient)
+                            .clipShape(Capsule())
+                            .offset(x: 20, y: -10)
+                    }
+                }
 
             Text(title)
                 .font(.title2.bold())
@@ -67,7 +81,7 @@ struct ListHeaderView<S: ShapeStyle>: View {
             }
 
             if showsToggle {
-                VStack {
+                VStack(spacing: 15) {
                     Divider()
                     Toggle(toggleLabel, isOn: $isToggleOn)
                 }
@@ -80,6 +94,12 @@ struct ListHeaderView<S: ShapeStyle>: View {
             RoundedRectangle(cornerRadius: 30)
                 .fill(.background)
         )
+    }
+    
+    func badge(_ text: String) -> some View {
+        var copy = self
+        copy.badgeText = text
+        return copy
     }
 }
 
@@ -97,6 +117,7 @@ struct ListHeaderView<S: ShapeStyle>: View {
             toggleLabel: "Include extra info",
             isToggleOn: .constant(true)
         )
+        .badge("BETA")
         .border(.blue)
 
         ListHeaderView(
@@ -105,6 +126,7 @@ struct ListHeaderView<S: ShapeStyle>: View {
             title: "Daily Streak",
             isToggleOn: .constant(false)
         )
+        .badge("Flaming!")
         .border(.orange)
     }
     .padding()
