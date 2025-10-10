@@ -46,7 +46,6 @@ struct NotificationSettingsView: View {
             )
             .badge("BETA")
             .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
             .disabled(isToggleDisabled)
         }
     }
@@ -109,12 +108,16 @@ struct NotificationSettingsView: View {
         Binding(
             get: { lessonScheduler.areNotificationsEnabled },
             set: { newValue in
-                lessonScheduler.areNotificationsEnabled = newValue
-                // If notifications are enabled for the first time, track the first saved group
-                if newValue, lessonScheduler.trackedGroup == nil, let firstGroup = savedGroups.first {
-                    lessonScheduler.trackedGroup = firstGroup.id
-                }
                 Task {
+                    try? await lessonScheduler.requestAuthorization()
+                    
+                    lessonScheduler.areNotificationsEnabled = newValue
+                    
+                    // If notifications are enabled for the first time, track the first saved group
+                    if newValue, lessonScheduler.trackedGroup == nil, let firstGroup = savedGroups.first {
+                        lessonScheduler.trackedGroup = firstGroup.id
+                    }
+                    
                     await updateAuthorizationStatus()
                 }
             }

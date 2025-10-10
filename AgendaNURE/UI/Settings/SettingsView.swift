@@ -23,7 +23,6 @@ struct SettingsView: View {
                     isToggleOn: .constant(false)
                 )
                 .listRowInsets(EdgeInsets()) // removes default list padding
-                .listRowBackground(Color.clear)
             }
             
             NavigationLink("Notifications") {

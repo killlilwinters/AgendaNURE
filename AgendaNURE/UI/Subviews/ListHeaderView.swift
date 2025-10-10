@@ -78,6 +78,7 @@ struct ListHeaderView<S: ShapeStyle>: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .padding(.horizontal, 5)
             }
 
             if showsToggle {
@@ -89,11 +90,8 @@ struct ListHeaderView<S: ShapeStyle>: View {
             }
         }
         .containerRelativeFrame([.horizontal])
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 30)
-                .fill(.background)
-        )
+        .padding(.top)
+        .padding(.vertical)
     }
     
     func badge(_ text: String) -> some View {

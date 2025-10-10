@@ -28,7 +28,6 @@ struct AppInfoView: View {
                 )
             }
             .listRowInsets(EdgeInsets()) // removes default list padding
-            .listRowBackground(Color.clear)
             
             Button("More by us", systemImage: "globe") {
                 if let url = URL(string: "https://apps.apple.com/ua/developer/george-kyrylenko/id1559597037") {
