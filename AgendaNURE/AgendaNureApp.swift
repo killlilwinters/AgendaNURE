@@ -24,11 +24,7 @@ struct AgendaNUREApp: App {
                 .environment(\.cachesManager, cachesManager)
                 .environment(\.nextEventTracker, nextEventTracker)
                 .environment(\.lessonScheduler, lessonScheduler)
-                .onAppear {
-                    Task {
-                        await lessonScheduler.ensureUpToDate()
-                    }
-                }
+                .task { await lessonScheduler.ensureUpToDate() }
         }
         .onChange(of: scenePhase) { oldPhase, newPhase in
             if newPhase == .background {
