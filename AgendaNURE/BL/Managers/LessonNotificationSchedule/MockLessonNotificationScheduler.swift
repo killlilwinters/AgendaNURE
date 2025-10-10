@@ -8,56 +8,54 @@
 import Foundation
 import SwiftUI
 
-/// A mock implementation of LessonNotificationScheduler for previews and testing.
 @Observable
 final class MockLessonNotificationScheduler: LessonNotificationScheduler {
 
-    // MARK: - Notifications enabled
     private var _areNotificationsEnabled: Bool = false
     var areNotificationsEnabled: Bool {
-        get { _areNotificationsEnabled }
+        get {
+            access(keyPath: \.areNotificationsEnabled)
+            return _areNotificationsEnabled
+        }
         set {
-            _areNotificationsEnabled = newValue
-            print("Mock: areNotificationsEnabled set to \(newValue)")
-            
-            if newValue {
-                Task { try? await scheduleUpcomingLessons() }
-            } else {
-                cancelAll()
+            withMutation(keyPath: \.areNotificationsEnabled) {
+                _areNotificationsEnabled = newValue
             }
+            print("Mock: areNotificationsEnabled set to \(newValue)")
         }
     }
     
-    // MARK: - Tracked Group
+    private var _trackedGroup: NURE.Group.ID?
     var trackedGroup: NURE.Group.ID? {
-        didSet {
-            if let group = trackedGroup {
+        get {
+            access(keyPath: \.trackedGroup)
+            return _trackedGroup
+        }
+        set {
+            withMutation(keyPath: \.trackedGroup) {
+                _trackedGroup = newValue
+            }
+            if let group = newValue {
                 print("Mock: tracked group set to \(group)")
-                rescheduleForTrackedGroup()
+                Task { try? await scheduleUpcomingLessons() }
             } else {
                 print("Mock: tracked group cleared")
             }
         }
     }
 
-    private func rescheduleForTrackedGroup() {
-        didScheduleLessons = true
-        print("Mock: reschedule notifications for tracked group")
-    }
-
-    // MARK: - Method Call Tracking
     private(set) var didScheduleLessons = false
     private(set) var didCancelAll = false
     private(set) var didEnsureUpToDate = false
-    private(set) var didScheduleBackgroundRefresh = false
+    private(set) var didRegisterBackgroundTask = false
+    private(set) var didScheduleInitialTask = false
 
-    // MARK: - Protocol Methods
     func requestAuthorization() async throws {
         print("Mock: requestAuthorization called")
     }
     
     func areNotificationsAuthorized() async -> Bool {
-        true
+        return true
     }
 
     func scheduleUpcomingLessons() async throws {
@@ -75,8 +73,13 @@ final class MockLessonNotificationScheduler: LessonNotificationScheduler {
         print("Mock: ensureUpToDate called")
     }
 
-    func scheduleBackgroundRefresh() {
-        didScheduleBackgroundRefresh = true
-        print("Mock: scheduleBackgroundRefresh called")
+    func registerBackgroundTaskHandler() {
+        didRegisterBackgroundTask = true
+        print("Mock: registerBackgroundTaskHandler called")
+    }
+    
+    func scheduleInitialBackgroundTaskIfNeeded() async {
+        didScheduleInitialTask = true
+        print("Mock: scheduleInitialBackgroundTaskIfNeeded called")
     }
 }

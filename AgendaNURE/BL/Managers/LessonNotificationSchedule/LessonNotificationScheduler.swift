@@ -16,5 +16,8 @@ protocol LessonNotificationScheduler: AnyObject & Observable {
     func scheduleUpcomingLessons() async throws
     func cancelAll()
     func ensureUpToDate() async
-    func scheduleBackgroundRefresh()
+    
+    // MARK: - Background Tasks
+    func registerBackgroundTaskHandler()
+    func scheduleInitialBackgroundTaskIfNeeded() async
 }

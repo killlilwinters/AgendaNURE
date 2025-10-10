@@ -39,6 +39,19 @@ extension NURE {
                 case .termPaper: .red
                 }
             }
+            
+            var emoji: String {
+                switch self {
+                case .lecture: "📖"
+                case .practical: "🛠️"
+                case .laboratory: "🧪"
+                case .consultation: "🗣️"
+                case .pass: "✅"
+                case .exam: "✍️"
+                case .termPaper: "📚"
+                }
+            }
+
         }
 
 

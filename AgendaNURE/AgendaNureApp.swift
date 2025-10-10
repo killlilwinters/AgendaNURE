@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UserNotifications
 
 @main
 struct AgendaNUREApp: App {
@@ -14,6 +15,8 @@ struct AgendaNUREApp: App {
     @State private var cachesManager: CachesManager
     @State private var lessonScheduler: LessonNotificationScheduler
 
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some Scene {
         WindowGroup {
             MainTabView()
@@ -21,6 +24,18 @@ struct AgendaNUREApp: App {
                 .environment(\.cachesManager, cachesManager)
                 .environment(\.nextEventTracker, nextEventTracker)
                 .environment(\.lessonScheduler, lessonScheduler)
+                .onAppear {
+                    Task {
+                        await lessonScheduler.ensureUpToDate()
+                    }
+                }
+        }
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if newPhase == .background {
+                Task {
+                    await lessonScheduler.scheduleInitialBackgroundTaskIfNeeded()
+                }
+            }
         }
     }
 
@@ -30,14 +45,12 @@ struct AgendaNUREApp: App {
         let nextEventTracker = LiveNextEventTracker()
         let lessonScheduler = LiveLessonNotificationScheduler(manager: nureManager)
 
-        self.cachesManager = cachesManager
-        self.nureManager = nureManager
-        self.nextEventTracker = nextEventTracker
-        self.lessonScheduler = lessonScheduler
+        self._cachesManager = State(initialValue: cachesManager)
+        self._nureManager = State(initialValue: nureManager)
+        self._nextEventTracker = State(initialValue: nextEventTracker)
+        self._lessonScheduler = State(initialValue: lessonScheduler)
 
-        // Register background task immediately
         lessonScheduler.registerBackgroundTaskHandler()
-        lessonScheduler.scheduleBackgroundRefresh()
         
         #if DEBUG
         printScheduledNotifications()
@@ -99,4 +112,3 @@ extension EnvironmentValues {
         set { self[LessonNotificationSchedulerKey.self] = newValue }
     }
 }
-

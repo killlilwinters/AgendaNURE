@@ -12,10 +12,14 @@ import SwiftUI
 
 @Observable
 final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
+    
     private let notificationCenter = UNUserNotificationCenter.current()
     private let backgroundTaskId = "com.maksymhorobets.geolenko.AgendaNURE.refreshLessons"
-    private weak var manager: NUREManager?
+    private var manager: NUREManager
     
+    private static var isBackgroundTaskHandlerRegistered = false
+    private var isSchedulingInProgress = false
+
     var areNotificationsEnabled: Bool {
         get {
             access(keyPath: \.trackedGroup)
@@ -33,7 +37,6 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
         }
     }
 
-    
     var trackedGroup: NURE.Group.ID? {
         get {
             access(keyPath: \.trackedGroup)
@@ -64,16 +67,16 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
 
     // MARK: - Scheduling
     func scheduleUpcomingLessons() async throws {
-        try await requestAuthorization()
-        guard let manager = manager else { return }
-        guard let groupID = trackedGroup else { cancelAll(); return } // Bail if no group selected
+        let isAuthorized = await areNotificationsAuthorized()
+        guard isAuthorized else {
+            throw AuthorizationError.denied
+        }
+        guard let groupID = trackedGroup else { cancelAll(); return }
 
         try await manager.getEntries(for: groupID)
 
-        // Get entries for the tracked group
         let entries = manager.schedules[groupID]?.entries ?? []
 
-        // Keep only next 64 upcoming lessons
         let nextEntries = entries
             .filter { $0.startedAtDate > Date() }
             .sorted { $0.startedAtDate < $1.startedAtDate }
@@ -83,8 +86,8 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
 
         for entry in nextEntries {
             let content = UNMutableNotificationContent()
-            content.title = entry.subject.brief
-            content.body = "\(entry.startedAtDate.formatted(.dateTime.hour().minute())) - \(entry.endedAtDate.formatted(.dateTime.hour().minute()))."
+            content.title = entry.type.emoji + " " + entry.subject.brief
+            content.body = "\(entry.startedAtDate.formatted(.dateTime.hour().minute())) - \(entry.endedAtDate.formatted(.dateTime.hour().minute()))"
             content.sound = .default
 
             let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: entry.startedAtDate)
@@ -96,19 +99,10 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
                 trigger: trigger
             )
             do {
-                print("add")
                 try await notificationCenter.add(request)
             } catch {
-                print(error)
+                print("Error scheduling notification for lesson \(entry.id): \(error)")
             }
-        }
-    }
-
-    private func rescheduleForTrackedGroup() async {
-        do {
-            try await scheduleUpcomingLessons()
-        } catch {
-            print("Failed to reschedule notifications for tracked group: \(error)")
         }
     }
 
@@ -131,6 +125,10 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
 
     // MARK: - Background Tasks
     func registerBackgroundTaskHandler() {
+        guard !Self.isBackgroundTaskHandlerRegistered else { return }
+        
+        Self.isBackgroundTaskHandlerRegistered = true
+        
         BGTaskScheduler.shared.register(forTaskWithIdentifier: backgroundTaskId, using: nil) { task in
             guard let refreshTask = task as? BGAppRefreshTask else { return }
 
@@ -141,16 +139,41 @@ final class LiveLessonNotificationScheduler: LessonNotificationScheduler {
             }
 
             Task {
-                try? await self.scheduleUpcomingLessons()
-                refreshTask.setTaskCompleted(success: true)
+                do {
+                    try await self.scheduleUpcomingLessons()
+                    refreshTask.setTaskCompleted(success: true)
+                } catch {
+                    refreshTask.setTaskCompleted(success: false)
+                }
             }
         }
     }
 
-    func scheduleBackgroundRefresh() {
+    func scheduleInitialBackgroundTaskIfNeeded() async {
+        guard !isSchedulingInProgress else { return }
+        isSchedulingInProgress = true
+        defer { isSchedulingInProgress = false }
+        
+        let pendingRequests = await BGTaskScheduler.shared.pendingTaskRequests()
+        
+        if !pendingRequests.contains(where: { $0.identifier == backgroundTaskId }) {
+            print("No pending background task found. Scheduling a new one.")
+            scheduleBackgroundRefresh()
+        }
+    }
+    
+    private func scheduleBackgroundRefresh() {
+        BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: backgroundTaskId)
+        
         let request = BGAppRefreshTaskRequest(identifier: backgroundTaskId)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 7 * 24 * 60 * 60) // Every week
-        try? BGTaskScheduler.shared.submit(request)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 7 * 24 * 60 * 60) // 7 days - one week
+        
+        do {
+            try BGTaskScheduler.shared.submit(request)
+            print("Background task scheduled successfully")
+        } catch {
+            print("Failed to schedule background task: \(error)")
+        }
     }
 }
 
