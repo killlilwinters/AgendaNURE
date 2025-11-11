@@ -73,6 +73,10 @@ struct AgendaView: View {
             }
         }
         .task(id: selectedGroup) {
+            if lastError != nil {
+                lastError = nil
+            }
+            
             await loadEntries()
         }
         .onChange(of: savedGroups) {
@@ -146,8 +150,6 @@ struct AgendaView: View {
               !nureManager.schedules.keys.contains(selectedGroup.id) else { return }
         do {
             try await nureManager.getEntries(for: selectedGroup.id)
-        } catch is CancellationError {
-            return
         } catch {
             lastError = error
         }

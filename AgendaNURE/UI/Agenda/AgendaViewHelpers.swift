@@ -207,7 +207,18 @@ struct PairCellView: View {
 }
 
 struct LessonCellView: View {
+    @Environment(\.nextEventTracker) var nextEventTracker
     let lesson: NURE.ScheduleEntry
+    
+    var progress: Double {
+        let nowTS = Date.now.timeIntervalSince1970
+        let startTS = lesson.startedAtDate.timeIntervalSince1970
+        let endTS = lesson.endedAtDate.timeIntervalSince1970
+        let duration = endTS - startTS
+        
+        guard duration > 0 else { return 0 }
+        return max(0, min((nowTS - startTS) / duration, 1))
+    }
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -233,15 +244,11 @@ struct LessonCellView: View {
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                     
-                    let now = Date.now.timeIntervalSince1970
-                    let start = lesson.startedAtDate.timeIntervalSince1970
-                    let end = lesson.endedAtDate.timeIntervalSince1970
-                    let duration = end - start
-
-                    let progress = max(0, min(now - start, duration))
-
-                    ProgressView(value: progress, total: duration)
+                    ProgressView(value: progress)
                         .progressViewStyle(.linear)
+                        .labelsHidden()
+                        .id(nextEventTracker.currentDate)
+                    
                 }
                 .padding(.vertical, 4).padding(.trailing, 4)
             }
