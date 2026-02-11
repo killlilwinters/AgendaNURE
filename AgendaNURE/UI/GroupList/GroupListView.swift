@@ -20,9 +20,14 @@ struct GroupListView: View {
     
     var filteredGroups: [NURE.Group] {
         if searchText.isEmpty {
-            return nureManager.groups
+            nureManager.groups
         } else {
-            return nureManager.groups.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+            nureManager.groups.filter {
+                let filteredName = $0.name.filterByLetterAndNumber
+                let filteredSearchText = searchText.filterByLetterAndNumber
+                
+                return filteredName.localizedCaseInsensitiveContains(filteredSearchText)
+            }
         }
     }
     
