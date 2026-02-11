@@ -52,8 +52,11 @@ struct AgendaView: View {
                         }
                     }
                     
-                    ScheduleView(schedule: entries)
-                        .id(selectedGroup?.id)
+                    ScrollView(.vertical) {
+                        ScheduleView(schedule: entries)
+                            .id(selectedGroup?.id)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
                 }
                 
             case .error(let error):
