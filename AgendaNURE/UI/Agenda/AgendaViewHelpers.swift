@@ -147,6 +147,7 @@ struct GridScrollView: View {
                 ForEach(viewModel.gridItems) { pair in
                     PairCellView(pair: pair)
                         .frame(width: columnWidth)
+                        .padding(.vertical, 3)
                 }
             }
             .padding()
@@ -186,16 +187,13 @@ struct PairCellView: View {
     var body: some View {
         HStack(spacing: 4) {
             ForEach(pair.lessons) { lesson in
-                if !lesson.isDummy {
-                    Button {
-                        selectedLesson = lesson
-                    } label: {
-                        LessonCellView(lesson: lesson)
-                    }
-                    .buttonStyle(.plain)
-                } else {
-                    Spacer()
+                Button {
+                    selectedLesson = lesson
+                } label: {
+                    LessonCellView(lesson: lesson)
                 }
+                .buttonStyle(.plain)
+                .opacity(lesson.isDummy ? 0 : 1)
             }
         }
         .sheet(item: $selectedLesson) { lesson in
