@@ -198,7 +198,7 @@ struct PairCellView: View {
         }
         .sheet(item: $selectedLesson) { lesson in
             LessonDetailView(lesson: lesson)
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
     }
