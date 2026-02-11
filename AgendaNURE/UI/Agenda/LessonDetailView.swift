@@ -88,7 +88,7 @@ struct LessonDetailView: View {
     
     private func infoRow(
         icon: String,
-        label: String,
+        label: LocalizedStringKey,
         value: String,
         tintColor: Color
     ) -> some View {

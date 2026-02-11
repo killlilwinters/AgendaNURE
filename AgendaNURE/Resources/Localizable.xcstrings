@@ -2,7 +2,20 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
     },
     "%@-%@" : {
       "localizations" : {
@@ -27,7 +40,20 @@
       }
     },
     "%lld" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "About app" : {
       "localizations" : {
@@ -93,6 +119,22 @@
         }
       }
     },
+    "Auditorium" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудитория"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудиторія"
+          }
+        }
+      }
+    },
     "Choose a group from the list to see its schedule." : {
       "localizations" : {
         "ru" : {
@@ -142,21 +184,17 @@
       }
     },
     "Date" : {
-
-    },
-    "Date: " : {
-      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дата: "
+            "value" : "Дата"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дата: "
+            "value" : "Дата"
           }
         }
       }
@@ -253,23 +291,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Групи"
-          }
-        }
-      }
-    },
-    "Groups: " : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Группы: "
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Групи: "
           }
         }
       }
@@ -451,21 +472,17 @@
       }
     },
     "Teachers" : {
-
-    },
-    "Teachers: " : {
-      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Преподаватели: "
+            "value" : "Преподаватели"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Викладачі: "
+            "value" : "Викладачі"
           }
         }
       }
@@ -487,38 +504,33 @@
       }
     },
     "Time" : {
-
-    },
-    "Time: " : {
-      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Время: "
+            "value" : "Время"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Час: "
+            "value" : "Час"
           }
         }
       }
     },
-    "Type: " : {
-      "extractionState" : "stale",
+    "Type" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тип: "
+            "value" : "Тип"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тип: "
+            "value" : "Тип"
           }
         }
       }
