@@ -55,6 +55,9 @@
         }
       }
     },
+    "About" : {
+
+    },
     "About app" : {
       "localizations" : {
         "ru" : {
@@ -119,6 +122,9 @@
         }
       }
     },
+    "AgendaNURE" : {
+
+    },
     "Auditorium" : {
       "localizations" : {
         "ru" : {
@@ -166,6 +172,9 @@
           }
         }
       }
+    },
+    "Clear caches" : {
+
     },
     "Currently in: " : {
       "localizations" : {
@@ -216,6 +225,7 @@
       }
     },
     "Developed and managed by:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -312,6 +322,7 @@
       }
     },
     "Maksym Horobets & Heorhii Kyrylenko" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -407,6 +418,9 @@
         }
       }
     },
+    "Powered by Mindenit's API" : {
+
+    },
     "Retry" : {
       "localizations" : {
         "ru" : {
@@ -487,7 +501,14 @@
         }
       }
     },
+    "Team" : {
+
+    },
+    "Thank you for providing such an amazing service." : {
+
+    },
     "This app is brought to you with love by enthusiasts and is not related to the university itself or any its processes. This app uses Mindenit's API - thank you for such an amazing service." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -502,6 +523,9 @@
           }
         }
       }
+    },
+    "This app is brought to you with love by enthusiasts and is not related to the university itself or any of its processes." : {
+
     },
     "Time" : {
       "localizations" : {
@@ -534,6 +558,9 @@
           }
         }
       }
+    },
+    "Version %@" : {
+
     }
   },
   "version" : "1.1"
