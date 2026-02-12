@@ -11,47 +11,289 @@ struct LessonDetailView: View {
     let lesson: NURE.ScheduleEntry
     
     var body: some View {
-        ZStack {
-            lesson.type.color.opacity(0.2).ignoresSafeArea()
-            
-            ScrollView(.vertical) {
-                VStack {
-                    Text(lesson.subject.title)
-                        .font(.title2)
-                        .padding()
-                    Divider()
-                        .padding(.bottom)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Type: ")
-                            .bold() +
-                        Text(lesson.type.rawValue)
-                        
-                        Text("Teachers: ")
-                            .bold() +
-                        Text(lesson.teachers.map(\.fullName).joined(separator: ", "))
-                        
-                        Text("Groups: ")
-                            .bold() +
-                        Text(lesson.groups.map(\.name).joined(separator: ", "))
-                        
-                        Text("Date: ")
-                            .bold() +
-                        Text(lesson.startedAtDate.formatted(.dateTime.weekday(.wide).day().month(.wide).year()))
-                        
-                        Text("Time: ")
-                            .bold() +
-                        Text("\(lesson.startedAtDate.formatted(.dateTime.hour().minute()))-\(lesson.endedAtDate.formatted(.dateTime.hour().minute()))")
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading) // keeps children aligned left
+        ScrollView(.vertical) {
+            VStack(spacing: 0) {
+                // MARK: - Header
+                headerSection
+                
+                // MARK: - Info Cards
+                VStack(spacing: 12) {
+                    infoRow(
+                        icon: "bookmark.fill",
+                        label: "Type",
+                        value: lesson.type.rawValue,
+                        tintColor: lesson.type.color
+                    )
+                    
+                    infoRow(
+                        icon: "mappin.and.ellipse",
+                        label: "Auditorium",
+                        value: lesson.auditorium.name,
+                        tintColor: .blue
+                    )
+                    
+                    teachersSection
+                    
+                    groupsSection
+                    
+                    dateTimeSection
                 }
-                .padding()
-                .padding(.top)
+                .padding(.horizontal, 20)
+                .padding(.top, 20)
+                .padding(.bottom, 32)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .padding(.top)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Color(.systemGroupedBackground).opacity(0.2))
+    }
+    
+    // MARK: - Header Section
+    
+    private var headerSection: some View {
+        VStack(spacing: 12) {
+            // Entry type icon
+            ZStack {
+                Circle()
+                    .fill(lesson.type.color.opacity(0.15))
+                    .frame(width: 56, height: 56)
+                
+                Image(systemName: lesson.type.systemImage)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(lesson.type.color)
+            }
+            .padding(.top, 24)
+            
+            // Title
+            Text(lesson.subject.title)
+                .font(.title3.weight(.bold))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+            
+            // Brief code badge
+            Text(lesson.subject.brief)
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .conditionalGlass(
+                    shape: Capsule(),
+                    fallbackBackground: lesson.type.color.opacity(0.12),
+                    tintColor: lesson.type.color
+                )
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, 8)
+    }
+    
+    // MARK: - Info Row
+    
+    private func infoRow(
+        icon: String,
+        label: LocalizedStringKey,
+        value: String,
+        tintColor: Color
+    ) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(tintColor.opacity(0.12))
+                    .frame(width: 36, height: 36)
+                
+                Image(systemName: icon)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(tintColor)
+            }
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(value)
+                    .font(.subheadline.weight(.medium))
+            }
+            
+            Spacer()
+        }
+        .padding(12)
+        .conditionalGlass(
+            shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            fallbackBackground: Color(.secondarySystemGroupedBackground)
+        )
+    }
+    
+    // MARK: - Teachers Section
+    
+    private var teachersSection: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color.indigo.opacity(0.12))
+                    .frame(width: 36, height: 36)
+                
+                Image(systemName: "person.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.indigo)
+            }
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Teachers")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(lesson.teachers) { teacher in
+                        Text(teacher.fullName)
+                            .font(.subheadline.weight(.medium))
+                    }
+                }
+            }
+            
+            Spacer()
+        }
+        .padding(12)
+        .conditionalGlass(
+            shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            fallbackBackground: Color(.secondarySystemGroupedBackground)
+        )
+    }
+    
+    // MARK: - Groups Section (Brick Layout)
+    private var groupsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.teal.opacity(0.12))
+                        .frame(width: 36, height: 36)
+                    
+                    Image(systemName: "person.3.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.teal)
+                }
+                
+                Text("Groups")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                
+                Spacer()
+                
+                Text("\(lesson.groups.count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.teal)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.teal.opacity(0.1), in: Capsule())
+            }
+            
+            BrickLayout(verticalSpacing: 8, horizontalSpacing: 8) {
+                ForEach(lesson.groups) { group in
+                    groupChip(group)
+                }
+            }
+        }
+        .padding(12)
+        .conditionalGlass(
+            shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            fallbackBackground: Color(.secondarySystemGroupedBackground)
+        )
+    }
+    
+    private func groupChip(_ group: NURE.Group) -> some View {
+        Text(group.name)
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .conditionalGlass(
+                shape: Capsule(),
+                fallbackBackground: Color.blue.opacity(0.1),
+                tintColor: .blue
+            )
+    }
+    
+    // MARK: - Date & Time Section
+    private var dateTimeSection: some View {
+        HStack(spacing: 12) {
+            // Date block
+            VStack(spacing: 8) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.orange.opacity(0.12))
+                        .frame(width: 36, height: 36)
+                    
+                    Image(systemName: "calendar")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.orange)
+                }
+                
+                Text("Date")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                
+                Text(lesson.startedAtDate.formatted(.dateTime.day().month(.abbreviated)))
+                    .font(.subheadline.weight(.bold))
+                
+                Text(lesson.startedAtDate.formatted(.dateTime.weekday(.wide)))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .conditionalGlass(
+                shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+                fallbackBackground: Color(.secondarySystemGroupedBackground)
+            )
+            
+            // Time block
+            VStack(spacing: 8) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.mint.opacity(0.12))
+                        .frame(width: 36, height: 36)
+                    
+                    Image(systemName: "clock.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.mint)
+                }
+                
+                Text("Time")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                
+                Text(lesson.startedAtDate.formatted(.dateTime.hour().minute()))
+                    .font(.subheadline.weight(.bold))
+                
+                Text(lesson.endedAtDate.formatted(.dateTime.hour().minute()))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .conditionalGlass(
+                shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+                fallbackBackground: Color(.secondarySystemGroupedBackground)
+            )
+        }
+    }
+}
+
+// MARK: - Entry Type System Image
+
+extension NURE.ScheduleEntry.EntryType {
+    var systemImage: String {
+        switch self {
+        case .lecture: "book.fill"
+        case .practical: "pencil.and.ruler.fill"
+        case .laboratory: "flask.fill"
+        case .consultation: "bubble.left.and.text.bubble.right.fill"
+        case .pass: "checkmark.seal.fill"
+        case .exam: "doc.text.fill"
+        case .termPaper: "doc.richtext.fill"
         }
     }
 }
 
 #Preview {
     LessonDetailView(lesson: .mock)
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
 }

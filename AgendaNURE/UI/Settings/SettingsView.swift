@@ -10,30 +10,49 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.openURL) var openURL
     @Environment(\.cachesManager) var cachesManager
+    @Environment(\.nureManager) var nureManager
+    
+    @State private var showClearCacheAlert = false
     
     var body: some View {
         List {
-            Button("Clear cache", role: .destructive) { try? cachesManager.clearAll() }
-            NavigationLink("About app") {
-                aboutApp
+            Section {
+                AppHeaderView(
+                    icon: "gearshape.fill",
+                    title: "Settings",
+                    versionText: nil
+                )
             }
-            Button("More by us") {
-                if let url = URL(string: "https://apps.apple.com/ua/developer/george-kyrylenko/id1559597037") {
-                    openURL(url)
+            .listRowBackground(Color.clear)
+            .frame(maxWidth: .infinity, alignment: .center)
+            
+            LinkRow(
+                icon: "trash",
+                label: "Clear cache",
+                tint: .red
+            ) {
+                showClearCacheAlert = true
+            }
+            .alert("Clear Cache?", isPresented: $showClearCacheAlert) {
+                Button("Clear", role: .destructive) {
+                    nureManager.reset()
+                    try? cachesManager.clearAll()
                 }
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text("This will delete all cached schedules and groups. This is useful if you are seeing outdated or incorrect data. All information will be re-downloaded automatically.")
+            }
+            
+            NavigationLinkRow(
+                icon: "info.circle",
+                label: "About app",
+                tint: .blue
+            ) {
+                AboutAppView()
             }
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-    }
-    
-    var aboutApp: some View {
-        VStack {
-            Text("Developed and managed by:").bold()
-            Text("Maksym Horobets & Heorhii Kyrylenko").bold()
-            Text("This app is brought to you with love by enthusiasts and is not related to the university itself or any its processes. This app uses Mindenit's API - thank you for such an amazing service.").foregroundStyle(.secondary).padding(.vertical)
-        }
-        .padding()
     }
 }
 
