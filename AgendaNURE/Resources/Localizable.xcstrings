@@ -56,7 +56,20 @@
       }
     },
     "About" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О приложении"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про застосунок"
+          }
+        }
+      }
     },
     "About app" : {
       "localizations" : {
@@ -123,7 +136,20 @@
       }
     },
     "AgendaNURE" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AgendaNURE"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AgendaNURE"
+          }
+        }
+      }
     },
     "Auditorium" : {
       "localizations" : {
@@ -173,9 +199,6 @@
         }
       }
     },
-    "Clear caches" : {
-
-    },
     "Currently in: " : {
       "localizations" : {
         "ru" : {
@@ -220,23 +243,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Видалити"
-          }
-        }
-      }
-    },
-    "Developed and managed by:" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разработано и управляется:"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Розроблено та керується:"
           }
         }
       }
@@ -317,23 +323,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Схоже, у цієї групи немає розкладу"
-          }
-        }
-      }
-    },
-    "Maksym Horobets & Heorhii Kyrylenko" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Максим Горобец и Георгий Кириленко"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Максим Горобець & Георгій Кириленко"
           }
         }
       }
@@ -419,7 +408,20 @@
       }
     },
     "Powered by Mindenit's API" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает на API Mindenit"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює на API Mindenit"
+          }
+        }
+      }
     },
     "Retry" : {
       "localizations" : {
@@ -502,30 +504,52 @@
       }
     },
     "Team" : {
-
-    },
-    "Thank you for providing such an amazing service." : {
-
-    },
-    "This app is brought to you with love by enthusiasts and is not related to the university itself or any its processes. This app uses Mindenit's API - thank you for such an amazing service." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это приложение с любовью создано энтузиастами и не имеет отношения к самому университету или каким-либо его процессам. Это приложение использует API Mindenit - спасибо за такой потрясающий сервис."
+            "value" : "Команда"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цей застосунок створено з любов'ю ентузіастами і він не пов'язаний із самим університетом або будь-якими його процесами. Цей застосунок використовує API Mindenit - дякуємо за такий дивовижний сервіс."
+            "value" : "Команда"
+          }
+        }
+      }
+    },
+    "Thank you for providing such an amazing service." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спасибо за такой потрясающий сервис."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дякуємо за такий чудовий сервіс."
           }
         }
       }
     },
     "This app is brought to you with love by enthusiasts and is not related to the university itself or any of its processes." : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это приложение с любовью создано энтузиастами и не имеет отношения к самому университету или каким-либо его процессам."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей застосунок створено з любов'ю ентузіастами і він не пов'язаний із самим університетом або будь-якими його процесами."
+          }
+        }
+      }
     },
     "Time" : {
       "localizations" : {
@@ -560,7 +584,20 @@
       }
     },
     "Version %@" : {
-
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
