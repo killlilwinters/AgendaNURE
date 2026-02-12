@@ -42,6 +42,7 @@ struct LessonDetailView: View {
                 .padding(.top, 20)
                 .padding(.bottom, 32)
             }
+            .padding(.top)
         }
         .scrollBounceBehavior(.basedOnSize)
         .background(Color(.systemGroupedBackground).opacity(0.2))

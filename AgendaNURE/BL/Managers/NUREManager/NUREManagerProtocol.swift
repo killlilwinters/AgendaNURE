@@ -13,4 +13,5 @@ protocol NUREManager: Observable & AnyObject {
 
     func getGroups() async throws
     func getEntries(for groupIdentifier: NURE.Group.ID) async throws
+    func reset()
 }

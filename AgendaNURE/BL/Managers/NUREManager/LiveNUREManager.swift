@@ -59,6 +59,13 @@ final class LiveNUREManager: NUREManager {
         // 3. Refresh from network, which can throw.
         try await refreshEntries(for: groupIdentifier)
     }
+    
+    
+    // MARK: - Reset
+    func reset() {
+        self.groups = []
+        self.schedules = [:]
+    }
 
     // MARK: - Helpers
     private func refreshGroups() async throws {

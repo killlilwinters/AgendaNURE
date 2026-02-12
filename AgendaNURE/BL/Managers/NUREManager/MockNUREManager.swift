@@ -41,4 +41,9 @@ final class MockNUREManager: NUREManager {
         }
         self.schedules[groupIdentifier] = Schedule(groupId: groupIdentifier, entries: decoded.data, fetchedAt: Date())
     }
+    
+    func reset() {
+        self.groups = []
+        self.schedules = [:]
+    }
 }

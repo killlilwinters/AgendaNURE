@@ -124,13 +124,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повестка дня"
+            "value" : "Расписание"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Порядок денний"
+            "value" : "Розклад"
           }
         }
       }
@@ -167,6 +167,22 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        }
+      }
+    },
     "Choose a group from the list to see its schedule." : {
       "localizations" : {
         "ru" : {
@@ -183,6 +199,22 @@
         }
       }
     },
+    "Clear" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистити"
+          }
+        }
+      }
+    },
     "Clear cache" : {
       "localizations" : {
         "ru" : {
@@ -195,6 +227,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Очистити кеш"
+          }
+        }
+      }
+    },
+    "Clear Cache?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить кэш?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистити кеш?"
           }
         }
       }
@@ -547,6 +595,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цей застосунок створено з любов'ю ентузіастами і він не пов'язаний із самим університетом або будь-якими його процесами."
+          }
+        }
+      }
+    },
+    "This will delete all cached schedules and groups. This is useful if you are seeing outdated or incorrect data. All information will be re-downloaded automatically." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это удалит все кэшированные расписания и группы. Это полезно, если вы видите устаревшие или неверные данные. Вся информация будет загружена заново автоматически."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це видалить усі кешовані розклади та групи. Це корисно, якщо ви бачите застарілі або неправильні дані. Уся інформація буде завантажена наново автоматично."
           }
         }
       }
