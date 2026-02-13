@@ -36,7 +36,19 @@ final class LiveLessonLinksManager: LessonLinksManager {
     }
     
     func links(for subjectId: Int, type: String) -> [LessonLink] {
-        linksMap[key(for: subjectId, type: type)] ?? []
+        let specificLinks = linksMap[key(for: subjectId, type: type)] ?? []
+        let sharedLinks = linksMap[key(for: subjectId, type: LiveLessonLinksManager.sharedType)] ?? []
+        return specificLinks + sharedLinks
+    }
+    
+    func allLinks(for subjectId: Int) -> [String: [LessonLink]] {
+        var result: [String: [LessonLink]] = [:]
+        let prefix = "\(subjectId)_"
+        for (key, links) in linksMap where key.hasPrefix(prefix) {
+            let type = String(key.dropFirst(prefix.count))
+            result[type] = links
+        }
+        return result
     }
     
     func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
@@ -67,7 +79,9 @@ final class LiveLessonLinksManager: LessonLinksManager {
 }
 
 final class MockLessonLinksManager: LessonLinksManager {
+    static var sharedType: String = "Shared"
     func links(for subjectId: Int, type: String) -> [LessonLink] { [] }
+    func allLinks(for subjectId: Int) -> [String: [LessonLink]] { [:] }
     func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
     func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
     func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}

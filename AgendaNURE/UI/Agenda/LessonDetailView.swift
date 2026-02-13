@@ -15,6 +15,7 @@ struct LessonDetailView: View {
     
     @State private var showingAddLink = false
     @State private var linkToEdit: LessonLink?
+    @State private var linkToEditType: String?
     
     var body: some View {
         ScrollView(.vertical) {
@@ -54,12 +55,18 @@ struct LessonDetailView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .background(Color(.systemGroupedBackground).opacity(0.2))
-        .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil }) {
-            AddLessonLinkView(linkToEdit: linkToEdit) { newLink in
-                if linkToEdit != nil {
-                    try? linksManager.updateLink(newLink, for: lesson.subject.id, type: lesson.type.rawValue)
+        .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil; linkToEditType = nil }) {
+            let initialType = linkToEditType ?? (lesson.isDummy ? LiveLessonLinksManager.sharedType : lesson.type.rawValue)
+            AddLessonLinkView(linkToEdit: linkToEdit, initialType: initialType) { newLink, selectedType in
+                if let oldType = linkToEditType {
+                    if oldType != selectedType {
+                        try? linksManager.removeLink(newLink, for: lesson.subject.id, type: oldType)
+                        try? linksManager.addLink(newLink, for: lesson.subject.id, type: selectedType)
+                    } else {
+                        try? linksManager.updateLink(newLink, for: lesson.subject.id, type: selectedType)
+                    }
                 } else {
-                    try? linksManager.addLink(newLink, for: lesson.subject.id, type: lesson.type.rawValue)
+                    try? linksManager.addLink(newLink, for: lesson.subject.id, type: selectedType)
                 }
             }
         }
@@ -313,6 +320,7 @@ struct LessonDetailView: View {
                 Spacer()
                 
                 Button {
+                    linkToEditType = lesson.type.rawValue
                     showingAddLink = true
                 } label: {
                     Image(systemName: "plus.circle.fill")
@@ -321,9 +329,11 @@ struct LessonDetailView: View {
                 }
             }
             
-            let links = linksManager.links(for: lesson.subject.id, type: lesson.type.rawValue)
+            let allSubjectLinks = linksManager.allLinks(for: lesson.subject.id)
+            let specificTypeLinks = allSubjectLinks[lesson.type.rawValue] ?? []
+            let sharedLinks = allSubjectLinks[LiveLessonLinksManager.sharedType] ?? []
             
-            if links.isEmpty {
+            if specificTypeLinks.isEmpty && sharedLinks.isEmpty {
                 Text("No links attached yet. Add links like Google Meet or Zoom to open them quickly.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -331,52 +341,12 @@ struct LessonDetailView: View {
                     .padding(.vertical, 4)
             } else {
                 VStack(spacing: 8) {
-                    ForEach(links) { link in
-                        HStack {
-                            Button {
-                                if let url = URL(string: link.url) {
-                                    openURL(url)
-                                }
-                            } label: {
-                                HStack(spacing: 12) {
-                                    Image(systemName: "arrow.up.right.circle.fill")
-                                        .foregroundStyle(.blue)
-                                    
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(link.title)
-                                            .font(.subheadline.weight(.medium))
-                                            .foregroundStyle(.primary)
-                                        Text(link.url)
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
-                                            .lineLimit(1)
-                                    }
-                                    
-                                    Spacer()
-                                }
-                            }
-                            
-                            Menu {
-                                Button {
-                                    linkToEdit = link
-                                    showingAddLink = true
-                                } label: {
-                                    Label("Edit", systemImage: "pencil")
-                                }
-                                
-                                Button(role: .destructive) {
-                                    try? linksManager.removeLink(link, for: lesson.subject.id, type: lesson.type.rawValue)
-                                } label: {
-                                    Label("Remove", systemImage: "trash")
-                                }
-                            } label: {
-                                Image(systemName: "ellipsis.circle")
-                                    .foregroundStyle(.secondary)
-                                    .padding(4)
-                            }
-                        }
-                        .padding(10)
-                        .background(Color.blue.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+                    ForEach(sharedLinks) { link in
+                        linkRow(link, type: LiveLessonLinksManager.sharedType, isShared: true)
+                    }
+                    
+                    ForEach(specificTypeLinks) { link in
+                        linkRow(link, type: lesson.type.rawValue, isShared: false)
                     }
                 }
             }
@@ -386,6 +356,67 @@ struct LessonDetailView: View {
             shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
             fallbackBackground: Color(.secondarySystemGroupedBackground)
         )
+    }
+
+    private func linkRow(_ link: LessonLink, type: String, isShared: Bool) -> some View {
+        HStack {
+            Button {
+                if let url = URL(string: link.url) {
+                    openURL(url)
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "arrow.up.right.circle.fill")
+                        .foregroundStyle(isShared ? .orange : .blue)
+                    
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 4) {
+                            Text(link.title)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.primary)
+                            
+                            if isShared {
+                                Text("Shared")
+                                    .font(.system(size: 8, weight: .bold))
+                                    .padding(.horizontal, 4)
+                                    .padding(.vertical, 1)
+                                    .background(Color.orange.opacity(0.2), in: Capsule())
+                                    .foregroundStyle(.orange)
+                            }
+                        }
+                        
+                        Text(link.url)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    
+                    Spacer()
+                }
+            }
+            
+            Menu {
+                Button {
+                    linkToEdit = link
+                    linkToEditType = type
+                    showingAddLink = true
+                } label: {
+                    Label("Edit", systemImage: "pencil")
+                }
+                
+                Button(role: .destructive) {
+                    try? linksManager.removeLink(link, for: lesson.subject.id, type: type)
+                } label: {
+                    Label("Remove", systemImage: "trash")
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .foregroundStyle(.secondary)
+                    .padding(4)
+            }
+        }
+        .padding(10)
+        .background((isShared ? Color.orange : Color.blue).opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
     }
 }
 

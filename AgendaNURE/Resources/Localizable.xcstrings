@@ -122,6 +122,9 @@
     "Add Link" : {
 
     },
+    "Add your first link for this subject." : {
+
+    },
     "Agenda" : {
       "localizations" : {
         "ru" : {
@@ -154,6 +157,9 @@
         }
       }
     },
+    "Apply to" : {
+
+    },
     "Auditorium" : {
       "localizations" : {
         "ru" : {
@@ -185,6 +191,9 @@
           }
         }
       }
+    },
+    "Check your internet connection or try another group." : {
+
     },
     "Choose a group from the list to see its schedule." : {
       "localizations" : {
@@ -250,6 +259,9 @@
         }
       }
     },
+    "Close" : {
+
+    },
     "Currently in: " : {
       "localizations" : {
         "ru" : {
@@ -298,6 +310,9 @@
         }
       }
     },
+    "Done" : {
+
+    },
     "Edit" : {
 
     },
@@ -319,6 +334,9 @@
           }
         }
       }
+    },
+    "Error loading schedule" : {
+
     },
     "Failed to load groups" : {
       "localizations" : {
@@ -368,7 +386,13 @@
         }
       }
     },
+    "Link Details" : {
+
+    },
     "Links" : {
+
+    },
+    "Loading subjects..." : {
 
     },
     "Looks like this group does not have a schedule" : {
@@ -419,6 +443,9 @@
         }
       }
     },
+    "No links" : {
+
+    },
     "No links attached yet. Add links like Google Meet or Zoom to open them quickly." : {
 
     },
@@ -453,6 +480,9 @@
           }
         }
       }
+    },
+    "No subjects found" : {
+
     },
     "Please enter a valid URL" : {
 
@@ -543,6 +573,9 @@
         }
       }
     },
+    "Shared" : {
+
+    },
     "Starts in: " : {
       "localizations" : {
         "ru" : {
@@ -623,6 +656,12 @@
         }
       }
     },
+    "This link will be visible for all types of this subject." : {
+
+    },
+    "This link will only be visible for %@ lessons of this subject." : {
+
+    },
     "This will delete all cached schedules and groups. This is useful if you are seeing outdated or incorrect data. All information will be re-downloaded automatically." : {
       "localizations" : {
         "ru" : {
@@ -692,6 +731,9 @@
           }
         }
       }
+    },
+    "Visibility" : {
+
     }
   },
   "version" : "1.1"

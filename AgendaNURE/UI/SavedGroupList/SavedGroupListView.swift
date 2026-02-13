@@ -14,6 +14,8 @@ struct SavedGroupListView: View {
     
     @Environment(\.cachesManager) var cachesManager
     
+    @State private var selectedGroupForLinks: NURE.Group?
+    
     @AppStorage(SharedAppValues.UserDefaults.savedGroups)
     var savedGroups: [NURE.Group] = []
     
@@ -21,15 +23,28 @@ struct SavedGroupListView: View {
         Group {
             if !savedGroups.isEmpty {
                 List(savedGroups) { group in
-                    Text(group.name)
-                        .swipeActions {
-                            Button(role: .destructive) {
-                                savedGroups.removeAll { $0.id == group.id }
-                                try? cachesManager.clear(for: "schedule_\(group.id)")
-                            } label: {
-                                Label("Delete", systemImage: "trash.fill")
-                            }
+                    Button {
+                        selectedGroupForLinks = group
+                    } label: {
+                        HStack {
+                            Text(group.name)
+                                .font(.headline)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
                         }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .swipeActions {
+                        Button(role: .destructive) {
+                            savedGroups.removeAll { $0.id == group.id }
+                            try? cachesManager.clear(for: "schedule_\(group.id)")
+                        } label: {
+                            Label("Delete", systemImage: "trash.fill")
+                        }
+                    }
                 }
             } else {
                 ContentUnavailableView(
@@ -47,6 +62,9 @@ struct SavedGroupListView: View {
             case .addGroup:
                 GroupListView()
             }
+        }
+        .sheet(item: $selectedGroupForLinks) { group in
+            GroupSubjectsLinksView(group: group)
         }
     }
     
