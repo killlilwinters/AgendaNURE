@@ -206,6 +206,8 @@ struct PairCellView: View {
 
 struct LessonCellView: View {
     @Environment(\.nextEventTracker) var nextEventTracker
+    @Environment(\.lessonLinksManager) var linksManager
+    
     let lesson: NURE.ScheduleEntry
     
     var progress: Double {
@@ -227,9 +229,19 @@ struct LessonCellView: View {
                     .padding(.horizontal, 2)
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(lesson.subject.brief)
-                        .font(.system(.headline, design: .rounded))
-                        .lineLimit(2)
+                    HStack(alignment: .top) {
+                        Text(lesson.subject.brief)
+                            .font(.system(.headline, design: .rounded))
+                            .lineLimit(2)
+                        
+                        Spacer()
+                        
+                        if !linksManager.links(for: lesson.subject.id, type: lesson.type.rawValue).isEmpty {
+                            Image(systemName: "link")
+                                .font(.caption2)
+                                .foregroundStyle(lesson.type.color)
+                        }
+                    }
                     
                     Text(lesson.auditorium.name).font(.subheadline)
                         .foregroundColor(.secondary)

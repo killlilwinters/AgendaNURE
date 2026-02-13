@@ -119,6 +119,9 @@
         }
       }
     },
+    "Add Link" : {
+
+    },
     "Agenda" : {
       "localizations" : {
         "ru" : {
@@ -295,6 +298,12 @@
         }
       }
     },
+    "Edit" : {
+
+    },
+    "Edit Link" : {
+
+    },
     "Ends in: " : {
       "localizations" : {
         "ru" : {
@@ -359,6 +368,9 @@
         }
       }
     },
+    "Links" : {
+
+    },
     "Looks like this group does not have a schedule" : {
       "localizations" : {
         "ru" : {
@@ -407,6 +419,9 @@
         }
       }
     },
+    "No links attached yet. Add links like Google Meet or Zoom to open them quickly." : {
+
+    },
     "No saved groups" : {
       "localizations" : {
         "ru" : {
@@ -438,6 +453,9 @@
           }
         }
       }
+    },
+    "Please enter a valid URL" : {
+
     },
     "Please select a group." : {
       "localizations" : {
@@ -471,6 +489,9 @@
         }
       }
     },
+    "Remove" : {
+
+    },
     "Retry" : {
       "localizations" : {
         "ru" : {
@@ -486,6 +507,9 @@
           }
         }
       }
+    },
+    "Save" : {
+
     },
     "Search groups" : {
       "localizations" : {
@@ -631,6 +655,9 @@
         }
       }
     },
+    "Title (e.g., Google Meet)" : {
+
+    },
     "Type" : {
       "localizations" : {
         "ru" : {
@@ -646,6 +673,9 @@
           }
         }
       }
+    },
+    "URL (e.g., https://...)" : {
+
     },
     "Version %@" : {
       "localizations" : {

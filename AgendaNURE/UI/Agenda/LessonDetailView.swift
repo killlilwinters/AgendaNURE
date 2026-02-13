@@ -8,7 +8,13 @@
 import SwiftUI
 
 struct LessonDetailView: View {
+    @Environment(\.lessonLinksManager) var linksManager
+    @Environment(\.openURL) var openURL
+    
     let lesson: NURE.ScheduleEntry
+    
+    @State private var showingAddLink = false
+    @State private var linkToEdit: LessonLink?
     
     var body: some View {
         ScrollView(.vertical) {
@@ -37,6 +43,8 @@ struct LessonDetailView: View {
                     groupsSection
                     
                     dateTimeSection
+                    
+                    linksSection
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
@@ -46,6 +54,15 @@ struct LessonDetailView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .background(Color(.systemGroupedBackground).opacity(0.2))
+        .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil }) {
+            AddLessonLinkView(linkToEdit: linkToEdit) { newLink in
+                if linkToEdit != nil {
+                    try? linksManager.updateLink(newLink, for: lesson.subject.id, type: lesson.type.rawValue)
+                } else {
+                    try? linksManager.addLink(newLink, for: lesson.subject.id, type: lesson.type.rawValue)
+                }
+            }
+        }
     }
     
     // MARK: - Header Section
@@ -273,6 +290,102 @@ struct LessonDetailView: View {
                 fallbackBackground: Color(.secondarySystemGroupedBackground)
             )
         }
+    }
+    
+    // MARK: - Links Section
+    private var linksSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.blue.opacity(0.12))
+                        .frame(width: 36, height: 36)
+                    
+                    Image(systemName: "link")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.blue)
+                }
+                
+                Text("Links")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                
+                Spacer()
+                
+                Button {
+                    showingAddLink = true
+                } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(.blue)
+                }
+            }
+            
+            let links = linksManager.links(for: lesson.subject.id, type: lesson.type.rawValue)
+            
+            if links.isEmpty {
+                Text("No links attached yet. Add links like Google Meet or Zoom to open them quickly.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .italic()
+                    .padding(.vertical, 4)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(links) { link in
+                        HStack {
+                            Button {
+                                if let url = URL(string: link.url) {
+                                    openURL(url)
+                                }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: "arrow.up.right.circle.fill")
+                                        .foregroundStyle(.blue)
+                                    
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(link.title)
+                                            .font(.subheadline.weight(.medium))
+                                            .foregroundStyle(.primary)
+                                        Text(link.url)
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                            .lineLimit(1)
+                                    }
+                                    
+                                    Spacer()
+                                }
+                            }
+                            
+                            Menu {
+                                Button {
+                                    linkToEdit = link
+                                    showingAddLink = true
+                                } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+                                
+                                Button(role: .destructive) {
+                                    try? linksManager.removeLink(link, for: lesson.subject.id, type: lesson.type.rawValue)
+                                } label: {
+                                    Label("Remove", systemImage: "trash")
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                                    .foregroundStyle(.secondary)
+                                    .padding(4)
+                            }
+                        }
+                        .padding(10)
+                        .background(Color.blue.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .conditionalGlass(
+            shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
+            fallbackBackground: Color(.secondarySystemGroupedBackground)
+        )
     }
 }
 

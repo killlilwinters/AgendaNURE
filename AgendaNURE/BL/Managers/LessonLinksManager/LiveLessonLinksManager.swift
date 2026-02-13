@@ -1,0 +1,74 @@
+//
+//  LiveLessonLinksManager.swift
+//  AgendaNURE
+//
+//  Created by Antigravity on 13.02.2026.
+//
+
+import Foundation
+import Observation
+
+@Observable
+final class LiveLessonLinksManager: LessonLinksManager {
+    private let cache: any CachesManager
+    private let cacheKey = "user_lesson_links"
+    
+    // Key format: "subjectID_type"
+    private var linksMap: [String: [LessonLink]] = [:]
+    
+    init(cache: any CachesManager = FileCachesManager()) {
+        self.cache = cache
+        loadLinks()
+    }
+    
+    private func loadLinks() {
+        if let loaded: [String: [LessonLink]] = try? cache.load(for: cacheKey) {
+            self.linksMap = loaded
+        }
+    }
+    
+    private func saveLinks() {
+        try? cache.save(linksMap, for: cacheKey)
+    }
+    
+    private func key(for subjectId: Int, type: String) -> String {
+        "\(subjectId)_\(type)"
+    }
+    
+    func links(for subjectId: Int, type: String) -> [LessonLink] {
+        linksMap[key(for: subjectId, type: type)] ?? []
+    }
+    
+    func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
+        let k = key(for: subjectId, type: type)
+        var currentLinks = linksMap[k] ?? []
+        currentLinks.append(link)
+        linksMap[k] = currentLinks
+        saveLinks()
+    }
+    
+    func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
+        let k = key(for: subjectId, type: type)
+        var currentLinks = linksMap[k] ?? []
+        currentLinks.removeAll { $0.id == link.id }
+        linksMap[k] = currentLinks
+        saveLinks()
+    }
+    
+    func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
+        let k = key(for: subjectId, type: type)
+        var currentLinks = linksMap[k] ?? []
+        if let index = currentLinks.firstIndex(where: { $0.id == link.id }) {
+            currentLinks[index] = link
+            linksMap[k] = currentLinks
+            saveLinks()
+        }
+    }
+}
+
+final class MockLessonLinksManager: LessonLinksManager {
+    func links(for subjectId: Int, type: String) -> [LessonLink] { [] }
+    func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
+    func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
+    func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
+}

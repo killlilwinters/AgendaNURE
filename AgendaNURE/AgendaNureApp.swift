@@ -12,12 +12,14 @@ struct AgendaNUREApp: App {
     @State private var nextEventTracker: NextEventTracker
     @State private var nureManager: LiveNUREManager
     @State private var cachesManager: FileCachesManager
+    @State private var lessonLinksManager: LiveLessonLinksManager
     
     var body: some Scene {
         WindowGroup {
             MainTabView()
                 .environment(\.nureManager, nureManager)
                 .environment(\.cachesManager, cachesManager)
+                .environment(\.lessonLinksManager, lessonLinksManager)
         }
     }
     
@@ -25,10 +27,12 @@ struct AgendaNUREApp: App {
         let cachesManager = FileCachesManager()
         let nureManager = LiveNUREManager(cache: cachesManager)
         let nextEventTracker = LiveNextEventTracker()
+        let lessonLinksManager = LiveLessonLinksManager(cache: cachesManager)
         
         self.nextEventTracker = nextEventTracker
         self.nureManager = nureManager
         self.cachesManager = cachesManager
+        self.lessonLinksManager = lessonLinksManager
     }
 }
 struct NUREManagerKey: EnvironmentKey {
@@ -43,6 +47,10 @@ struct NextEventTrackerKey: EnvironmentKey {
     static let defaultValue: any NextEventTracker = LiveNextEventTracker()
 }
 
+struct LessonLinksManagerKey: EnvironmentKey {
+    static let defaultValue: any LessonLinksManager = MockLessonLinksManager()
+}
+
 extension EnvironmentValues {
     var nureManager: any NUREManager {
         get { self[NUREManagerKey.self] }
@@ -55,6 +63,10 @@ extension EnvironmentValues {
     var nextEventTracker: any NextEventTracker {
         get { self[NextEventTrackerKey.self] }
         set { self[NextEventTrackerKey.self] = newValue }
+    }
+    var lessonLinksManager: any LessonLinksManager {
+        get { self[LessonLinksManagerKey.self] }
+        set { self[LessonLinksManagerKey.self] = newValue }
     }
 }
 
