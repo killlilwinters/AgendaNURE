@@ -259,6 +259,9 @@
     "Close" : {
 
     },
+    "Consultation" : {
+
+    },
     "Currently in: " : {
       "localizations" : {
         "ru" : {
@@ -332,6 +335,9 @@
     "Error loading schedule" : {
 
     },
+    "Exam" : {
+
+    },
     "Failed to load groups" : {
       "localizations" : {
         "ru" : {
@@ -379,6 +385,12 @@
           }
         }
       }
+    },
+    "Laboratory" : {
+
+    },
+    "Lecture" : {
+
     },
     "Link Details" : {
 
@@ -478,6 +490,9 @@
     "No subjects found" : {
 
     },
+    "Pass" : {
+
+    },
     "Please enter a valid URL" : {
 
     },
@@ -512,6 +527,9 @@
           }
         }
       }
+    },
+    "Practice" : {
+
     },
     "Remove" : {
 
@@ -617,6 +635,9 @@
           }
         }
       }
+    },
+    "Term Paper" : {
+
     },
     "Thank you for providing such an amazing service." : {
       "localizations" : {

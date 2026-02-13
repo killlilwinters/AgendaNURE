@@ -34,9 +34,21 @@ extension NURE {
                 case .practical: .green
                 case .laboratory: .purple
                 case .consultation: .blue
-                case .pass: .red
-                case .exam: .pink
-                case .termPaper: .red
+                case .pass: .indigo
+                case .exam: .red
+                case .termPaper: .brown
+                }
+            }
+            
+            var name: LocalizedStringKey {
+                switch self {
+                case .lecture: "Lecture"
+                case .practical: "Practice"
+                case .laboratory: "Laboratory"
+                case .consultation: "Consultation"
+                case .pass: "Pass"
+                case .exam: "Exam"
+                case .termPaper: "Term Paper"
                 }
             }
         }

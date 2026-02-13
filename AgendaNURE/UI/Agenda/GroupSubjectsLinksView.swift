@@ -60,9 +60,43 @@ struct GroupSubjectsLinksView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(subject.title)
                                         .font(.headline)
-                                    Text(subject.brief)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                    
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(subject.brief)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                        
+                                        let types = lessonTypes(for: subject.id)
+                                        if !types.isEmpty {
+                                            Menu {
+                                                ForEach(types, id: \.self) { type in
+                                                    Label {
+                                                        Text(type.name)
+                                                    } icon: {
+                                                        Image(systemName: "circle.fill")
+                                                    }
+                                                }
+                                            } label: {
+                                                HStack(spacing: 4) {
+                                                    ForEach(types, id: \.self) { type in
+                                                        Circle()
+                                                            .fill(type.color)
+                                                            .frame(width: 12, height: 12)
+                                                    }
+                                                }
+                                                .padding(4)
+                                                .background(
+                                                    RoundedRectangle(cornerRadius: 12)
+                                                        .fill(.clear)
+                                                        .conditionalGlass(
+                                                            shape: .capsule,
+                                                            fallbackBackground: Color(.secondarySystemGroupedBackground)
+                                                        )
+                                                )
+                                                .contentShape(.capsule)
+                                            }
+                                        }
+                                    }
                                 }
                                 
                                 Spacer()
@@ -103,6 +137,13 @@ struct GroupSubjectsLinksView: View {
                 await loadScheduleIfNeeded()
             }
         }
+    }
+    
+    private func lessonTypes(for subjectId: Int) -> [NURE.ScheduleEntry.EntryType] {
+        guard let schedule = nureManager.schedules[group.id] else { return [] }
+        let entries = schedule.entries.filter { $0.subject.id == subjectId }
+        let types = Set(entries.map { $0.type })
+        return Array(types).sorted { $0.rawValue < $1.rawValue }
     }
     
     private func loadScheduleIfNeeded() async {
