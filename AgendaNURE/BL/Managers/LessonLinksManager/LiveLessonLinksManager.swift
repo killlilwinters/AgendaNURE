@@ -44,7 +44,7 @@ final class LiveLessonLinksManager: LessonLinksManager {
     func allLinks(for subjectId: Int) -> [String: [LessonLink]] {
         var result: [String: [LessonLink]] = [:]
         let prefix = "\(subjectId)_"
-        for (key, links) in linksMap where key.hasPrefix(prefix) {
+        for (key, links) in linksMap where key.hasPrefix(prefix) && !links.isEmpty {
             let type = String(key.dropFirst(prefix.count))
             result[type] = links
         }
@@ -63,7 +63,13 @@ final class LiveLessonLinksManager: LessonLinksManager {
         let k = key(for: subjectId, type: type)
         var currentLinks = linksMap[k] ?? []
         currentLinks.removeAll { $0.id == link.id }
-        linksMap[k] = currentLinks
+        
+        if currentLinks.isEmpty {
+            linksMap.removeValue(forKey: k)
+        } else {
+            linksMap[k] = currentLinks
+        }
+        
         saveLinks()
     }
     
@@ -72,7 +78,13 @@ final class LiveLessonLinksManager: LessonLinksManager {
         var currentLinks = linksMap[k] ?? []
         if let index = currentLinks.firstIndex(where: { $0.id == link.id }) {
             currentLinks[index] = link
-            linksMap[k] = currentLinks
+            
+            if currentLinks.isEmpty {
+                linksMap.removeValue(forKey: k)
+            } else {
+                linksMap[k] = currentLinks
+            }
+            
             saveLinks()
         }
     }

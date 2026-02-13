@@ -22,36 +22,47 @@ struct AddLessonLinkView: View {
     
     private let availableTypes: [String] = {
         var types = [LiveLessonLinksManager.sharedType]
-        types.append(contentsOf: [
-            NURE.ScheduleEntry.EntryType.lecture.rawValue,
-            NURE.ScheduleEntry.EntryType.practical.rawValue,
-            NURE.ScheduleEntry.EntryType.laboratory.rawValue,
-            NURE.ScheduleEntry.EntryType.consultation.rawValue,
-            NURE.ScheduleEntry.EntryType.pass.rawValue,
-            NURE.ScheduleEntry.EntryType.exam.rawValue,
-            NURE.ScheduleEntry.EntryType.termPaper.rawValue
-        ])
+        
+        NURE.ScheduleEntry.EntryType.allCases.forEach {
+            types.append($0.rawValue)
+        }
+        
         return types
     }()
+    
+    var isSaveButtonDisabled: Bool {
+        title.isEmpty || url.isEmpty
+    }
+    
+    var navigationTitle: String {
+        linkToEdit == nil ? "Add Link" : "Edit Link"
+    }
     
     init(linkToEdit: LessonLink? = nil, initialType: String = LiveLessonLinksManager.sharedType, onSave: @escaping (LessonLink, String) -> Void) {
         self.linkToEdit = linkToEdit
         self.initialType = initialType
         self.onSave = onSave
-        _title = State(initialValue: linkToEdit?.title ?? "")
-        _url = State(initialValue: linkToEdit?.url ?? "")
-        _selectedType = State(initialValue: initialType)
+        self._title = State(initialValue: linkToEdit?.title ?? "")
+        self._url = State(initialValue: linkToEdit?.url ?? "")
+        self._selectedType = State(initialValue: initialType)
     }
     
     var body: some View {
         NavigationStack {
             Form {
-                Section("Link Details") {
+                Section {
                     TextField("Title (e.g., Google Meet)", text: $title)
                     TextField("URL (e.g., https://...)", text: $url)
                         .keyboardType(.URL)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
+                } header: {
+                    Text("Link Details")
+                } footer: {
+                    if showError {
+                        Text("Please enter a valid URL")
+                            .foregroundStyle(.red)
+                    }
                 }
                 
                 Section {
@@ -63,17 +74,14 @@ struct AddLessonLinkView: View {
                 } header: {
                     Text("Visibility")
                 } footer: {
-                    if showError {
-                        Text("Please enter a valid URL")
-                            .foregroundStyle(.red)
-                    } else {
-                        Text(selectedType == LiveLessonLinksManager.sharedType ?
-                             "This link will be visible for all types of this subject." :
-                                "This link will only be visible for \(selectedType) lessons of this subject.")
-                    }
+                    Text(
+                        selectedType == LiveLessonLinksManager.sharedType
+                        ? "This link will be visible for all types of this subject."
+                        : "This link will only be visible for \(selectedType) lessons of this subject."
+                    )
                 }
             }
-            .navigationTitle(linkToEdit == nil ? "Add Link" : "Edit Link")
+            .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -85,7 +93,7 @@ struct AddLessonLinkView: View {
                     Button("Save") {
                         save()
                     }
-                    .disabled(title.isEmpty || url.isEmpty)
+                    .disabled(isSaveButtonDisabled)
                 }
             }
         }

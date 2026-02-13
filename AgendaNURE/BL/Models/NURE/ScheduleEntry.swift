@@ -19,7 +19,7 @@ extension NURE {
             let name: String
         }
         
-        enum EntryType: String, Codable {
+        enum EntryType: String, Codable, CaseIterable {
             case lecture = "Лк"
             case practical = "Пз"
             case laboratory = "Лб"
