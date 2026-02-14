@@ -16,6 +16,7 @@ struct LessonDetailView: View {
     @State private var showingAddLink = false
     @State private var linkToEdit: LessonLink?
     @State private var linkToEditType: String?
+    @State private var selectedGroup: String?
     
     var body: some View {
         ScrollView(.vertical) {
@@ -67,6 +68,15 @@ struct LessonDetailView: View {
                     }
                 } else {
                     try? linksManager.addLink(newLink, for: lesson.subject.id, type: selectedType)
+                }
+            }
+        }
+        .sheet(
+            isPresented: .init(get: { selectedGroup != nil }, set: { !$0 ? { selectedGroup = nil }() : () })
+        ) {
+            if let groupName = selectedGroup {
+                NavigationStack {
+                    GroupListView(searchText: groupName)
                 }
             }
         }
@@ -211,7 +221,12 @@ struct LessonDetailView: View {
             
             BrickLayout(verticalSpacing: 8, horizontalSpacing: 8) {
                 ForEach(lesson.groups) { group in
-                    groupChip(group)
+                    Button {
+                        selectedGroup = group.name
+                    } label: {
+                        groupChip(group)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
