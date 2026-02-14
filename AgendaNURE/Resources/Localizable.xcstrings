@@ -119,6 +119,9 @@
         }
       }
     },
+    "Add Link" : {
+
+    },
     "Add your first link for this subject." : {
 
     },
@@ -453,6 +456,9 @@
 
     },
     "No links attached yet. Add links like Google Meet or Zoom to open them quickly." : {
+
+    },
+    "No Links Available" : {
 
     },
     "No saved groups" : {

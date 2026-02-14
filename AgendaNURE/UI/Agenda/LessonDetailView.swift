@@ -8,10 +8,15 @@
 import SwiftUI
 
 struct LessonDetailView: View {
+    enum LessonSection: Hashable {
+        case links
+    }
+    
     @Environment(\.lessonLinksManager) var linksManager
     @Environment(\.openURL) var openURL
     
     let lesson: NURE.ScheduleEntry
+    var initialSection: LessonSection? = nil
     
     @State private var showingAddLink = false
     @State private var linkToEdit: LessonLink?
@@ -19,40 +24,50 @@ struct LessonDetailView: View {
     @State private var selectedGroup: String?
     
     var body: some View {
-        ScrollView(.vertical) {
-            VStack(spacing: 0) {
-                // MARK: - Header
-                headerSection
-                
-                // MARK: - Info Cards
-                VStack(spacing: 12) {
-                    infoRow(
-                        icon: "bookmark.fill",
-                        label: "Type",
-                        value: lesson.type.rawValue,
-                        tintColor: lesson.type.color
-                    )
+        ScrollViewReader { proxy in
+            ScrollView(.vertical) {
+                VStack(spacing: 0) {
+                    // MARK: - Header
+                    headerSection
                     
-                    infoRow(
-                        icon: "mappin.and.ellipse",
-                        label: "Auditorium",
-                        value: lesson.auditorium.name,
-                        tintColor: .blue
-                    )
-                    
-                    teachersSection
-                    
-                    groupsSection
-                    
-                    dateTimeSection
-                    
-                    linksSection
+                    // MARK: - Info Cards
+                    VStack(spacing: 12) {
+                        infoRow(
+                            icon: "bookmark.fill",
+                            label: "Type",
+                            value: lesson.type.rawValue,
+                            tintColor: lesson.type.color
+                        )
+                        
+                        infoRow(
+                            icon: "mappin.and.ellipse",
+                            label: "Auditorium",
+                            value: lesson.auditorium.name,
+                            tintColor: .blue
+                        )
+                        
+                        teachersSection
+                        
+                        groupsSection
+                        
+                        dateTimeSection
+                        
+                        linksSection
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 20)
+                    .padding(.bottom, 32)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-                .padding(.bottom, 32)
+                .padding(.top)
             }
-            .padding(.top)
+            .task {
+                guard let initialSection else { return }
+                
+                try? await Task.sleep(for: .seconds(0.5))
+                withAnimation(.bouncy(duration: 0.2)) {
+                    proxy.scrollTo(initialSection)
+                }
+            }
         }
         .scrollBounceBehavior(.basedOnSize)
         .background(Color(.systemGroupedBackground).opacity(0.2))
@@ -117,6 +132,32 @@ struct LessonDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.bottom, 8)
+        .contextMenu {
+            let allLinks = linksManager.allLinks(for: lesson.subject.id)
+            let hasLinks = !allLinks.isEmpty
+            
+            if hasLinks {
+                ForEach(Array(allLinks.keys).sorted(), id: \.self) { type in
+                    Section(type == LiveLessonLinksManager.sharedType ? "Shared" : type) {
+                        ForEach(allLinks[type] ?? []) { link in
+                            Button {
+                                if let url = URL(string: link.url) {
+                                    openURL(url)
+                                }
+                            } label: {
+                                Label(link.title, systemImage: "arrow.up.right.circle")
+                            }
+                        }
+                    }
+                }
+            } else {
+                Button {
+                    showingAddLink = true
+                } label: {
+                    Label("Add Link", systemImage: "link.badge.plus")
+                }
+            }
+        }
     }
     
     // MARK: - Info Row
@@ -371,6 +412,7 @@ struct LessonDetailView: View {
             shape: RoundedRectangle(cornerRadius: 14, style: .continuous),
             fallbackBackground: Color(.secondarySystemGroupedBackground)
         )
+        .id(LessonSection.links)
     }
 
     private func linkRow(_ link: LessonLink, type: String, isShared: Bool) -> some View {

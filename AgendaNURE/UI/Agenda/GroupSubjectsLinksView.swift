@@ -10,6 +10,7 @@ import SwiftUI
 struct GroupSubjectsLinksView: View {
     @Environment(\.nureManager) var nureManager
     @Environment(\.lessonLinksManager) var linksManager
+    @Environment(\.openURL) var openURL
     @Environment(\.dismiss) var dismiss
     
     let group: NURE.Group

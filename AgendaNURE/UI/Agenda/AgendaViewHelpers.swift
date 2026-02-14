@@ -180,26 +180,62 @@ struct DayHeaderView: View {
 }
 
 struct PairCellView: View {
+    @Environment(\.openURL) var openURL
+    @Environment(\.lessonLinksManager) var linksManager
+    
     let pair: PairViewModel
     
     @State private var selectedLesson: NURE.ScheduleEntry?
+    @State private var initialSection: LessonDetailView.LessonSection?
+    @State private var currentPresentationDetent: PresentationDetent = .medium
     
     var body: some View {
         HStack(spacing: 4) {
             ForEach(pair.lessons) { lesson in
                 Button {
                     selectedLesson = lesson
+                    initialSection = nil
+                    currentPresentationDetent = .medium
                 } label: {
                     LessonCellView(lesson: lesson)
                 }
                 .buttonStyle(.plain)
                 .opacity(lesson.isDummy ? 0 : 1)
+                .contextMenu {
+                    let allLinks = linksManager.allLinks(for: lesson.subject.id)
+                    if !allLinks.isEmpty {
+                        ForEach(Array(allLinks.keys).sorted(), id: \.self) { type in
+                            Section(type == LiveLessonLinksManager.sharedType ? "Shared" : type) {
+                                ForEach(allLinks[type] ?? []) { link in
+                                    Button {
+                                        if let url = URL(string: link.url) {
+                                            openURL(url)
+                                        }
+                                    } label: {
+                                        Label(link.title, systemImage: "arrow.up.right.circle")
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Button {
+                            selectedLesson = lesson
+                            initialSection = .links
+                            currentPresentationDetent = .large
+                        } label: {
+                            Label("No Links Available", systemImage: "link.badge.plus")
+                        }
+                    }
+                }
             }
         }
         .sheet(item: $selectedLesson) { lesson in
-            LessonDetailView(lesson: lesson)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
+            LessonDetailView(
+                lesson: lesson,
+                initialSection: initialSection
+            )
+            .presentationDetents([.medium, .large], selection: $currentPresentationDetent)
+            .presentationDragIndicator(.visible)
         }
     }
 }
@@ -258,7 +294,6 @@ struct LessonCellView: View {
                         .progressViewStyle(.linear)
                         .labelsHidden()
                         .id(nextEventTracker.currentDate)
-                    
                 }
                 .padding(.vertical, 4).padding(.trailing, 4)
             }
