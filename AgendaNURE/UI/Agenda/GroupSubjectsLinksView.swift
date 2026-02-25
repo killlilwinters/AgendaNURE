@@ -96,6 +96,7 @@ struct GroupSubjectsLinksView: View {
                                                 )
                                                 .contentShape(.capsule)
                                             }
+                                            .compositingGroup()
                                         }
                                     }
                                 }
@@ -258,6 +259,7 @@ struct SubjectLinksDetailView: View {
                 Image(systemName: "ellipsis.circle")
                     .foregroundStyle(.secondary)
             }
+            .compositingGroup()
         }
     }
 }
