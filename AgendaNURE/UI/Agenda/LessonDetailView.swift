@@ -20,7 +20,7 @@ struct LessonDetailView: View {
     
     @State private var showingAddLink = false
     @State private var linkToEdit: LessonLink?
-    @State private var linkToEditType: String?
+    @State private var linkToEditType: NURE.ScheduleEntry.EntryType?
     @State private var selectedGroup: String?
     
     var body: some View {
@@ -72,7 +72,7 @@ struct LessonDetailView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Color(.systemGroupedBackground).opacity(0.2))
         .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil; linkToEditType = nil }) {
-            let initialType = linkToEditType ?? (lesson.isDummy ? LiveLessonLinksManager.sharedType : lesson.type.rawValue)
+            let initialType = linkToEditType ?? (lesson.isDummy ? .shared : lesson.type)
             AddLessonLinkView(linkToEdit: linkToEdit, initialType: initialType) { link in
                 if linkToEdit != nil {
                     try? linksManager.updateLink()
@@ -133,8 +133,9 @@ struct LessonDetailView: View {
             let hasLinks = !allLinks.isEmpty
             
             if hasLinks {
-                ForEach(Array(allLinks.keys).sorted(), id: \.self) { type in
-                    Section(type == LiveLessonLinksManager.sharedType ? "Shared" : type) {
+                let sortedTypes = Array(allLinks.keys).sorted(by: { $0.rawValue < $1.rawValue })
+                ForEach(sortedTypes, id: \.self) { type in
+                    Section(type.name) {
                         ForEach(allLinks[type] ?? []) { link in
                             Button {
                                 if let url = URL(string: link.url) {
@@ -372,7 +373,7 @@ struct LessonDetailView: View {
                 Spacer()
                 
                 Button {
-                    linkToEditType = lesson.type.rawValue
+                    linkToEditType = lesson.type
                     showingAddLink = true
                 } label: {
                     Image(systemName: "plus.circle.fill")
@@ -382,8 +383,8 @@ struct LessonDetailView: View {
             }
             
             let allSubjectLinks = linksManager.allLinks(for: lesson.subject.id)
-            let specificTypeLinks = allSubjectLinks[lesson.type.rawValue] ?? []
-            let sharedLinks = allSubjectLinks[LiveLessonLinksManager.sharedType] ?? []
+            let specificTypeLinks = allSubjectLinks[lesson.type] ?? []
+            let sharedLinks = allSubjectLinks[.shared] ?? []
             
             if specificTypeLinks.isEmpty && sharedLinks.isEmpty {
                 Text("No links attached yet. Add links like Google Meet or Zoom to open them quickly.")
@@ -394,11 +395,11 @@ struct LessonDetailView: View {
             } else {
                 VStack(spacing: 8) {
                     ForEach(sharedLinks) { link in
-                        linkRow(link, type: LiveLessonLinksManager.sharedType, isShared: true)
+                        linkRow(link, type: .shared, isShared: true)
                     }
                     
                     ForEach(specificTypeLinks) { link in
-                        linkRow(link, type: lesson.type.rawValue, isShared: false)
+                        linkRow(link, type: lesson.type, isShared: false)
                     }
                 }
             }
@@ -411,7 +412,7 @@ struct LessonDetailView: View {
         .id(LessonSection.links)
     }
 
-    private func linkRow(_ link: LessonLink, type: String, isShared: Bool) -> some View {
+    private func linkRow(_ link: LessonLink, type: NURE.ScheduleEntry.EntryType, isShared: Bool) -> some View {
         HStack {
             Button {
                 if let url = URL(string: link.url) {
@@ -473,21 +474,7 @@ struct LessonDetailView: View {
     }
 }
 
-// MARK: - Entry Type System Image
 
-extension NURE.ScheduleEntry.EntryType {
-    var systemImage: String {
-        switch self {
-        case .lecture: "book.fill"
-        case .practical: "pencil.and.ruler.fill"
-        case .laboratory: "flask.fill"
-        case .consultation: "bubble.left.and.text.bubble.right.fill"
-        case .pass: "checkmark.seal.fill"
-        case .exam: "doc.text.fill"
-        case .termPaper: "doc.richtext.fill"
-        }
-    }
-}
 
 #Preview {
     LessonDetailView(lesson: .mock)

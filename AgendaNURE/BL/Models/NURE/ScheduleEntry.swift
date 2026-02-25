@@ -20,6 +20,7 @@ extension NURE {
         }
         
         enum EntryType: String, Codable, CaseIterable {
+            case shared = "Shared"
             case lecture = "Лк"
             case practical = "Пз"
             case laboratory = "Лб"
@@ -30,6 +31,7 @@ extension NURE {
             
             var color: Color {
                 switch self {
+                case .shared: .orange
                 case .lecture: .orange
                 case .practical: .green
                 case .laboratory: .purple
@@ -42,6 +44,7 @@ extension NURE {
             
             var name: LocalizedStringKey {
                 switch self {
+                case .shared: "Shared"
                 case .lecture: "Lecture"
                 case .practical: "Practice"
                 case .laboratory: "Laboratory"
@@ -49,6 +52,19 @@ extension NURE {
                 case .pass: "Pass"
                 case .exam: "Exam"
                 case .termPaper: "Term Paper"
+                }
+            }
+            
+            var systemImage: String {
+                switch self {
+                case .shared: "link"
+                case .lecture: "book.fill"
+                case .practical: "pencil.and.ruler.fill"
+                case .laboratory: "flask.fill"
+                case .consultation: "bubble.left.and.text.bubble.right.fill"
+                case .pass: "checkmark.seal.fill"
+                case .exam: "doc.text.fill"
+                case .termPaper: "doc.richtext.fill"
                 }
             }
         }

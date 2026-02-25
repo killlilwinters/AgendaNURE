@@ -14,6 +14,7 @@ struct AgendaNUREApp: App {
     @State private var nureManager: LiveNUREManager
     @State private var cachesManager: FileCachesManager
     @State private var lessonLinksManager: LiveLessonLinksManager
+    let container: ModelContainer
     
     var body: some Scene {
         WindowGroup {
@@ -30,6 +31,8 @@ struct AgendaNUREApp: App {
         let nextEventTracker = LiveNextEventTracker()
         
         let container = try! ModelContainer(for: LessonLink.self)
+        self.container = container
+        
         let lessonLinksManager = LiveLessonLinksManager(context: container.mainContext)
         
         self.nextEventTracker = nextEventTracker

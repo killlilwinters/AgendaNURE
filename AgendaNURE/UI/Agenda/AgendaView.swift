@@ -116,7 +116,7 @@ struct AgendaView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 if case .inProgress(let entry, _) = nextEventTracker.nextEvent {
-                    let links = linksManager.links(for: entry.subject.id, type: entry.type.rawValue)
+                    let links = linksManager.links(for: entry.subject.id, type: entry.type)
                     if !links.isEmpty {
                         Menu {
                             ForEach(links) { link in

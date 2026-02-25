@@ -8,15 +8,9 @@
 import Foundation
 
 protocol LessonLinksManager {
-    static var sharedType: String { get }
-    
-    func links(for subjectId: Int, type: String) -> [LessonLink]
-    func allLinks(for subjectId: Int) -> [String: [LessonLink]]
+    func links(for subjectId: Int, type: NURE.ScheduleEntry.EntryType) -> [LessonLink]
+    func allLinks(for subjectId: Int) -> [NURE.ScheduleEntry.EntryType: [LessonLink]]
     func addLink(_ link: LessonLink) throws
     func removeLink(_ link: LessonLink) throws
     func updateLink() throws
-}
-
-extension LessonLinksManager {
-    static var sharedType: String { "Shared" }
 }

@@ -167,15 +167,13 @@ struct SubjectLinksDetailView: View {
     
     let subject: NURE.Subject
     @State private var linkToEdit: LessonLink?
-    @State private var linkToEditType: String?
+    @State private var linkToEditType: NURE.ScheduleEntry.EntryType?
     @State private var showingAddLink = false
     
     var body: some View {
         NavigationStack {
             List {
                 let allLinks = linksManager.allLinks(for: subject.id)
-                let types = allLinks.keys.sorted()
-                
                 if allLinks.isEmpty {
                     Section {
                         ContentUnavailableView(
@@ -185,8 +183,9 @@ struct SubjectLinksDetailView: View {
                         )
                     }
                 } else {
-                    ForEach(types, id: \.self) { type in
-                        Section(header: Text(type == LiveLessonLinksManager.sharedType ? "Shared Links" : type)) {
+                    let sortedTypes = Array(allLinks.keys).sorted(by: { $0.rawValue < $1.rawValue })
+                    ForEach(sortedTypes, id: \.self) { type in
+                        Section(header: Text(type.name)) {
                             ForEach(allLinks[type] ?? []) { link in
                                 linkRow(link, type: type)
                             }
@@ -209,7 +208,7 @@ struct SubjectLinksDetailView: View {
                 }
             }
             .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil; linkToEditType = nil }) {
-                AddLessonLinkView(linkToEdit: linkToEdit, initialType: linkToEditType ?? LiveLessonLinksManager.sharedType) { link in
+                AddLessonLinkView(linkToEdit: linkToEdit, initialType: linkToEditType ?? .shared) { link in
                     if linkToEdit != nil {
                         try? linksManager.updateLink()
                     } else {
@@ -221,7 +220,7 @@ struct SubjectLinksDetailView: View {
         }
     }
     
-    private func linkRow(_ link: LessonLink, type: String) -> some View {
+    private func linkRow(_ link: LessonLink, type: NURE.ScheduleEntry.EntryType) -> some View {
         HStack {
             Button {
                 if let url = URL(string: link.url) {

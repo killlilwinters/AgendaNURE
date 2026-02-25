@@ -11,24 +11,14 @@ struct AddLessonLinkView: View {
     @Environment(\.dismiss) var dismiss
     
     let linkToEdit: LessonLink?
-    let initialType: String
+    let initialType: NURE.ScheduleEntry.EntryType
     
     @State private var title: String
     @State private var url: String
-    @State private var selectedType: String
+    @State private var selectedType: NURE.ScheduleEntry.EntryType
     @State private var showError = false
     
     let onSave: (LessonLink) -> Void
-    
-    private let availableTypes: [String] = {
-        var types = [LiveLessonLinksManager.sharedType]
-        
-        NURE.ScheduleEntry.EntryType.allCases.forEach {
-            types.append($0.rawValue)
-        }
-        
-        return types
-    }()
     
     var isSaveButtonDisabled: Bool {
         title.isEmpty || url.isEmpty
@@ -38,7 +28,7 @@ struct AddLessonLinkView: View {
         linkToEdit == nil ? "Add Link" : "Edit Link"
     }
     
-    init(linkToEdit: LessonLink? = nil, initialType: String = LiveLessonLinksManager.sharedType, onSave: @escaping (LessonLink) -> Void) {
+    init(linkToEdit: LessonLink? = nil, initialType: NURE.ScheduleEntry.EntryType = .shared, onSave: @escaping (LessonLink) -> Void) {
         self.linkToEdit = linkToEdit
         self.initialType = initialType
         self.onSave = onSave
@@ -67,17 +57,17 @@ struct AddLessonLinkView: View {
                 
                 Section {
                     Picker("Apply to", selection: $selectedType) {
-                        ForEach(availableTypes, id: \.self) { type in
-                            Text(type).tag(type)
+                        ForEach(NURE.ScheduleEntry.EntryType.allCases, id: \.self) { type in
+                            Text(type.name).tag(type)
                         }
                     }
                 } header: {
                     Text("Visibility")
                 } footer: {
                     Text(
-                        selectedType == LiveLessonLinksManager.sharedType
+                        selectedType == .shared
                         ? "This link will be visible for all types of this subject."
-                        : "This link will only be visible for \(selectedType) lessons of this subject."
+                        : "This link will only be visible for \(selectedType.name) lessons of this subject."
                     )
                 }
             }

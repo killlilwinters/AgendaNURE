@@ -16,16 +16,17 @@ final class LiveLessonLinksManager: LessonLinksManager {
         self.context = context
     }
     
-    func links(for subjectId: Int, type: String) -> [LessonLink] {
-        let shared = LiveLessonLinksManager.sharedType
+    func links(for subjectId: Int, type: NURE.ScheduleEntry.EntryType) -> [LessonLink] {
+        let typeVal = type.rawValue
+        let sharedVal = NURE.ScheduleEntry.EntryType.shared.rawValue
         let predicate = #Predicate<LessonLink> { link in
-            link.subjectId == subjectId && (link.type == type || link.type == shared)
+            link.subjectId == subjectId && (link.typeRawValue == typeVal || link.typeRawValue == sharedVal)
         }
         let descriptor = FetchDescriptor<LessonLink>(predicate: predicate)
         return (try? context.fetch(descriptor)) ?? []
     }
     
-    func allLinks(for subjectId: Int) -> [String: [LessonLink]] {
+    func allLinks(for subjectId: Int) -> [NURE.ScheduleEntry.EntryType: [LessonLink]] {
         let predicate = #Predicate<LessonLink> { link in
             link.subjectId == subjectId
         }
@@ -51,9 +52,8 @@ final class LiveLessonLinksManager: LessonLinksManager {
 }
 
 final class MockLessonLinksManager: LessonLinksManager {
-    static var sharedType: String = "Shared"
-    func links(for subjectId: Int, type: String) -> [LessonLink] { [] }
-    func allLinks(for subjectId: Int) -> [String: [LessonLink]] { [:] }
+    func links(for subjectId: Int, type: NURE.ScheduleEntry.EntryType) -> [LessonLink] { [] }
+    func allLinks(for subjectId: Int) -> [NURE.ScheduleEntry.EntryType: [LessonLink]] { [:] }
     func addLink(_ link: LessonLink) throws {}
     func removeLink(_ link: LessonLink) throws {}
     func updateLink() throws {}

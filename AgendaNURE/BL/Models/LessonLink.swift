@@ -12,14 +12,20 @@ import SwiftData
 final class LessonLink {
     var id: UUID = UUID()
     var subjectId: Int
-    var type: String
+    var typeRawValue: String
     var title: String
     var url: String
     
-    init(id: UUID = UUID(), subjectId: Int, type: String, title: String, url: String) {
+    @Transient
+    var type: NURE.ScheduleEntry.EntryType {
+        get { NURE.ScheduleEntry.EntryType(rawValue: typeRawValue) ?? .shared }
+        set { typeRawValue = newValue.rawValue }
+    }
+    
+    init(id: UUID = UUID(), subjectId: Int, type: NURE.ScheduleEntry.EntryType, title: String, url: String) {
         self.id = id
         self.subjectId = subjectId
-        self.type = type
+        self.typeRawValue = type.rawValue
         self.title = title
         self.url = url
     }

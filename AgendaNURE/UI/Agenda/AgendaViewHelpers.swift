@@ -204,8 +204,9 @@ struct PairCellView: View {
                 .contextMenu {
                     let allLinks = linksManager.allLinks(for: lesson.subject.id)
                     if !allLinks.isEmpty {
-                        ForEach(Array(allLinks.keys).sorted(), id: \.self) { type in
-                            Section(type == LiveLessonLinksManager.sharedType ? "Shared" : type) {
+                        let sortedTypes = Array(allLinks.keys).sorted(by: { $0.rawValue < $1.rawValue })
+                        ForEach(sortedTypes, id: \.self) { type in
+                            Section(type.name) {
                                 ForEach(allLinks[type] ?? []) { link in
                                     Button {
                                         if let url = URL(string: link.url) {
@@ -272,7 +273,7 @@ struct LessonCellView: View {
                         
                         Spacer()
                         
-                        if !linksManager.links(for: lesson.subject.id, type: lesson.type.rawValue).isEmpty {
+                        if !linksManager.links(for: lesson.subject.id, type: lesson.type).isEmpty {
                             Image(systemName: "link")
                                 .font(.caption2)
                                 .foregroundStyle(lesson.type.color)
