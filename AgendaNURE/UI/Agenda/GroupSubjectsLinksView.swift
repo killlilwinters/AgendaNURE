@@ -209,16 +209,12 @@ struct SubjectLinksDetailView: View {
                 }
             }
             .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil; linkToEditType = nil }) {
-                AddLessonLinkView(linkToEdit: linkToEdit, initialType: linkToEditType ?? LiveLessonLinksManager.sharedType) { newLink, selectedType in
-                    if let oldType = linkToEditType {
-                        if oldType != selectedType {
-                            try? linksManager.removeLink(newLink, for: subject.id, type: oldType)
-                            try? linksManager.addLink(newLink, for: subject.id, type: selectedType)
-                        } else {
-                            try? linksManager.updateLink(newLink, for: subject.id, type: selectedType)
-                        }
+                AddLessonLinkView(linkToEdit: linkToEdit, initialType: linkToEditType ?? LiveLessonLinksManager.sharedType) { link in
+                    if linkToEdit != nil {
+                        try? linksManager.updateLink()
                     } else {
-                        try? linksManager.addLink(newLink, for: subject.id, type: selectedType)
+                        link.subjectId = subject.id
+                        try? linksManager.addLink(link)
                     }
                 }
             }
@@ -255,7 +251,7 @@ struct SubjectLinksDetailView: View {
                 }
                 
                 Button(role: .destructive) {
-                    try? linksManager.removeLink(link, for: subject.id, type: type)
+                    try? linksManager.removeLink(link)
                 } label: {
                     Label("Remove", systemImage: "trash")
                 }

@@ -12,9 +12,9 @@ protocol LessonLinksManager {
     
     func links(for subjectId: Int, type: String) -> [LessonLink]
     func allLinks(for subjectId: Int) -> [String: [LessonLink]]
-    func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws
-    func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws
-    func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws
+    func addLink(_ link: LessonLink) throws
+    func removeLink(_ link: LessonLink) throws
+    func updateLink() throws
 }
 
 extension LessonLinksManager {

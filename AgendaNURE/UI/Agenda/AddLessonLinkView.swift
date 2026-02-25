@@ -18,7 +18,7 @@ struct AddLessonLinkView: View {
     @State private var selectedType: String
     @State private var showError = false
     
-    let onSave: (LessonLink, String) -> Void
+    let onSave: (LessonLink) -> Void
     
     private let availableTypes: [String] = {
         var types = [LiveLessonLinksManager.sharedType]
@@ -38,13 +38,13 @@ struct AddLessonLinkView: View {
         linkToEdit == nil ? "Add Link" : "Edit Link"
     }
     
-    init(linkToEdit: LessonLink? = nil, initialType: String = LiveLessonLinksManager.sharedType, onSave: @escaping (LessonLink, String) -> Void) {
+    init(linkToEdit: LessonLink? = nil, initialType: String = LiveLessonLinksManager.sharedType, onSave: @escaping (LessonLink) -> Void) {
         self.linkToEdit = linkToEdit
         self.initialType = initialType
         self.onSave = onSave
         self._title = State(initialValue: linkToEdit?.title ?? "")
         self._url = State(initialValue: linkToEdit?.url ?? "")
-        self._selectedType = State(initialValue: initialType)
+        self._selectedType = State(initialValue: linkToEdit?.type ?? initialType)
     }
     
     var body: some View {
@@ -110,12 +110,19 @@ struct AddLessonLinkView: View {
             return
         }
         
-        let link = LessonLink(id: linkToEdit?.id ?? UUID(), title: title, url: formattedURL)
-        onSave(link, selectedType)
+        if let editing = linkToEdit {
+            editing.title = title
+            editing.url = formattedURL
+            editing.type = selectedType
+            onSave(editing)
+        } else {
+            let link = LessonLink(subjectId: 0, type: selectedType, title: title, url: formattedURL)
+            onSave(link)
+        }
         dismiss()
     }
 }
 
 #Preview {
-    AddLessonLinkView { _, _ in }
+    AddLessonLinkView { _ in }
 }

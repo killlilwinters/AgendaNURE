@@ -6,87 +6,47 @@
 //
 
 import Foundation
-import Observation
+import SwiftData
 
-@Observable
 final class LiveLessonLinksManager: LessonLinksManager {
-    private let cache: any CachesManager
-    private let cacheKey = "user_lesson_links"
+    private let context: ModelContext
     
-    // Key format: "subjectID_type"
-    private var linksMap: [String: [LessonLink]] = [:]
-    
-    init(cache: any CachesManager = FileCachesManager()) {
-        self.cache = cache
-        loadLinks()
-    }
-    
-    private func loadLinks() {
-        if let loaded: [String: [LessonLink]] = try? cache.load(for: cacheKey) {
-            self.linksMap = loaded
-        }
-    }
-    
-    private func saveLinks() {
-        try? cache.save(linksMap, for: cacheKey)
-    }
-    
-    private func key(for subjectId: Int, type: String) -> String {
-        "\(subjectId)_\(type)"
+    @MainActor
+    init(context: ModelContext) {
+        self.context = context
     }
     
     func links(for subjectId: Int, type: String) -> [LessonLink] {
-        let specificLinks = linksMap[key(for: subjectId, type: type)] ?? []
-        let sharedLinks = linksMap[key(for: subjectId, type: LiveLessonLinksManager.sharedType)] ?? []
-        return specificLinks + sharedLinks
+        let shared = LiveLessonLinksManager.sharedType
+        let predicate = #Predicate<LessonLink> { link in
+            link.subjectId == subjectId && (link.type == type || link.type == shared)
+        }
+        let descriptor = FetchDescriptor<LessonLink>(predicate: predicate)
+        return (try? context.fetch(descriptor)) ?? []
     }
     
     func allLinks(for subjectId: Int) -> [String: [LessonLink]] {
-        var result: [String: [LessonLink]] = [:]
-        let prefix = "\(subjectId)_"
-        for (key, links) in linksMap where key.hasPrefix(prefix) && !links.isEmpty {
-            let type = String(key.dropFirst(prefix.count))
-            result[type] = links
+        let predicate = #Predicate<LessonLink> { link in
+            link.subjectId == subjectId
         }
-        return result
+        let descriptor = FetchDescriptor<LessonLink>(predicate: predicate)
+        let fetchedLinks = (try? context.fetch(descriptor)) ?? []
+        return Dictionary(grouping: fetchedLinks, by: \.type)
     }
     
-    func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
-        let k = key(for: subjectId, type: type)
-        var currentLinks = linksMap[k] ?? []
-        currentLinks.append(link)
-        linksMap[k] = currentLinks
-        saveLinks()
+    func addLink(_ link: LessonLink) throws {
+        context.insert(link)
+        try context.save()
     }
     
-    func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
-        let k = key(for: subjectId, type: type)
-        var currentLinks = linksMap[k] ?? []
-        currentLinks.removeAll { $0.id == link.id }
-        
-        if currentLinks.isEmpty {
-            linksMap.removeValue(forKey: k)
-        } else {
-            linksMap[k] = currentLinks
-        }
-        
-        saveLinks()
+    func removeLink(_ link: LessonLink) throws {
+        context.delete(link)
+        try context.save()
     }
     
-    func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws {
-        let k = key(for: subjectId, type: type)
-        var currentLinks = linksMap[k] ?? []
-        if let index = currentLinks.firstIndex(where: { $0.id == link.id }) {
-            currentLinks[index] = link
-            
-            if currentLinks.isEmpty {
-                linksMap.removeValue(forKey: k)
-            } else {
-                linksMap[k] = currentLinks
-            }
-            
-            saveLinks()
-        }
+    func updateLink() throws {
+        // Models are classes; updating their properties and saving the context is enough.
+        try context.save()
     }
 }
 
@@ -94,7 +54,7 @@ final class MockLessonLinksManager: LessonLinksManager {
     static var sharedType: String = "Shared"
     func links(for subjectId: Int, type: String) -> [LessonLink] { [] }
     func allLinks(for subjectId: Int) -> [String: [LessonLink]] { [:] }
-    func addLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
-    func removeLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
-    func updateLink(_ link: LessonLink, for subjectId: Int, type: String) throws {}
+    func addLink(_ link: LessonLink) throws {}
+    func removeLink(_ link: LessonLink) throws {}
+    func updateLink() throws {}
 }

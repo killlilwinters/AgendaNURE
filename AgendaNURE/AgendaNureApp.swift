@@ -6,10 +6,11 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct AgendaNUREApp: App {
-    @State private var nextEventTracker: NextEventTracker
+    @State private var nextEventTracker: LiveNextEventTracker
     @State private var nureManager: LiveNUREManager
     @State private var cachesManager: FileCachesManager
     @State private var lessonLinksManager: LiveLessonLinksManager
@@ -27,7 +28,9 @@ struct AgendaNUREApp: App {
         let cachesManager = FileCachesManager()
         let nureManager = LiveNUREManager(cache: cachesManager)
         let nextEventTracker = LiveNextEventTracker()
-        let lessonLinksManager = LiveLessonLinksManager(cache: cachesManager)
+        
+        let container = try! ModelContainer(for: LessonLink.self)
+        let lessonLinksManager = LiveLessonLinksManager(context: container.mainContext)
         
         self.nextEventTracker = nextEventTracker
         self.nureManager = nureManager

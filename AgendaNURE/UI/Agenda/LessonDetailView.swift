@@ -73,16 +73,12 @@ struct LessonDetailView: View {
         .background(Color(.systemGroupedBackground).opacity(0.2))
         .sheet(isPresented: $showingAddLink, onDismiss: { linkToEdit = nil; linkToEditType = nil }) {
             let initialType = linkToEditType ?? (lesson.isDummy ? LiveLessonLinksManager.sharedType : lesson.type.rawValue)
-            AddLessonLinkView(linkToEdit: linkToEdit, initialType: initialType) { newLink, selectedType in
-                if let oldType = linkToEditType {
-                    if oldType != selectedType {
-                        try? linksManager.removeLink(newLink, for: lesson.subject.id, type: oldType)
-                        try? linksManager.addLink(newLink, for: lesson.subject.id, type: selectedType)
-                    } else {
-                        try? linksManager.updateLink(newLink, for: lesson.subject.id, type: selectedType)
-                    }
+            AddLessonLinkView(linkToEdit: linkToEdit, initialType: initialType) { link in
+                if linkToEdit != nil {
+                    try? linksManager.updateLink()
                 } else {
-                    try? linksManager.addLink(newLink, for: lesson.subject.id, type: selectedType)
+                    link.subjectId = lesson.subject.id
+                    try? linksManager.addLink(link)
                 }
             }
         }
@@ -462,7 +458,7 @@ struct LessonDetailView: View {
                 }
                 
                 Button(role: .destructive) {
-                    try? linksManager.removeLink(link, for: lesson.subject.id, type: type)
+                    try? linksManager.removeLink(link)
                 } label: {
                     Label("Remove", systemImage: "trash")
                 }

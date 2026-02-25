@@ -6,9 +6,21 @@
 //
 
 import Foundation
+import SwiftData
 
-struct LessonLink: Codable, Identifiable, Hashable {
-    var id = UUID()
+@Model
+final class LessonLink {
+    var id: UUID = UUID()
+    var subjectId: Int
+    var type: String
     var title: String
     var url: String
+    
+    init(id: UUID = UUID(), subjectId: Int, type: String, title: String, url: String) {
+        self.id = id
+        self.subjectId = subjectId
+        self.type = type
+        self.title = title
+        self.url = url
+    }
 }
