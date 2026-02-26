@@ -77,12 +77,14 @@ struct AgendaView: View {
                 }
             }
         }
-        .task(id: selectedGroup) {
-            if lastError != nil {
-                lastError = nil
+        .onChange(of: selectedGroup) {
+            Task {
+                if lastError != nil {
+                    lastError = nil
+                }
+                
+                await loadEntries()
             }
-            
-            await loadEntries()
         }
         .onChange(of: savedGroups) {
             if savedGroups.isEmpty {
