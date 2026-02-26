@@ -180,32 +180,71 @@ struct DayHeaderView: View {
 }
 
 struct PairCellView: View {
+    @Environment(\.openURL) var openURL
+    @Environment(\.lessonLinksManager) var linksManager
+    
     let pair: PairViewModel
     
     @State private var selectedLesson: NURE.ScheduleEntry?
+    @State private var initialSection: LessonDetailView.LessonSection?
+    @State private var currentPresentationDetent: PresentationDetent = .medium
     
     var body: some View {
         HStack(spacing: 4) {
             ForEach(pair.lessons) { lesson in
                 Button {
                     selectedLesson = lesson
+                    initialSection = nil
+                    currentPresentationDetent = .medium
                 } label: {
                     LessonCellView(lesson: lesson)
                 }
                 .buttonStyle(.plain)
                 .opacity(lesson.isDummy ? 0 : 1)
+                .contextMenu {
+                    let allLinks = linksManager.allLinks(for: lesson.subject.id)
+                    if !allLinks.isEmpty {
+                        let sortedTypes = Array(allLinks.keys).sorted(by: { $0.rawValue < $1.rawValue })
+                        ForEach(sortedTypes, id: \.self) { type in
+                            Section(type.name) {
+                                ForEach(allLinks[type] ?? []) { link in
+                                    Button {
+                                        if let url = URL(string: link.url) {
+                                            openURL(url)
+                                        }
+                                    } label: {
+                                        Label(link.title, systemImage: "arrow.up.right.circle")
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        Button {
+                            selectedLesson = lesson
+                            initialSection = .links
+                            currentPresentationDetent = .large
+                        } label: {
+                            Label("No Links Available", systemImage: "link.badge.plus")
+                        }
+                    }
+                }
             }
         }
         .sheet(item: $selectedLesson) { lesson in
-            LessonDetailView(lesson: lesson)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
+            LessonDetailView(
+                lesson: lesson,
+                initialSection: initialSection
+            )
+            .presentationDetents([.medium, .large], selection: $currentPresentationDetent)
+            .presentationDragIndicator(.visible)
         }
     }
 }
 
 struct LessonCellView: View {
     @Environment(\.nextEventTracker) var nextEventTracker
+    @Environment(\.lessonLinksManager) var linksManager
+    
     let lesson: NURE.ScheduleEntry
     
     var progress: Double {
@@ -227,9 +266,19 @@ struct LessonCellView: View {
                     .padding(.horizontal, 2)
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(lesson.subject.brief)
-                        .font(.system(.headline, design: .rounded))
-                        .lineLimit(2)
+                    HStack(alignment: .top) {
+                        Text(lesson.subject.brief)
+                            .font(.system(.headline, design: .rounded))
+                            .lineLimit(2)
+                        
+                        Spacer()
+                        
+                        if !linksManager.links(for: lesson.subject.id, type: lesson.type).isEmpty {
+                            Image(systemName: "link")
+                                .font(.caption2)
+                                .foregroundStyle(lesson.type.color)
+                        }
+                    }
                     
                     Text(lesson.auditorium.name).font(.subheadline)
                         .foregroundColor(.secondary)
@@ -246,7 +295,6 @@ struct LessonCellView: View {
                         .progressViewStyle(.linear)
                         .labelsHidden()
                         .id(nextEventTracker.currentDate)
-                    
                 }
                 .padding(.vertical, 4).padding(.trailing, 4)
             }

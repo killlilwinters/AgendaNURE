@@ -10,6 +10,8 @@ import SwiftUI
 struct AgendaView: View {
     @Environment(\.nureManager) var nureManager
     @Environment(\.nextEventTracker) var nextEventTracker
+    @Environment(\.lessonLinksManager) var linksManager
+    @Environment(\.openURL) var openURL
     
     @AppStorage(SharedAppValues.UserDefaults.savedGroups)
     private var savedGroups: [NURE.Group] = []
@@ -75,12 +77,14 @@ struct AgendaView: View {
                 }
             }
         }
-        .task(id: selectedGroup) {
-            if lastError != nil {
-                lastError = nil
+        .onChange(of: selectedGroup) {
+            Task {
+                if lastError != nil {
+                    lastError = nil
+                }
+                
+                await loadEntries()
             }
-            
-            await loadEntries()
         }
         .onChange(of: savedGroups) {
             if savedGroups.isEmpty {
@@ -109,7 +113,27 @@ struct AgendaView: View {
                         Text(selectedGroup?.name ?? "Select group")
                             .font(.headline)
                         Image(systemName: "chevron.down")
-                            .font(.subheadline)
+                    }
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                if case .inProgress(let entry, _) = nextEventTracker.nextEvent {
+                    let links = linksManager.links(for: entry.subject.id, type: entry.type)
+                    if !links.isEmpty {
+                        Menu {
+                            ForEach(links) { link in
+                                Button {
+                                    if let url = URL(string: link.url) {
+                                        openURL(url)
+                                    }
+                                } label: {
+                                    Label(link.title, systemImage: "arrow.up.right.circle")
+                                }
+                            }
+                        } label: {
+                            Image(systemName: "link")
+                                .foregroundStyle(.blue)
+                        }
                     }
                 }
             }

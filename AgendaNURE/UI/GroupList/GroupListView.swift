@@ -9,7 +9,7 @@ import SwiftUI
 
 struct GroupListView: View {
     @State private var isSearching = true
-    @State private var searchText: String = ""
+    @State var searchText: String = ""
     @State private var lastError: Error?
     
     @Environment(\.dismiss) var dismiss
