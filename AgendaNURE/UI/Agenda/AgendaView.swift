@@ -11,6 +11,7 @@ struct AgendaView: View {
     @Environment(\.nureManager) var nureManager
     @Environment(\.nextEventTracker) var nextEventTracker
     @Environment(\.lessonLinksManager) var linksManager
+    @Environment(\.calendarEventManager) var calendarManager
     @Environment(\.openURL) var openURL
     
     @AppStorage(SharedAppValues.UserDefaults.savedGroups)
@@ -174,12 +175,26 @@ struct AgendaView: View {
     // MARK: - Data Loading
     private func loadEntries() async {
         guard let selectedGroup,
-              !nureManager.schedules.keys.contains(selectedGroup.id) else { return }
+              !nureManager.schedules.keys.contains(selectedGroup.id) else {
+            // Even if we didn't need to fetch, sync calendar events
+            await syncCalendarIfNeeded()
+            return
+        }
         do {
             try await nureManager.getEntries(for: selectedGroup.id)
+            // After loading entries, sync calendar events for the notification group
+            await syncCalendarIfNeeded()
         } catch {
             lastError = error
         }
+    }
+
+    private func syncCalendarIfNeeded() async {
+        await ScheduleSyncService.syncIfNeeded(
+            viewedGroupID: selectedGroup?.id,
+            nureManager: nureManager,
+            calendarManager: calendarManager
+        )
     }
 }
 

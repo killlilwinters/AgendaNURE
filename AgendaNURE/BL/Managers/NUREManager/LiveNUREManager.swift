@@ -14,7 +14,7 @@ final class LiveNUREManager: NUREManager {
     private let network: NetworkManager
     
     private let cache: any CachesManager
-    private let ttl: TimeInterval = 7 * 24 * 60 * 60 // 1 week
+    private let ttl: TimeInterval = 24 * 60 * 60 // 1 day
 
     private(set) var groups: [NURE.Group] = []
     private(set) var schedules: [NURE.Group.ID: Schedule] = [:]
@@ -65,6 +65,11 @@ final class LiveNUREManager: NUREManager {
     func reset() {
         self.groups = []
         self.schedules = [:]
+    }
+
+    // MARK: - Force Refresh
+    func forceRefreshEntries(for groupIdentifier: NURE.Group.ID) async throws {
+        try await refreshEntries(for: groupIdentifier)
     }
 
     // MARK: - Helpers

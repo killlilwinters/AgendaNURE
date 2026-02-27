@@ -14,6 +14,7 @@ struct AgendaNUREApp: App {
     @State private var nureManager: LiveNUREManager
     @State private var cachesManager: FileCachesManager
     @State private var lessonLinksManager: LiveLessonLinksManager
+    @State private var calendarEventManager: LiveCalendarEventManager
     let container: ModelContainer
     
     var body: some Scene {
@@ -22,6 +23,7 @@ struct AgendaNUREApp: App {
                 .environment(\.nureManager, nureManager)
                 .environment(\.cachesManager, cachesManager)
                 .environment(\.lessonLinksManager, lessonLinksManager)
+                .environment(\.calendarEventManager, calendarEventManager)
         }
     }
     
@@ -34,13 +36,16 @@ struct AgendaNUREApp: App {
         self.container = container
         
         let lessonLinksManager = LiveLessonLinksManager(context: container.mainContext)
+        let calendarEventManager = LiveCalendarEventManager()
         
         self.nextEventTracker = nextEventTracker
         self.nureManager = nureManager
         self.cachesManager = cachesManager
         self.lessonLinksManager = lessonLinksManager
+        self.calendarEventManager = calendarEventManager
     }
 }
+
 struct NUREManagerKey: EnvironmentKey {
     static let defaultValue: any NUREManager = MockNUREManager()
 }
@@ -55,6 +60,10 @@ struct NextEventTrackerKey: EnvironmentKey {
 
 struct LessonLinksManagerKey: EnvironmentKey {
     static let defaultValue: any LessonLinksManager = MockLessonLinksManager()
+}
+
+struct CalendarEventManagerKey: EnvironmentKey {
+    static let defaultValue: any CalendarEventManager = LiveCalendarEventManager()
 }
 
 extension EnvironmentValues {
@@ -74,5 +83,8 @@ extension EnvironmentValues {
         get { self[LessonLinksManagerKey.self] }
         set { self[LessonLinksManagerKey.self] = newValue }
     }
+    var calendarEventManager: any CalendarEventManager {
+        get { self[CalendarEventManagerKey.self] }
+        set { self[CalendarEventManagerKey.self] = newValue }
+    }
 }
-

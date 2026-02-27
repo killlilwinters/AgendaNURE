@@ -46,4 +46,8 @@ final class MockNUREManager: NUREManager {
         self.groups = []
         self.schedules = [:]
     }
+
+    func forceRefreshEntries(for groupIdentifier: NURE.Group.ID) async throws {
+        try await getEntries(for: groupIdentifier)
+    }
 }
