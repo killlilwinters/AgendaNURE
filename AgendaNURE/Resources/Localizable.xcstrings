@@ -391,6 +391,22 @@
         }
       }
     },
+    "Calendar Sync" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизация с календарем"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронізація з календарем"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "ru" : {
@@ -520,6 +536,7 @@
       }
     },
     "Creates calendar events in a dedicated \"AgendaNURE\" calendar for the selected group's lessons." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -632,6 +649,7 @@
       }
     },
     "Enable notifications" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -1000,6 +1018,7 @@
       }
     },
     "Notifications" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -1223,6 +1242,22 @@
         }
       }
     },
+    "Sync to Calendar" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизация с календарем"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронізація з календарем"
+          }
+        }
+      }
+    },
     "Syncing calendar…" : {
       "localizations" : {
         "ru" : {
@@ -1235,6 +1270,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Синхронізація календаря…"
+          }
+        }
+      }
+    },
+    "Syncs your selected group's class schedule to a dedicated 'AgendaNURE' calendar. This effectively acts like notifications, alerting you before lessons." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизирует расписание занятий выбранной группы с отдельным календарем «AgendaNURE». Это работает как система уведомлений, предупреждая вас перед занятиями."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронізує розклад занять вибраної групи з окремим календарем «AgendaNURE». Це працює як система сповіщень, попереджаючи вас перед заняттями."
           }
         }
       }

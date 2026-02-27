@@ -10,6 +10,18 @@
             "state" : "new",
             "value" : "AgendaNURE"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AgendaNURE"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AgendaNURE"
+          }
         }
       }
     },
@@ -19,42 +31,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We need full access to your calendar to seamlessly add and manage your schedule events with their details."
+            "value" : "Access is required to add schedule events to your calendar so you can receive notifications about upcoming classes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нам нужен полный доступ к вашему календарю, чтобы беспрепятственно добавлять события расписания и управлять их деталями."
+            "value" : "Доступ необходим для добавления событий расписания в ваш календарь, чтобы вы могли получать уведомления о предстоящих занятиях."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нам потрібен повний доступ до вашого календаря, щоб легко додавати події розкладу та керувати їхніми деталями."
-          }
-        }
-      }
-    },
-    "NSCalendarsUsageDescription" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We need access to your calendar to export your university schedule."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нам нужен доступ к вашему календарю для экспорта расписания университета."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нам потрібен доступ до вашого календаря для експорту розкладу університету."
+            "value" : "Доступ необхідний для додавання подій розкладу до вашого календаря, щоб ви могли отримувати сповіщення про майбутні заняття."
           }
         }
       }

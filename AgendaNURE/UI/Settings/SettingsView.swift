@@ -31,9 +31,9 @@ struct SettingsView: View {
             .listRowBackground(Color.clear)
             .frame(maxWidth: .infinity, alignment: .center)
 
-            // MARK: - Notifications Section
+            // MARK: - Calendar Sync Section
             Section {
-                Toggle("Enable notifications", isOn: Binding(
+                Toggle("Sync to Calendar", isOn: Binding(
                     get: { calendarManager.isEnabled },
                     set: { newValue in
                         Task { await handleToggle(newValue) }
@@ -75,9 +75,9 @@ struct SettingsView: View {
                     }
                 }
             } header: {
-                Text("Notifications")
+                Text("Calendar Sync")
             } footer: {
-                Text("Creates calendar events in a dedicated \"AgendaNURE\" calendar for the selected group's lessons.")
+                Text("Syncs your selected group's class schedule to a dedicated 'AgendaNURE' calendar. This effectively acts like notifications, alerting you before lessons.")
             }
 
             // MARK: - Other Settings
