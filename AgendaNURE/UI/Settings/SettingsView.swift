@@ -155,7 +155,9 @@ struct SettingsView: View {
 
     private func resyncCurrentGroup() async {
         guard calendarManager.isEnabled,
-              let groupID = calendarManager.selectedGroupID else { return }
+              let groupID = calendarManager.selectedGroupID else {
+            return
+        }
         isSyncing = true
         await ScheduleSyncService.fetchAndSync(
             groupID: groupID,

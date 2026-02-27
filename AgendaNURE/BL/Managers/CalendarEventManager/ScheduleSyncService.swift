@@ -21,7 +21,9 @@ enum ScheduleSyncService {
         calendarManager: any CalendarEventManager
     ) async {
         guard calendarManager.isEnabled,
-              let notifGroupID = calendarManager.selectedGroupID else { return }
+              let notifGroupID = calendarManager.selectedGroupID else {
+            return
+        }
 
         // If we just loaded a different group, also refresh the notification group
         if notifGroupID != viewedGroupID {

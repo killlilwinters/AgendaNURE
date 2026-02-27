@@ -55,6 +55,36 @@
         }
       }
     },
+    "1 min after" : {
+
+    },
+    "1 min before" : {
+
+    },
+    "2 min after" : {
+
+    },
+    "2 min before" : {
+
+    },
+    "3 min after" : {
+
+    },
+    "3 min before" : {
+
+    },
+    "4 min after" : {
+
+    },
+    "4 min before" : {
+
+    },
+    "5 min after" : {
+
+    },
+    "5 min before" : {
+
+    },
     "About" : {
       "localizations" : {
         "ru" : {
@@ -158,6 +188,9 @@
       }
     },
     "Apply to" : {
+
+    },
+    "At start time" : {
 
     },
     "Auditorium" : {
@@ -265,6 +298,9 @@
     "Consultation" : {
 
     },
+    "Creates calendar events in a dedicated \"AgendaNURE\" calendar for the selected group's lessons." : {
+
+    },
     "Currently in: " : {
       "localizations" : {
         "ru" : {
@@ -317,6 +353,9 @@
 
     },
     "Edit" : {
+
+    },
+    "Enable notifications" : {
 
     },
     "Ends in: " : {
@@ -372,6 +411,9 @@
           }
         }
       }
+    },
+    "Group" : {
+
     },
     "Groups" : {
       "localizations" : {
@@ -496,6 +538,12 @@
     "No subjects found" : {
 
     },
+    "None" : {
+
+    },
+    "Notifications" : {
+
+    },
     "Pass" : {
 
     },
@@ -535,6 +583,9 @@
       }
     },
     "Practice" : {
+
+    },
+    "Remind me" : {
 
     },
     "Remove" : {
@@ -609,6 +660,9 @@
           }
         }
       }
+    },
+    "Syncing calendar…" : {
+
     },
     "Teachers" : {
       "localizations" : {

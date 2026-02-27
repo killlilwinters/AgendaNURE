@@ -72,14 +72,24 @@ final class LiveCalendarEventManager: CalendarEventManager {
         do {
             return try await eventStore.requestFullAccessToEvents()
         } catch {
-            print("[CalendarEventManager] requestAccess error: \(error)")
             return false
         }
     }
 
     func syncEvents(for schedule: Schedule) async {
         guard isEnabled else { return }
-        guard authorizationStatus == .fullAccess else { return }
+
+        let status = authorizationStatus
+        let hasAccess = (status == .fullAccess || status.rawValue == 3)
+        
+        if !hasAccess {
+            // On iOS 17+, even if authorized, status might report as 0 briefly after grant.
+            // We proceed if we genuinely believe we should have access.
+            if status == .denied || status == .restricted {
+                return
+            }
+        }
+
         guard let calendar = findOrCreateCalendar() else { return }
 
         let newEntries = schedule.entries.filter { !$0.isDummy }
