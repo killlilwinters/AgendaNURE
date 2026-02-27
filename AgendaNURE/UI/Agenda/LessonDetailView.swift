@@ -35,14 +35,14 @@ struct LessonDetailView: View {
                         infoRow(
                             icon: "bookmark.fill",
                             label: "Type",
-                            value: lesson.type.rawValue,
+                            value: Text(lesson.type.name),
                             tintColor: lesson.type.color
                         )
                         
                         infoRow(
                             icon: "mappin.and.ellipse",
                             label: "Auditorium",
-                            value: lesson.auditorium.name,
+                            value: Text(verbatim: lesson.auditorium.name),
                             tintColor: .blue
                         )
                         
@@ -162,7 +162,7 @@ struct LessonDetailView: View {
     private func infoRow(
         icon: String,
         label: LocalizedStringKey,
-        value: String,
+        value: Text,
         tintColor: Color
     ) -> some View {
         HStack(spacing: 12) {
@@ -180,7 +180,7 @@ struct LessonDetailView: View {
                 Text(label)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(value)
+                value
                     .font(.subheadline.weight(.medium))
             }
             

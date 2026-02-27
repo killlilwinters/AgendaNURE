@@ -24,7 +24,7 @@ struct AddLessonLinkView: View {
         title.isEmpty || url.isEmpty
     }
     
-    var navigationTitle: String {
+    var navigationTitle: LocalizedStringKey {
         linkToEdit == nil ? "Add Link" : "Edit Link"
     }
     
@@ -64,11 +64,11 @@ struct AddLessonLinkView: View {
                 } header: {
                     Text("Visibility")
                 } footer: {
-                    Text(
-                        selectedType == .shared
-                        ? "This link will be visible for all types of this subject."
-                        : "This link will only be visible for \(selectedType.name) lessons of this subject."
-                    )
+                    if selectedType == .shared {
+                        Text("This link will be visible for all types of this subject.")
+                    } else {
+                        Text("This link will only be visible for \(Text(selectedType.name)) lessons of this subject.")
+                    }
                 }
             }
             .navigationTitle(navigationTitle)
